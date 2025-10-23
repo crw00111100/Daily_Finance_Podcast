@@ -52,11 +52,11 @@ const Index = () => {
         }
 
         const jsonData: DailyData = await response.json();
-        
+
         // Cache the data
         localStorage.setItem("daily_data", JSON.stringify(jsonData));
         localStorage.setItem("daily_data_date", today);
-        
+
         setData(jsonData);
         setIsLoading(false);
       } catch (err) {
@@ -120,12 +120,8 @@ const Index = () => {
               <TrendingUp className="w-7 h-7 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-card-foreground">
-                Daily Finance Podcast
-              </h1>
-              <p className="text-muted-foreground">
-                Discover Global Events & Market Connections
-              </p>
+              <h1 className="text-3xl font-bold text-card-foreground">Daily Finance Podcast</h1>
+              <p className="text-muted-foreground">Discover Global Events & Market Connections</p>
             </div>
           </div>
           <p className="text-lg font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
@@ -138,10 +134,8 @@ const Index = () => {
       <main className="container mx-auto px-4 py-8 max-w-5xl">
         {/* Audio Player Section */}
         <section className="mb-12 animate-fade-in">
-          <h2 className="text-2xl font-bold text-card-foreground mb-4 flex items-center gap-2">
-            🎙️ Today's Podcast
-          </h2>
-          <AudioPlayer 
+          <h2 className="text-2xl font-bold text-card-foreground mb-4 flex items-center gap-2">🎙️ Today's Podcast</h2>
+          <AudioPlayer
             podcastUrl={data.podcast_url}
             onError={() => toast.info("Podcast is being generated. Check back soon!")}
           />
@@ -150,9 +144,7 @@ const Index = () => {
         {/* Stories Section */}
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-card-foreground flex items-center gap-2">
-              📰 Top Stories
-            </h2>
+            <h2 className="text-2xl font-bold text-card-foreground flex items-center gap-2">📰 Top Stories</h2>
             <span className="text-sm font-medium text-muted-foreground bg-secondary px-4 py-2 rounded-full">
               {data.total_stories} stories today
             </span>
@@ -160,11 +152,7 @@ const Index = () => {
 
           <div className="space-y-6">
             {data.stories.map((story, index) => (
-              <div
-                key={story.id}
-                className="animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
+              <div key={story.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
                 <StoryCard story={story} />
               </div>
             ))}
