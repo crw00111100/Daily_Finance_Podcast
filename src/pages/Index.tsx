@@ -29,58 +29,39 @@ interface DailyData {
 const Index = () => {
   const [data, setData] = useState<DailyData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isUsingDemoData, setIsUsingDemoData] = useState(false);
-  const [audioFileExists, setAudioFileExists] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const loadData = async () => {
       try {
+        // Check localStorage first
+        const cachedData = localStorage.getItem("daily_data");
+        const cacheDate = localStorage.getItem("daily_data_date");
         const today = new Date().toISOString().split("T")[0];
-        
-        // Try to fetch today's data file
-        const todayDataUrl = `/data/daily_data_${today}.json`;
-        const response = await fetch(todayDataUrl);
-        
-        let jsonData: DailyData;
-        let usingDemo = false;
-        
-        if (response.ok) {
-          jsonData = await response.json();
-        } else {
-          // Fall back to demo data
-          const demoResponse = await fetch("/data/daily_data.json");
-          if (!demoResponse.ok) {
-            throw new Error("Failed to load demo data");
-          }
-          jsonData = await demoResponse.json();
-          usingDemo = true;
+
+        if (cachedData && cacheDate === today) {
+          setData(JSON.parse(cachedData));
+          setIsLoading(false);
+          return;
         }
-        
-        // Check if today's audio file exists
-        const todayAudioUrl = `/podcasts/daily_podcast_${today}.m4a`;
-        const audioResponse = await fetch(todayAudioUrl, { method: 'HEAD' });
-        const audioExists = audioResponse.ok;
-        
-        // If .m4a doesn't exist, try .mp3
-        if (!audioExists) {
-          const mp3AudioUrl = `/podcasts/daily_podcast_${today}.mp3`;
-          const mp3Response = await fetch(mp3AudioUrl, { method: 'HEAD' });
-          if (mp3Response.ok) {
-            jsonData.podcast_url = mp3AudioUrl;
-            setAudioFileExists(true);
-          } else {
-            setAudioFileExists(false);
-          }
-        } else {
-          jsonData.podcast_url = todayAudioUrl;
-          setAudioFileExists(true);
+
+        // Fetch from JSON file
+        const response = await fetch("/data/daily_data.json");
+        if (!response.ok) {
+          throw new Error("Failed to load data");
         }
+
+        const jsonData: DailyData = await response.json();
+        
+        // Cache the data
+        localStorage.setItem("daily_data", JSON.stringify(jsonData));
+        localStorage.setItem("daily_data_date", today);
         
         setData(jsonData);
-        setIsUsingDemoData(usingDemo);
         setIsLoading(false);
       } catch (err) {
         console.error("Error loading data:", err);
+        setError("Unable to load today's financial news. Please try again later.");
         setIsLoading(false);
         toast.error("Failed to load news data");
       }
@@ -110,13 +91,13 @@ const Index = () => {
     );
   }
 
-  if (!data) {
+  if (error || !data) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
         <div className="text-center bg-card p-8 rounded-xl shadow-lg border border-border max-w-md">
           <h2 className="text-2xl font-bold text-card-foreground mb-4">Oops!</h2>
           <p className="text-muted-foreground mb-4">
-            Unable to load today's news. Please refresh the page.
+            {error || "Unable to load today's news. Please refresh the page."}
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -150,12 +131,6 @@ const Index = () => {
           <p className="text-lg font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             📅 {formatDate(data.date)}
           </p>
-          
-          {isUsingDemoData && (
-            <div className="mt-4 bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 px-4 py-2 rounded-lg text-sm">
-              📅 Updating today's content, currently showing demo data
-            </div>
-          )}
         </div>
       </header>
 
@@ -166,18 +141,10 @@ const Index = () => {
           <h2 className="text-2xl font-bold text-card-foreground mb-4 flex items-center gap-2">
             🎙️ Today's Podcast
           </h2>
-          {audioFileExists ? (
-            <AudioPlayer 
-              podcastUrl={data.podcast_url}
-              onError={() => toast.info("Podcast is being generated. Check back soon!")}
-            />
-          ) : (
-            <div className="bg-card border border-border rounded-xl p-8 text-center">
-              <p className="text-lg text-muted-foreground">
-                🎙️ Podcast Generating... Today's podcast is being prepared. Check back soon!
-              </p>
-            </div>
-          )}
+          <AudioPlayer 
+            podcastUrl={data.podcast_url}
+            onError={() => toast.info("Podcast is being generated. Check back soon!")}
+          />
         </section>
 
         {/* Stories Section */}
