@@ -1,0 +1,150 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Mail, Twitter, Linkedin, Share2 } from "lucide-react";
+import { toast } from "sonner";
+
+const Footer = () => {
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      toast.success("Thanks for subscribing! You'll receive daily updates.");
+      setEmail("");
+    }
+  };
+
+  const generateArchiveLinks = () => {
+    const links = [];
+    const today = new Date();
+    
+    for (let i = 1; i <= 7; i++) {
+      const date = new Date(today);
+      date.setDate(date.getDate() - i);
+      const dateString = date.toISOString().split('T')[0];
+      const displayDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      
+      links.push({
+        date: displayDate,
+        url: `/data/daily_data_${dateString}.json`
+      });
+    }
+    
+    return links;
+  };
+
+  const shareOnSocial = (platform: string) => {
+    const url = window.location.href;
+    const text = "Check out Daily Finance Podcast - Daily financial news explained simply!";
+    
+    switch (platform) {
+      case "twitter":
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank");
+        break;
+      case "linkedin":
+        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
+        break;
+      default:
+        navigator.clipboard.writeText(url);
+        toast.success("Link copied to clipboard!");
+    }
+  };
+
+  return (
+    <footer className="bg-card/80 backdrop-blur-sm border-t border-border mt-16">
+      <div className="container mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Archive Links */}
+          <div>
+            <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center gap-2">
+              📅 Past Podcasts
+            </h3>
+            <ul className="space-y-2">
+              {generateArchiveLinks().map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.url}
+                    className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                  >
+                    {link.date}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Email Subscription */}
+          <div>
+            <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center gap-2">
+              <Mail className="w-5 h-5" />
+              Subscribe
+            </h3>
+            <p className="text-sm text-muted-foreground mb-4">
+              Get daily financial news delivered to your inbox
+            </p>
+            <form onSubmit={handleSubscribe} className="flex gap-2">
+              <Input
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="flex-1"
+              />
+              <Button type="submit" variant="default">
+                Subscribe
+              </Button>
+            </form>
+          </div>
+
+          {/* Social Sharing */}
+          <div>
+            <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center gap-2">
+              <Share2 className="w-5 h-5" />
+              Share
+            </h3>
+            <p className="text-sm text-muted-foreground mb-4">
+              Share Daily Finance Podcast with your network
+            </p>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => shareOnSocial("twitter")}
+                className="hover:bg-primary hover:text-primary-foreground"
+              >
+                <Twitter className="w-5 h-5" />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => shareOnSocial("linkedin")}
+                className="hover:bg-primary hover:text-primary-foreground"
+              >
+                <Linkedin className="w-5 h-5" />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => shareOnSocial("copy")}
+                className="hover:bg-primary hover:text-primary-foreground"
+              >
+                <Share2 className="w-5 h-5" />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="mt-8 pt-8 border-t border-border text-center">
+          <p className="text-sm text-muted-foreground">
+            © 2025 Daily Finance Podcast. Making financial news accessible to everyone.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
