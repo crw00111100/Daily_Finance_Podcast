@@ -15,18 +15,8 @@
       "category": "world",
       "reasoning_chain": "US sanctions Russian oil firms → Reduced Russian oil supply → Global crude prices rise → Higher fuel costs for airlines and shipping → Increased production costs for car manufacturers → Potential price hikes for consumers",
       "layman_explanation": "Gas prices and flight tickets might go up because US sanctions on Russian oil could reduce global supply, making fuel more expensive for everyone.",
-      "affected_companies": [
-        "ExxonMobil",
-        "BP",
-        "Delta Air Lines",
-        "United Airlines",
-        "Ford"
-      ],
-      "affected_sectors": [
-        "Energy",
-        "Transportation",
-        "Consumer Discretionary"
-      ],
+      "affected_companies": ["ExxonMobil", "BP", "Delta Air Lines", "United Airlines", "Ford"],
+      "affected_sectors": ["Energy", "Transportation", "Consumer Discretionary"],
       "impact_direction": "negative",
       "scores": {
         "total": 9.1,
@@ -46,19 +36,8 @@
       "category": "europe",
       "reasoning_chain": "New US sanctions on Rosneft and Lukoil → Reduced Russian oil exports → Global oil supply tightens → Oil prices rise → Higher fuel costs for airlines and shipping → Increased expenses for consumers and businesses",
       "layman_explanation": "Gas prices and flight tickets could go up—sanctions on Russian oil companies may reduce global supply, making fuel more expensive for everyone from airlines to drivers.",
-      "affected_companies": [
-        "ExxonMobil",
-        "Chevron",
-        "Delta Air Lines",
-        "American Airlines",
-        "Marathon Petroleum"
-      ],
-      "affected_sectors": [
-        "Energy",
-        "Transportation",
-        "Airlines",
-        "Consumer Discretionary"
-      ],
+      "affected_companies": ["ExxonMobil", "Chevron", "Delta Air Lines", "American Airlines", "Marathon Petroleum"],
+      "affected_sectors": ["Energy", "Transportation", "Airlines", "Consumer Discretionary"],
       "impact_direction": "negative",
       "scores": {
         "total": 9.05,
@@ -78,17 +57,8 @@
       "category": "world",
       "reasoning_chain": "US sanctions on Russian oil giants → Reduced Russian oil exports → Global oil supply tightens → Oil prices rise → Higher fuel costs for airlines like Delta → Increased shipping and energy costs for retailers like Walmart → Potential price hikes for consumers",
       "layman_explanation": "Gas prices and flight tickets could go up—sanctions on Russian oil may reduce global supply, making fuel more expensive for everyone from airlines to delivery trucks.",
-      "affected_companies": [
-        "ExxonMobil",
-        "Shell",
-        "Delta Air Lines",
-        "Walmart"
-      ],
-      "affected_sectors": [
-        "Energy",
-        "Transportation",
-        "Consumer Staples"
-      ],
+      "affected_companies": ["ExxonMobil", "Shell", "Delta Air Lines", "Walmart"],
+      "affected_sectors": ["Energy", "Transportation", "Consumer Staples"],
       "impact_direction": "negative",
       "scores": {
         "total": 8.97,
@@ -108,17 +78,8 @@
       "category": "europe",
       "reasoning_chain": "US sanctions on Russian oil → Reduced global oil supply → Higher crude prices → Increased fuel costs for airlines and shipping → Higher production costs for consumer goods → Potential price hikes for everyday items",
       "layman_explanation": "Gas prices and flight tickets could get more expensive as sanctions squeeze global oil supply, making everything from transport to household goods costlier.",
-      "affected_companies": [
-        "ExxonMobil",
-        "Chevron",
-        "Delta Air Lines",
-        "Procter & Gamble"
-      ],
-      "affected_sectors": [
-        "Energy",
-        "Transportation",
-        "Consumer Staples"
-      ],
+      "affected_companies": ["ExxonMobil", "Chevron", "Delta Air Lines", "Procter & Gamble"],
+      "affected_sectors": ["Energy", "Transportation", "Consumer Staples"],
       "impact_direction": "negative",
       "scores": {
         "total": 8.85,
@@ -138,17 +99,8 @@
       "category": "world",
       "reasoning_chain": "EU/US sanctions on Russian oil industry → Reduced Russian oil exports → Global oil supply tightens → Oil prices rise → Higher costs for energy companies and industries → Potential loan using frozen Russian cash adds financial uncertainty → May affect European energy investments and project financing",
       "layman_explanation": "Sanctions on Russian oil could make fuel and energy more expensive for companies and consumers, while using frozen money for loans might shake up financial markets, affecting energy firms and banks.",
-      "affected_companies": [
-        "Shell",
-        "TotalEnergies",
-        "Siemens Energy",
-        "BP"
-      ],
-      "affected_sectors": [
-        "Energy",
-        "Financials",
-        "Industrials"
-      ],
+      "affected_companies": ["Shell", "TotalEnergies", "Siemens Energy", "BP"],
+      "affected_sectors": ["Energy", "Financials", "Industrials"],
       "impact_direction": "negative",
       "scores": {
         "total": 8.83,
@@ -168,17 +120,8 @@
       "category": "world",
       "reasoning_chain": "Trump imposes oil sanctions on Russia → Russian oil exports disrupted → Global oil supply tightens → Oil prices rise → Higher costs for energy companies and transport sectors → Increased geopolitical tensions → Defense spending may rise → Benefiting defense contractors",
       "layman_explanation": "If oil gets more expensive due to sanctions on Russia, you might pay more at the pump, and companies like Exxon could see higher costs. Defense firms like Lockheed Martin might get more business if tensions lead to increased military spending.",
-      "affected_companies": [
-        "ExxonMobil",
-        "BP",
-        "Lockheed Martin",
-        "Raytheon"
-      ],
-      "affected_sectors": [
-        "Energy",
-        "Industrials",
-        "Defense"
-      ],
+      "affected_companies": ["ExxonMobil", "BP", "Lockheed Martin", "Raytheon"],
+      "affected_sectors": ["Energy", "Industrials", "Defense"],
       "impact_direction": "mixed",
       "scores": {
         "total": 8.83,
@@ -198,18 +141,8 @@
       "category": "world",
       "reasoning_chain": "China's focus on advanced technology → Increased demand for semiconductors and rare earths → Supply chain competition for key inputs → Higher costs for tech and EV companies → Potential margin pressure or price increases",
       "layman_explanation": "China's big tech push could make computer chips and electric car batteries more expensive, affecting companies like Nvidia and Tesla, but might create opportunities for suppliers.",
-      "affected_companies": [
-        "Nvidia",
-        "ASML",
-        "Tesla",
-        "Albemarle"
-      ],
-      "affected_sectors": [
-        "Technology",
-        "Semiconductors",
-        "Renewable Energy",
-        "Rare Earth Metals"
-      ],
+      "affected_companies": ["Nvidia", "ASML", "Tesla", "Albemarle"],
+      "affected_sectors": ["Technology", "Semiconductors", "Renewable Energy", "Rare Earth Metals"],
       "impact_direction": "mixed",
       "scores": {
         "total": 8.75,
