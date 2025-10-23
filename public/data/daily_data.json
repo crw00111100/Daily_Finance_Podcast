@@ -1,98 +1,141 @@
 {
   "date": "2025-10-24",
+  "generated_at": "2025-10-24T00:48:27.539400",
   "podcast_url": "/podcasts/podcast_2025-10-24.mp3",
-  "total_stories": 7,
+  "podcast_duration": "15:00",
+  "total_stories": 6,
   "stories": [
     {
       "id": 1,
       "rank": 1,
-      "title": "Typhoon approaching Taiwan, TSMC factory on alert",
-      "reasoning_chain": "Typhoon → TSMC shutdown → chip shortage → Apple supply chain → stock price impact",
-      "layman_explanation": "Your next iPhone may arrive later than expected",
-      "affected_companies": ["TSMC", "Apple", "Nvidia"],
+      "title": "Trump says Putin talks 'don't go anywhere' as he imposes new sanctions",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/cd6758pn6ylo?at_medium=RSS&at_campaign=rss",
+      "published": "2025-10-23T11:45:10",
+      "category": "world",
+      "reasoning_chain": "US sanctions on Rosneft and Lukoil → Reduced Russian oil supply → Global oil prices rise → Higher fuel costs for airlines and shipping → Increased operating expenses for energy and transport companies → Potential profit squeeze and fare increases",
+      "layman_explanation": "Your flight tickets and gas prices might go up—new US sanctions on Russian oil companies could tighten global supply, making fuel more expensive for airlines and energy firms.",
+      "affected_companies": ["ExxonMobil", "Chevron", "Delta Air Lines", "United Airlines"],
+      "affected_sectors": ["Energy", "Transportation", "Airlines"],
       "impact_direction": "negative",
-      "source_url": "https://example.com/news/tsmc-typhoon",
       "scores": {
-        "total": 9.15
+        "total": 8.85,
+        "relevance": 9.0,
+        "novelty": 10.0,
+        "impact": 8.4,
+        "timeliness": 6.0
       }
     },
     {
       "id": 2,
       "rank": 2,
-      "title": "Federal Reserve signals potential rate cut in Q4",
-      "reasoning_chain": "Inflation cooling → Fed rate cut → cheaper loans → stock market rally → consumer spending boost",
-      "layman_explanation": "Mortgage rates and credit card interest could drop soon",
-      "affected_companies": ["JPMorgan Chase", "Bank of America", "Wells Fargo"],
-      "impact_direction": "positive",
-      "source_url": "https://example.com/news/fed-rate-cut",
+      "title": "Vance and Rubio criticise Israeli parliament's vote on West Bank annexation",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/cn8xvj108z9o?at_medium=RSS&at_campaign=rss",
+      "published": "2025-10-23T15:35:42",
+      "category": "world",
+      "reasoning_chain": "Political tensions in West Bank → Risk of wider Middle East conflict → Potential disruption to oil shipping routes → Higher oil prices → Increased costs for energy companies and airlines → Defense spending may rise due to instability → Beneficial for defense contractors",
+      "layman_explanation": "If tensions in the Middle East escalate, it could make oil shipments riskier and more expensive, pushing up gas prices and airline ticket costs, while companies that make military equipment might see more business.",
+      "affected_companies": ["ExxonMobil", "Lockheed Martin", "Boeing"],
+      "affected_sectors": ["Energy", "Defense", "Aerospace"],
+      "impact_direction": "mixed",
       "scores": {
-        "total": 8.75
+        "total": 8.4,
+        "relevance": 7.5,
+        "novelty": 10.0,
+        "impact": 7.9,
+        "timeliness": 8.0
       }
     },
     {
       "id": 3,
       "rank": 3,
-      "title": "Oil prices surge as Middle East tensions escalate",
-      "reasoning_chain": "Geopolitical tension → oil supply concerns → crude price spike → transportation costs rise → inflation pressure",
-      "layman_explanation": "Gas prices at the pump will likely increase in coming weeks",
-      "affected_companies": ["ExxonMobil", "Chevron", "Shell"],
+      "title": "Blackouts hit Russia's Belgorod as Ukrainian drone attacks surge",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/clyl2wjp4nyo?at_medium=RSS&at_campaign=rss",
+      "published": "2025-10-23T06:19:23",
+      "category": "world",
+      "reasoning_chain": "Ukrainian drone attacks on Belgorod → Potential disruption to Russian energy infrastructure → Risk to natural gas and oil exports → Global energy supply concerns → Price volatility in energy markets → Impact on companies reliant on stable energy supplies",
+      "layman_explanation": "Attacks near Russia's energy hubs could make gas and oil supplies less reliable, potentially raising heating and fuel costs worldwide and affecting big energy companies.",
+      "affected_companies": ["Gazprom", "Rosneft", "Shell"],
+      "affected_sectors": ["Energy", "Commodities", "Industrials"],
       "impact_direction": "negative",
-      "source_url": "https://example.com/news/oil-prices",
       "scores": {
-        "total": 8.45
+        "total": 8.2,
+        "relevance": 7.5,
+        "novelty": 10.0,
+        "impact": 7.9,
+        "timeliness": 6.0
       }
     },
     {
       "id": 4,
       "rank": 4,
-      "title": "Amazon announces major AI investment for logistics",
-      "reasoning_chain": "AI investment → automated warehouses → delivery efficiency → cost reduction → competitive advantage",
-      "layman_explanation": "Your Amazon packages might arrive even faster with robot helpers",
-      "affected_companies": ["Amazon", "UPS", "FedEx"],
-      "impact_direction": "positive",
-      "source_url": "https://example.com/news/amazon-ai",
+      "title": "US kills three in second strike on alleged drug boats in the Pacific",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c98n54ek04go?at_medium=RSS&at_campaign=rss",
+      "published": "2025-10-23T12:16:51",
+      "category": "world",
+      "reasoning_chain": "US strikes on drug boats → Increased maritime security operations → Higher demand for surveillance and defense equipment → Potential disruptions to shipping routes in the Pacific → Delays in cargo transport → Increased costs for companies relying on timely deliveries → Possible impact on consumer goods availability and prices",
+      "layman_explanation": "If shipping gets tangled up due to security crackdowns, your online orders might take longer to arrive, and companies could face higher costs, possibly making everyday items a bit pricier.",
+      "affected_companies": ["Lockheed Martin", "Raytheon", "FedEx", "Coca-Cola"],
+      "affected_sectors": ["Defense", "Logistics", "Consumer Staples"],
+      "impact_direction": "negative",
       "scores": {
-        "total": 7.90
+        "total": 7.97,
+        "relevance": 6.5,
+        "novelty": 10.0,
+        "impact": 8.4,
+        "timeliness": 6.0
       }
     },
     {
       "id": 5,
       "rank": 5,
-      "title": "European auto sales decline amid EV transition challenges",
-      "reasoning_chain": "EV adoption slow → traditional car sales down → manufacturing layoffs → supply chain adjustment → market uncertainty",
-      "layman_explanation": "Car dealers are struggling as people wait for better electric vehicles",
-      "affected_companies": ["Volkswagen", "BMW", "Mercedes-Benz"],
-      "impact_direction": "neutral",
-      "source_url": "https://example.com/news/eu-auto-sales",
+      "title": "Strong winds in New Zealand leave tens of thousands without power",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/cwyp07kpgrvo?at_medium=RSS&at_campaign=rss",
+      "published": "2025-10-23T06:36:52",
+      "category": "world",
+      "reasoning_chain": "Strong winds in Wellington → Power outages disrupt local businesses and infrastructure → Increased demand for emergency repairs and insurance claims → Potential delays in port operations affecting regional trade → Short-term impact on utility revenues and insurance payouts",
+      "layman_explanation": "When strong winds knock out power, it can mean more repair bills for utility companies and higher costs for insurers, while local shops might lose sales from closures.",
+      "affected_companies": ["Meridian Energy", "Vector Limited", "IAG Group"],
+      "affected_sectors": ["Utilities", "Insurance", "Consumer Discretionary"],
+      "impact_direction": "negative",
       "scores": {
-        "total": 7.35
+        "total": 7.57,
+        "relevance": 6.5,
+        "novelty": 9.5,
+        "impact": 7.4,
+        "timeliness": 6.0
       }
     },
     {
       "id": 6,
       "rank": 6,
-      "title": "Tech giants face new EU regulations on data privacy",
-      "reasoning_chain": "New regulations → compliance costs → operational changes → potential fines → business model adaptation",
-      "layman_explanation": "Facebook and Google will have stricter rules on how they use your data",
-      "affected_companies": ["Meta", "Google", "Microsoft"],
-      "impact_direction": "negative",
-      "source_url": "https://example.com/news/eu-tech-regulation",
+      "title": "France backing away from pledge to intercept migrant boats, sources tell BBC",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/cn8vr95n5n3o?at_medium=RSS&at_campaign=rss",
+      "published": "2025-10-23T12:07:29",
+      "category": "world",
+      "reasoning_chain": "France migrant policy shift → Potential for increased migrant arrivals in UK → Higher UK border security spending → Possible contracts for defense firms like Thales → Disruptions to cross-Channel transport (e.g., ferry delays) → Impact on goods flow → Potential shortages or cost increases for UK retailers and food producers like Danone",
+      "layman_explanation": "If more migrants try to cross the Channel, the UK might spend more on border tech, helping companies like Thales, but ferry delays could make some groceries harder to get or pricier in Britain.",
+      "affected_companies": ["Thales", "Airbus", "Danone"],
+      "affected_sectors": ["Defense", "Transportation", "Consumer Staples"],
+      "impact_direction": "mixed",
       "scores": {
-        "total": 6.80
-      }
-    },
-    {
-      "id": 7,
-      "rank": 7,
-      "title": "Bitcoin reaches new yearly high as institutional adoption grows",
-      "reasoning_chain": "Institutional buying → crypto legitimacy → price surge → retail FOMO → market volatility",
-      "layman_explanation": "Big banks are finally getting serious about cryptocurrency investments",
-      "affected_companies": ["Coinbase", "BlackRock", "MicroStrategy"],
-      "impact_direction": "positive",
-      "source_url": "https://example.com/news/bitcoin-surge",
-      "scores": {
-        "total": 6.50
+        "total": 7.55,
+        "relevance": 6.0,
+        "novelty": 10.0,
+        "impact": 7.4,
+        "timeliness": 6.0
       }
     }
-  ]
+  ],
+  "statistics": {
+    "average_score": 8.09,
+    "top_story_score": 8.85,
+    "total_companies": 18,
+    "total_sectors": 12
+  }
 }
