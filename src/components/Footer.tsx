@@ -19,15 +19,17 @@ const Footer = () => {
     const links = [];
     const today = new Date();
     
-    for (let i = 1; i <= 7; i++) {
+    // Show only 6 past days (as files older than 7 days are auto-deleted)
+    for (let i = 1; i <= 6; i++) {
       const date = new Date(today);
       date.setDate(date.getDate() - i);
-      const dateString = date.toISOString().split('T')[0];
+      // Format date in local time zone
+      const dateString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
       const displayDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       
       links.push({
         date: displayDate,
-        url: `/data/daily_data_${dateString}.json`
+        url: `/?date=${dateString}`
       });
     }
     
@@ -61,6 +63,14 @@ const Footer = () => {
               📅 Past Podcasts
             </h3>
             <ul className="space-y-2">
+              <li>
+                <a
+                  href="/"
+                  className="text-primary hover:text-primary/80 transition-colors text-sm font-semibold"
+                >
+                  📍 Today
+                </a>
+              </li>
               {generateArchiveLinks().map((link, index) => (
                 <li key={index}>
                   <a
