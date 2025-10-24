@@ -37,9 +37,10 @@ const Index = () => {
   useEffect(() => {
     const loadData = async () => {
       try {
-        // Get date from URL parameter or use today's date
+        // Get date from URL parameter or use today's date in local time zone
         const dateParam = searchParams.get("date");
-        const today = new Date().toISOString().split("T")[0]; // Format: 2025-10-24
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; // Format: 2025-10-24 in local time
         const targetDate = dateParam || today;
         setViewingDate(targetDate);
         

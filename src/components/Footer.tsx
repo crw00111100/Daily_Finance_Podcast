@@ -23,7 +23,8 @@ const Footer = () => {
     for (let i = 1; i <= 6; i++) {
       const date = new Date(today);
       date.setDate(date.getDate() - i);
-      const dateString = date.toISOString().split('T')[0];
+      // Format date in local time zone
+      const dateString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
       const displayDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       
       links.push({
