@@ -148,15 +148,17 @@ const Index = () => {
       {/* Header */}
       <header className="bg-card/80 backdrop-blur-sm border-b border-border sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
-              <TrendingUp className="w-7 h-7 text-primary-foreground" />
+          <a href="/" className="block hover:opacity-80 transition-opacity">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+                <TrendingUp className="w-7 h-7 text-primary-foreground" />
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold text-card-foreground">Daily Finance Podcast</h1>
+                <p className="text-muted-foreground">Discover Global Events & Market Connections</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-3xl font-bold text-card-foreground">Daily Finance Podcast</h1>
-              <p className="text-muted-foreground">Discover Global Events & Market Connections</p>
-            </div>
-          </div>
+          </a>
           <p className="text-lg font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             📅 {formatDate(viewingDate)}
           </p>

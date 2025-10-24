@@ -63,6 +63,14 @@ const Footer = () => {
               📅 Past Podcasts
             </h3>
             <ul className="space-y-2">
+              <li>
+                <a
+                  href="/"
+                  className="text-primary hover:text-primary/80 transition-colors text-sm font-semibold"
+                >
+                  📍 Today
+                </a>
+              </li>
               {generateArchiveLinks().map((link, index) => (
                 <li key={index}>
                   <a
