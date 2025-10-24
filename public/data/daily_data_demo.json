@@ -1,0 +1,98 @@
+{
+  "date": "2025-10-24",
+  "podcast_url": "/podcasts/podcast_2025-10-24.mp3",
+  "total_stories": 7,
+  "stories": [
+    {
+      "id": 1,
+      "rank": 1,
+      "title": "Typhoon approaching Taiwan, TSMC factory on alert",
+      "reasoning_chain": "Typhoon → TSMC shutdown → chip shortage → Apple supply chain → stock price impact",
+      "layman_explanation": "Your next iPhone may arrive later than expected",
+      "affected_companies": ["TSMC", "Apple", "Nvidia"],
+      "impact_direction": "negative",
+      "source_url": "https://example.com/news/tsmc-typhoon",
+      "scores": {
+        "total": 9.15
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "title": "Federal Reserve signals potential rate cut in Q4",
+      "reasoning_chain": "Inflation cooling → Fed rate cut → cheaper loans → stock market rally → consumer spending boost",
+      "layman_explanation": "Mortgage rates and credit card interest could drop soon",
+      "affected_companies": ["JPMorgan Chase", "Bank of America", "Wells Fargo"],
+      "impact_direction": "positive",
+      "source_url": "https://example.com/news/fed-rate-cut",
+      "scores": {
+        "total": 8.75
+      }
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "title": "Oil prices surge as Middle East tensions escalate",
+      "reasoning_chain": "Geopolitical tension → oil supply concerns → crude price spike → transportation costs rise → inflation pressure",
+      "layman_explanation": "Gas prices at the pump will likely increase in coming weeks",
+      "affected_companies": ["ExxonMobil", "Chevron", "Shell"],
+      "impact_direction": "negative",
+      "source_url": "https://example.com/news/oil-prices",
+      "scores": {
+        "total": 8.45
+      }
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "title": "Amazon announces major AI investment for logistics",
+      "reasoning_chain": "AI investment → automated warehouses → delivery efficiency → cost reduction → competitive advantage",
+      "layman_explanation": "Your Amazon packages might arrive even faster with robot helpers",
+      "affected_companies": ["Amazon", "UPS", "FedEx"],
+      "impact_direction": "positive",
+      "source_url": "https://example.com/news/amazon-ai",
+      "scores": {
+        "total": 7.90
+      }
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "title": "European auto sales decline amid EV transition challenges",
+      "reasoning_chain": "EV adoption slow → traditional car sales down → manufacturing layoffs → supply chain adjustment → market uncertainty",
+      "layman_explanation": "Car dealers are struggling as people wait for better electric vehicles",
+      "affected_companies": ["Volkswagen", "BMW", "Mercedes-Benz"],
+      "impact_direction": "neutral",
+      "source_url": "https://example.com/news/eu-auto-sales",
+      "scores": {
+        "total": 7.35
+      }
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "title": "Tech giants face new EU regulations on data privacy",
+      "reasoning_chain": "New regulations → compliance costs → operational changes → potential fines → business model adaptation",
+      "layman_explanation": "Facebook and Google will have stricter rules on how they use your data",
+      "affected_companies": ["Meta", "Google", "Microsoft"],
+      "impact_direction": "negative",
+      "source_url": "https://example.com/news/eu-tech-regulation",
+      "scores": {
+        "total": 6.80
+      }
+    },
+    {
+      "id": 7,
+      "rank": 7,
+      "title": "Bitcoin reaches new yearly high as institutional adoption grows",
+      "reasoning_chain": "Institutional buying → crypto legitimacy → price surge → retail FOMO → market volatility",
+      "layman_explanation": "Big banks are finally getting serious about cryptocurrency investments",
+      "affected_companies": ["Coinbase", "BlackRock", "MicroStrategy"],
+      "impact_direction": "positive",
+      "source_url": "https://example.com/news/bitcoin-surge",
+      "scores": {
+        "total": 6.50
+      }
+    }
+  ]
+}
