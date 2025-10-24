@@ -9,6 +9,8 @@ interface AudioPlayerProps {
 }
 
 const AudioPlayer = ({ podcastUrl, onError }: AudioPlayerProps) => {
+  // ===== New: Dynamically construct audio URL =====
+  const [actualPodcastUrl, setActualPodcastUrl] = useState<string>("");
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -17,6 +19,42 @@ const AudioPlayer = ({ podcastUrl, onError }: AudioPlayerProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  // ===== Added: Check if audio file exists =====
+  useEffect(() => {
+    const checkAndSetAudioUrl = async () => {
+      const today = new Date().toISOString().split("T")[0];
+      
+      // Try multiple possible file formats
+      const possibleUrls = [
+        `/podcasts/podcast_${today}.mp3`,
+        `/podcasts/podcast_${today}.m4a`,
+        podcastUrl, // Original URL as a fallback
+      ];
+      
+      for (const url of possibleUrls) {
+        try {
+          const response = await fetch(url, { method: 'HEAD' });
+          if (response.ok) {
+            console.log(`✅ Found audio file: ${url}`);
+            setActualPodcastUrl(url);
+            setHasError(false);
+            return;
+          }
+        } catch (error) {
+          console.log(`⏭️ ${url} does not exist, trying next one`);
+        }
+      }
+      
+      // If none exist
+      console.warn('⚠️ No audio file found');
+      setHasError(true);
+      setIsLoading(false);
+      onError?.();
+    };
+    
+    checkAndSetAudioUrl();
+  }, [podcastUrl, onError]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -120,7 +158,7 @@ const AudioPlayer = ({ podcastUrl, onError }: AudioPlayerProps) => {
 
   return (
     <div className="bg-card rounded-xl p-6 shadow-lg border border-border">
-      <audio ref={audioRef} src={podcastUrl} preload="metadata" />
+      <audio ref={audioRef} src={actualPodcastUrl} preload="metadata" />
       
       <div className="flex items-center gap-4">
         <Button
