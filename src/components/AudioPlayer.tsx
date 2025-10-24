@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 
 interface AudioPlayerProps {
+  targetDate: string;
   podcastUrl: string;
   onError?: () => void;
 }
 
-const AudioPlayer = ({ podcastUrl, onError }: AudioPlayerProps) => {
+const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
   // ===== New: Dynamically construct audio URL =====
   const [actualPodcastUrl, setActualPodcastUrl] = useState<string>("");
   const [isPlaying, setIsPlaying] = useState(false);
@@ -23,12 +24,10 @@ const AudioPlayer = ({ podcastUrl, onError }: AudioPlayerProps) => {
   // ===== Added: Check if audio file exists =====
   useEffect(() => {
     const checkAndSetAudioUrl = async () => {
-      const today = new Date().toISOString().split("T")[0];
-      
-      // Try multiple possible file formats
+      // Try multiple possible file formats for the target date
       const possibleUrls = [
-        `/podcasts/podcast_${today}.mp3`,
-        `/podcasts/podcast_${today}.m4a`,
+        `/podcasts/podcast_${targetDate}.mp3`,
+        `/podcasts/podcast_${targetDate}.m4a`,
         podcastUrl, // Original URL as a fallback
       ];
       
@@ -54,7 +53,7 @@ const AudioPlayer = ({ podcastUrl, onError }: AudioPlayerProps) => {
     };
     
     checkAndSetAudioUrl();
-  }, [podcastUrl, onError]);
+  }, [targetDate, podcastUrl, onError]);
 
   useEffect(() => {
     const audio = audioRef.current;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { TrendingUp } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import AudioPlayer from "@/components/AudioPlayer";
 import StoryCard from "@/components/StoryCard";
 import Footer from "@/components/Footer";
@@ -27,41 +28,50 @@ interface DailyData {
 }
 
 const Index = () => {
+  const [searchParams] = useSearchParams();
   const [data, setData] = useState<DailyData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [viewingDate, setViewingDate] = useState<string>("");
 
   useEffect(() => {
     const loadData = async () => {
       try {
-        // Get today's date
+        // Get date from URL parameter or use today's date
+        const dateParam = searchParams.get("date");
         const today = new Date().toISOString().split("T")[0]; // Format: 2025-10-24
+        const targetDate = dateParam || today;
+        setViewingDate(targetDate);
         
-        // Check localStorage first
+        // Check localStorage first (only for current date)
         const cachedData = localStorage.getItem("daily_data");
         const cacheDate = localStorage.getItem("daily_data_date");
 
-        if (cachedData && cacheDate === today) {
+        if (cachedData && cacheDate === targetDate && targetDate === today) {
           setData(JSON.parse(cachedData));
           setIsLoading(false);
           return;
         }
 
-        // ===== MODIFICATION: use date-specific filename =====
-        const jsonPath = `/data/daily_data_${today}.json`;
+        // Load date-specific file
+        const jsonPath = `/data/daily_data_${targetDate}.json`;
         console.log(`Attempting to load: ${jsonPath}`);
         
         const response = await fetch(jsonPath);
         
         if (!response.ok) {
-          // If today's file doesn't exist, fall back to demo data
-          console.warn(`File not found: ${jsonPath}，loading demo data`);
+          // If file doesn't exist, fall back to demo data
+          console.warn(`File not found: ${jsonPath}, loading demo data`);
           const demoResponse = await fetch("/data/daily_data_demo.json");
           
           if (demoResponse.ok) {
             const demoData: DailyData = await demoResponse.json();
             setData(demoData);
-            toast.info("Showing demo data while today's content is being prepared");
+            if (targetDate === today) {
+              toast.info("Today's content is being prepared");
+            } else {
+              toast.info("Content not available for this date");
+            }
           } else {
             throw new Error("Failed to load data");
           }
@@ -72,9 +82,11 @@ const Index = () => {
 
         const jsonData: DailyData = await response.json();
 
-        // Cache the data
-        localStorage.setItem("daily_data", JSON.stringify(jsonData));
-        localStorage.setItem("daily_data_date", today);
+        // Cache the data (only for today)
+        if (targetDate === today) {
+          localStorage.setItem("daily_data", JSON.stringify(jsonData));
+          localStorage.setItem("daily_data_date", today);
+        }
 
         setData(jsonData);
         setIsLoading(false);
@@ -88,7 +100,7 @@ const Index = () => {
     };
 
     loadData();
-  }, []);
+  }, [searchParams]);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -145,7 +157,7 @@ const Index = () => {
             </div>
           </div>
           <p className="text-lg font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            📅 {formatDate(data.date)}
+            📅 {formatDate(viewingDate)}
           </p>
         </div>
       </header>
@@ -156,6 +168,7 @@ const Index = () => {
         <section className="mb-12 animate-fade-in">
           <h2 className="text-2xl font-bold text-card-foreground mb-4 flex items-center gap-2">🎙️ Today's Podcast</h2>
           <AudioPlayer
+            targetDate={viewingDate}
             podcastUrl={data.podcast_url}
             onError={() => toast.info("Podcast is being generated. Check back soon!")}
           />

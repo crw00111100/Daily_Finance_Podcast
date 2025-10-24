@@ -19,7 +19,8 @@ const Footer = () => {
     const links = [];
     const today = new Date();
     
-    for (let i = 1; i <= 7; i++) {
+    // Show only 6 past days (as files older than 7 days are auto-deleted)
+    for (let i = 1; i <= 6; i++) {
       const date = new Date(today);
       date.setDate(date.getDate() - i);
       const dateString = date.toISOString().split('T')[0];
@@ -27,7 +28,7 @@ const Footer = () => {
       
       links.push({
         date: displayDate,
-        url: `/data/daily_data_${dateString}.json`
+        url: `/?date=${dateString}`
       });
     }
     
