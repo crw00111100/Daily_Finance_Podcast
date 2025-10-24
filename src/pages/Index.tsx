@@ -34,10 +34,12 @@ const Index = () => {
   useEffect(() => {
     const loadData = async () => {
       try {
+        // Get today's date
+        const today = new Date().toISOString().split("T")[0]; // Format: 2025-10-24
+        
         // Check localStorage first
         const cachedData = localStorage.getItem("daily_data");
         const cacheDate = localStorage.getItem("daily_data_date");
-        const today = new Date().toISOString().split("T")[0];
 
         if (cachedData && cacheDate === today) {
           setData(JSON.parse(cachedData));
@@ -45,10 +47,27 @@ const Index = () => {
           return;
         }
 
-        // Fetch from JSON file
-        const response = await fetch("/data/daily_data.json");
+        // ===== MODIFICATION: use date-specific filename =====
+        const jsonPath = `/data/daily_data_${today}.json`;
+        console.log(`Attempting to load: ${jsonPath}`);
+        
+        const response = await fetch(jsonPath);
+        
         if (!response.ok) {
-          throw new Error("Failed to load data");
+          // If today's file doesn't exist, fall back to demo data
+          console.warn(`File not found: ${jsonPath}，loading demo data`);
+          const demoResponse = await fetch("/data/daily_data_demo.json");
+          
+          if (demoResponse.ok) {
+            const demoData: DailyData = await demoResponse.json();
+            setData(demoData);
+            toast.info("Showing demo data while today's content is being prepared");
+          } else {
+            throw new Error("Failed to load data");
+          }
+          
+          setIsLoading(false);
+          return;
         }
 
         const jsonData: DailyData = await response.json();
@@ -59,6 +78,7 @@ const Index = () => {
         
         setData(jsonData);
         setIsLoading(false);
+        
       } catch (err) {
         console.error("Error loading data:", err);
         setError("Unable to load today's financial news. Please try again later.");
