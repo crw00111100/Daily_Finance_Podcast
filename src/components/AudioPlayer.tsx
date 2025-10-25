@@ -55,11 +55,21 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     checkAndSetAudioUrl();
   }, [targetDate, podcastUrl, onError]);
 
+  // Load audio when URL is set
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !actualPodcastUrl) return;
+    
+    console.log('🎵 Loading audio:', actualPodcastUrl);
+    audio.load(); // Explicitly trigger load
+  }, [actualPodcastUrl]);
+
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     const handleLoadedMetadata = () => {
+      console.log('📊 Audio metadata loaded. Duration:', audio.duration);
       setDuration(audio.duration);
       setIsLoading(false);
     };
