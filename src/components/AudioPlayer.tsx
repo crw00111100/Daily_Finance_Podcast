@@ -24,25 +24,20 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
   // ===== Added: Check if audio file exists =====
   useEffect(() => {
     const checkAndSetAudioUrl = async () => {
-      setIsLoading(true);
-      setHasError(false);
-      setActualPodcastUrl("");
-      
       // Try multiple possible file formats for the target date
       const possibleUrls = [
         `/podcasts/podcast_${targetDate}.mp3`,
         `/podcasts/podcast_${targetDate}.m4a`,
+        podcastUrl, // Original URL as a fallback
       ];
       
-      let fileFound = false;
       for (const url of possibleUrls) {
         try {
           const response = await fetch(url, { method: 'HEAD' });
-          if (response.ok && response.status === 200) {
+          if (response.ok) {
             console.log(`✅ Found audio file: ${url}`);
             setActualPodcastUrl(url);
             setHasError(false);
-            fileFound = true;
             return;
           }
         } catch (error) {
@@ -51,13 +46,10 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
       }
       
       // If none exist
-      if (!fileFound) {
-        console.warn('⚠️ No audio file found for', targetDate);
-        setHasError(true);
-        setIsLoading(false);
-        setActualPodcastUrl("");
-        onError?.();
-      }
+      console.warn('⚠️ No audio file found');
+      setHasError(true);
+      setIsLoading(false);
+      onError?.();
     };
     
     checkAndSetAudioUrl();
