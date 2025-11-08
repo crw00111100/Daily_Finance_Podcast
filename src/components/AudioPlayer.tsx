@@ -10,7 +10,6 @@ interface AudioPlayerProps {
 }
 
 const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
-  // ===== New: Dynamically construct audio URL =====
   const [actualPodcastUrl, setActualPodcastUrl] = useState<string>("");
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -21,14 +20,13 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
   const [hasError, setHasError] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  // ===== Added: Check if audio file exists =====
+  // ===== Check if audio file exists =====
   useEffect(() => {
     const checkAndSetAudioUrl = async () => {
-      // Try multiple possible file formats for the target date
       const possibleUrls = [
         `/podcasts/podcast_${targetDate}.mp3`,
         `/podcasts/podcast_${targetDate}.m4a`,
-        podcastUrl, // Original URL as a fallback
+        podcastUrl,
       ];
       
       for (const url of possibleUrls) {
@@ -38,6 +36,7 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
             console.log(`✅ Found audio file: ${url}`);
             setActualPodcastUrl(url);
             setHasError(false);
+            setIsLoading(true); // ← 重要：重置loading状态
             return;
           }
         } catch (error) {
@@ -45,7 +44,6 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
         }
       }
       
-      // If none exist
       console.warn('⚠️ No audio file found');
       setHasError(true);
       setIsLoading(false);
@@ -55,11 +53,21 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     checkAndSetAudioUrl();
   }, [targetDate, podcastUrl, onError]);
 
+  // ===== Setup audio event listeners =====
+  // 修复：添加 actualPodcastUrl 依赖
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
+    
+    // 如果URL还没设置，不添加监听器
+    if (!audio || !actualPodcastUrl) {
+      console.log('⏳ Waiting for audio URL...');
+      return;
+    }
+
+    console.log('🎵 Setting up audio listeners for:', actualPodcastUrl);
 
     const handleLoadedMetadata = () => {
+      console.log('📊 Metadata loaded! Duration:', audio.duration);
       setDuration(audio.duration);
       setIsLoading(false);
     };
@@ -73,24 +81,36 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
       setCurrentTime(0);
     };
 
-    const handleError = () => {
+    const handleError = (e: Event) => {
+      console.error('❌ Audio error:', e);
       setHasError(true);
       setIsLoading(false);
       onError?.();
     };
 
+    const handleCanPlay = () => {
+      console.log('✅ Audio ready to play');
+    };
+
+    // 添加所有事件监听
     audio.addEventListener("loadedmetadata", handleLoadedMetadata);
     audio.addEventListener("timeupdate", handleTimeUpdate);
     audio.addEventListener("ended", handleEnded);
     audio.addEventListener("error", handleError);
+    audio.addEventListener("canplay", handleCanPlay);
+
+    // 强制重新加载audio
+    audio.load();
 
     return () => {
+      console.log('🧹 Cleaning up audio listeners');
       audio.removeEventListener("loadedmetadata", handleLoadedMetadata);
       audio.removeEventListener("timeupdate", handleTimeUpdate);
       audio.removeEventListener("ended", handleEnded);
       audio.removeEventListener("error", handleError);
+      audio.removeEventListener("canplay", handleCanPlay);
     };
-  }, [onError]);
+  }, [actualPodcastUrl, onError]); // ← 关键修复：添加 actualPodcastUrl
 
   const togglePlayPause = () => {
     const audio = audioRef.current;
@@ -99,7 +119,9 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     if (isPlaying) {
       audio.pause();
     } else {
-      audio.play();
+      audio.play().catch(err => {
+        console.error('Play failed:', err);
+      });
     }
     setIsPlaying(!isPlaying);
   };
@@ -136,7 +158,7 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
   };
 
   const formatTime = (time: number) => {
-    if (isNaN(time)) return "0:00";
+    if (isNaN(time) || time === 0) return "0:00";
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds.toString().padStart(2, "0")}`;
@@ -157,14 +179,18 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
 
   return (
     <div className="bg-card rounded-xl p-6 shadow-lg border border-border">
-      <audio ref={audioRef} src={actualPodcastUrl} preload="metadata" />
+      <audio 
+        ref={audioRef} 
+        src={actualPodcastUrl} 
+        preload="metadata"
+      />
       
       <div className="flex items-center gap-4">
         <Button
           variant="default"
           size="lg"
           onClick={togglePlayPause}
-          disabled={isLoading}
+          disabled={isLoading || !actualPodcastUrl}
           className="rounded-full w-14 h-14 flex items-center justify-center bg-primary hover:bg-primary/90"
         >
           {isPlaying ? (
@@ -185,7 +211,7 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
               step={1}
               onValueChange={handleSeek}
               className="flex-1"
-              disabled={isLoading}
+              disabled={isLoading || !duration}
             />
             <span className="text-sm font-medium text-muted-foreground min-w-[45px]">
               {formatTime(duration)}
