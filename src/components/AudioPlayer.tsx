@@ -33,18 +33,24 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
         try {
           const response = await fetch(url, { method: 'HEAD' });
           if (response.ok) {
-            console.log(`✅ Found audio file: ${url}`);
+            if (import.meta.env.DEV) {
+              console.log(`✅ Found audio file: ${url}`);
+            }
             setActualPodcastUrl(url);
             setHasError(false);
             setIsLoading(true);
             return;
           }
         } catch (error) {
-          console.log(`⏭️ ${url} does not exist, trying next one`);
+          if (import.meta.env.DEV) {
+            console.log(`⏭️ ${url} does not exist, trying next one`);
+          }
         }
       }
       
-      console.warn('⚠️ No audio file found');
+      if (import.meta.env.DEV) {
+        console.warn('⚠️ No audio file found');
+      }
       setHasError(true);
       setIsLoading(false);
       onError?.();
@@ -57,14 +63,20 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     const audio = audioRef.current;
     
     if (!audio || !actualPodcastUrl) {
-      console.log('⏳ Waiting for audio URL...');
+      if (import.meta.env.DEV) {
+        console.log('⏳ Waiting for audio URL...');
+      }
       return;
     }
 
-    console.log('🎵 Setting up audio listeners for:', actualPodcastUrl);
+    if (import.meta.env.DEV) {
+      console.log('🎵 Setting up audio listeners for:', actualPodcastUrl);
+    }
 
     const handleLoadedMetadata = () => {
-      console.log('📊 Metadata loaded! Duration:', audio.duration);
+      if (import.meta.env.DEV) {
+        console.log('📊 Metadata loaded! Duration:', audio.duration);
+      }
       setDuration(audio.duration);
       setIsLoading(false);
     };
@@ -82,23 +94,31 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     };
 
     const handleError = (e: Event) => {
-      console.error('❌ Audio error:', e);
+      if (import.meta.env.DEV) {
+        console.error('❌ Audio error:', e);
+      }
       setHasError(true);
       setIsLoading(false);
       onError?.();
     };
 
     const handleCanPlay = () => {
-      console.log('✅ Audio ready to play');
+      if (import.meta.env.DEV) {
+        console.log('✅ Audio ready to play');
+      }
     };
 
     // ← 新增：监听 seeking 和 seeked 事件
     const handleSeeking = () => {
-      console.log('🔄 Audio seeking...');
+      if (import.meta.env.DEV) {
+        console.log('🔄 Audio seeking...');
+      }
     };
 
     const handleSeeked = () => {
-      console.log('✅ Audio seeked to:', audio.currentTime);
+      if (import.meta.env.DEV) {
+        console.log('✅ Audio seeked to:', audio.currentTime);
+      }
       isSeeking.current = false;
     };
 
@@ -113,7 +133,9 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     audio.load();
 
     return () => {
-      console.log('🧹 Cleaning up audio listeners');
+      if (import.meta.env.DEV) {
+        console.log('🧹 Cleaning up audio listeners');
+      }
       audio.removeEventListener("loadedmetadata", handleLoadedMetadata);
       audio.removeEventListener("timeupdate", handleTimeUpdate);
       audio.removeEventListener("ended", handleEnded);
@@ -132,7 +154,9 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
       audio.pause();
     } else {
       audio.play().catch(err => {
-        console.error('Play failed:', err);
+        if (import.meta.env.DEV) {
+          console.error('Play failed:', err);
+        }
       });
     }
     setIsPlaying(!isPlaying);
@@ -147,11 +171,15 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     
     // 验证时间范围
     if (newTime < 0 || newTime > duration) {
-      console.warn('Invalid seek time:', newTime);
+      if (import.meta.env.DEV) {
+        console.warn('Invalid seek time:', newTime);
+      }
       return;
     }
 
-    console.log(`⏩ Seeking from ${audio.currentTime.toFixed(2)}s to ${newTime.toFixed(2)}s`);
+    if (import.meta.env.DEV) {
+      console.log(`⏩ Seeking from ${audio.currentTime.toFixed(2)}s to ${newTime.toFixed(2)}s`);
+    }
     
     isSeeking.current = true;
     
@@ -159,7 +187,9 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
       audio.currentTime = newTime;
       setCurrentTime(newTime);
     } catch (error) {
-      console.error('Seek failed:', error);
+      if (import.meta.env.DEV) {
+        console.error('Seek failed:', error);
+      }
       isSeeking.current = false;
     }
   };
