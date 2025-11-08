@@ -18,9 +18,9 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
   const [isMuted, setIsMuted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+  const [isSeeking, setIsSeeking] = useState(false); // ← 新增
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  // ===== Check if audio file exists =====
   useEffect(() => {
     const checkAndSetAudioUrl = async () => {
       const possibleUrls = [
@@ -36,7 +36,7 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
             console.log(`✅ Found audio file: ${url}`);
             setActualPodcastUrl(url);
             setHasError(false);
-            setIsLoading(true); // ← 重要：重置loading状态
+            setIsLoading(true);
             return;
           }
         } catch (error) {
@@ -53,12 +53,9 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     checkAndSetAudioUrl();
   }, [targetDate, podcastUrl, onError]);
 
-  // ===== Setup audio event listeners =====
-  // 修复：添加 actualPodcastUrl 依赖
   useEffect(() => {
     const audio = audioRef.current;
     
-    // 如果URL还没设置，不添加监听器
     if (!audio || !actualPodcastUrl) {
       console.log('⏳ Waiting for audio URL...');
       return;
@@ -73,7 +70,10 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     };
 
     const handleTimeUpdate = () => {
-      setCurrentTime(audio.currentTime);
+      // ← 修改：只有不在拖动时才更新
+      if (!isSeeking) {
+        setCurrentTime(audio.currentTime);
+      }
     };
 
     const handleEnded = () => {
@@ -92,14 +92,12 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
       console.log('✅ Audio ready to play');
     };
 
-    // 添加所有事件监听
     audio.addEventListener("loadedmetadata", handleLoadedMetadata);
     audio.addEventListener("timeupdate", handleTimeUpdate);
     audio.addEventListener("ended", handleEnded);
     audio.addEventListener("error", handleError);
     audio.addEventListener("canplay", handleCanPlay);
 
-    // 强制重新加载audio
     audio.load();
 
     return () => {
@@ -110,7 +108,7 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
       audio.removeEventListener("error", handleError);
       audio.removeEventListener("canplay", handleCanPlay);
     };
-  }, [actualPodcastUrl, onError]); // ← 关键修复：添加 actualPodcastUrl
+  }, [actualPodcastUrl, onError, isSeeking]); // ← 添加 isSeeking 依赖
 
   const togglePlayPause = () => {
     const audio = audioRef.current;
@@ -126,12 +124,23 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     setIsPlaying(!isPlaying);
   };
 
-  const handleSeek = (value: number[]) => {
+  // ← 修改：拖动时预览位置
+  const handleSeekChange = (value: number[]) => {
+    setIsSeeking(true);
+    setCurrentTime(value[0]);
+  };
+
+  // ← 新增：拖动结束时跳转
+  const handleSeekCommit = (value: number[]) => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    audio.currentTime = value[0];
-    setCurrentTime(value[0]);
+    const newTime = value[0];
+    audio.currentTime = newTime;
+    setCurrentTime(newTime);
+    setIsSeeking(false);
+    
+    console.log(`⏩ Seeked to: ${newTime.toFixed(2)}s`);
   };
 
   const handleVolumeChange = (value: number[]) => {
@@ -205,11 +214,13 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
             <span className="text-sm font-medium text-muted-foreground min-w-[45px]">
               {formatTime(currentTime)}
             </span>
+            {/* ← 修改：添加 onValueCommit */}
             <Slider
               value={[currentTime]}
               max={duration || 100}
-              step={1}
-              onValueChange={handleSeek}
+              step={0.1}
+              onValueChange={handleSeekChange}
+              onValueCommit={handleSeekCommit}
               className="flex-1"
               disabled={isLoading || !duration}
             />
