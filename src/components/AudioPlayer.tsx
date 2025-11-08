@@ -18,8 +18,8 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
   const [isMuted, setIsMuted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
-  const [isSeeking, setIsSeeking] = useState(false); // ← 新增
   const audioRef = useRef<HTMLAudioElement>(null);
+  const isSeeking = useRef(false); // ← 改用 useRef 而不是 useState
 
   useEffect(() => {
     const checkAndSetAudioUrl = async () => {
@@ -70,8 +70,8 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     };
 
     const handleTimeUpdate = () => {
-      // ← 修改：只有不在拖动时才更新
-      if (!isSeeking) {
+      // 使用 ref 检查，避免 re-render
+      if (!isSeeking.current) {
         setCurrentTime(audio.currentTime);
       }
     };
@@ -92,11 +92,23 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
       console.log('✅ Audio ready to play');
     };
 
+    // ← 新增：监听 seeking 和 seeked 事件
+    const handleSeeking = () => {
+      console.log('🔄 Audio seeking...');
+    };
+
+    const handleSeeked = () => {
+      console.log('✅ Audio seeked to:', audio.currentTime);
+      isSeeking.current = false;
+    };
+
     audio.addEventListener("loadedmetadata", handleLoadedMetadata);
     audio.addEventListener("timeupdate", handleTimeUpdate);
     audio.addEventListener("ended", handleEnded);
     audio.addEventListener("error", handleError);
     audio.addEventListener("canplay", handleCanPlay);
+    audio.addEventListener("seeking", handleSeeking);
+    audio.addEventListener("seeked", handleSeeked);
 
     audio.load();
 
@@ -107,8 +119,10 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
       audio.removeEventListener("ended", handleEnded);
       audio.removeEventListener("error", handleError);
       audio.removeEventListener("canplay", handleCanPlay);
+      audio.removeEventListener("seeking", handleSeeking);
+      audio.removeEventListener("seeked", handleSeeked);
     };
-  }, [actualPodcastUrl, onError, isSeeking]); // ← 添加 isSeeking 依赖
+  }, [actualPodcastUrl, onError]);
 
   const togglePlayPause = () => {
     const audio = audioRef.current;
@@ -124,23 +138,30 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
     setIsPlaying(!isPlaying);
   };
 
-  // ← 修改：拖动时预览位置
-  const handleSeekChange = (value: number[]) => {
-    setIsSeeking(true);
-    setCurrentTime(value[0]);
-  };
-
-  // ← 新增：拖动结束时跳转
-  const handleSeekCommit = (value: number[]) => {
+  // ← 简化：只用一个函数处理所有跳转
+  const handleSeek = (value: number[]) => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !duration) return;
 
     const newTime = value[0];
-    audio.currentTime = newTime;
-    setCurrentTime(newTime);
-    setIsSeeking(false);
     
-    console.log(`⏩ Seeked to: ${newTime.toFixed(2)}s`);
+    // 验证时间范围
+    if (newTime < 0 || newTime > duration) {
+      console.warn('Invalid seek time:', newTime);
+      return;
+    }
+
+    console.log(`⏩ Seeking from ${audio.currentTime.toFixed(2)}s to ${newTime.toFixed(2)}s`);
+    
+    isSeeking.current = true;
+    
+    try {
+      audio.currentTime = newTime;
+      setCurrentTime(newTime);
+    } catch (error) {
+      console.error('Seek failed:', error);
+      isSeeking.current = false;
+    }
   };
 
   const handleVolumeChange = (value: number[]) => {
@@ -214,13 +235,12 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
             <span className="text-sm font-medium text-muted-foreground min-w-[45px]">
               {formatTime(currentTime)}
             </span>
-            {/* ← 修改：添加 onValueCommit */}
+            {/* ← 简化：只用 onValueCommit */}
             <Slider
               value={[currentTime]}
               max={duration || 100}
               step={0.1}
-              onValueChange={handleSeekChange}
-              onValueCommit={handleSeekCommit}
+              onValueCommit={handleSeek}
               className="flex-1"
               disabled={isLoading || !duration}
             />
