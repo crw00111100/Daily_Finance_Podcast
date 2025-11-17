@@ -50,12 +50,12 @@ export default {
 					border: "hsl(var(--card-border))",
 				},
 				gradient: {
-					"primary-start": "hsl(var(--gradient-primary-start))",
-					"primary-end": "hsl(var(--gradient-primary-end))",
-					"secondary-start": "hsl(var(--gradient-secondary-start))",
-					"secondary-end": "hsl(var(--gradient-secondary-end))",
-					"tertiary-start": "hsl(var(--gradient-tertiary-start))",
-					"tertiary-end": "hsl(var(--gradient-tertiary-end))",
+					"primary-start": "hsl(230 60% 85%)",
+					"primary-end": "hsl(245 55% 88%)",
+					"secondary-start": "hsl(250 50% 90%)",
+					"secondary-end": "hsl(240 45% 92%)",
+					"tertiary-start": "hsl(220 40% 93%)",
+					"tertiary-end": "hsl(200 35% 95%)",
 				},
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

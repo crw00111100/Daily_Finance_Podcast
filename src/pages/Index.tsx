@@ -143,7 +143,7 @@ const Index = () => {
             onClick={() => window.location.reload()}
             className="px-8 py-4 rounded-full shadow-glow hover:scale-105 transition-all font-medium text-white"
             style={{
-              background: 'linear-gradient(135deg, hsl(var(--gradient-primary-start)), hsl(var(--gradient-secondary-start)))'
+              background: 'linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))'
             }}
           >
             Retry
@@ -160,9 +160,9 @@ const Index = () => {
         <div className="container mx-auto px-6 py-8">
           <a href="/" className="block hover:opacity-90 transition-opacity">
             <div className="flex items-center gap-4 mb-3">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-glow relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-gradient-primary-start to-gradient-secondary-start opacity-90"></div>
-                <TrendingUp className="w-8 h-8 text-white relative z-10" />
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-glow relative overflow-hidden"
+                   style={{ background: 'linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))' }}>
+                <TrendingUp className="w-8 h-8 text-white" />
               </div>
               <div>
                 <h1 className="text-4xl font-semibold gradient-text-vibrant">Daily Finance Podcast</h1>
