@@ -58,7 +58,7 @@ const StoryCard = ({ story }: StoryCardProps) => {
           <div 
             className="flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-glow"
             style={{
-              background: `linear-gradient(135deg, hsl(var(--gradient-primary-start)), hsl(var(--gradient-secondary-start)))`
+              background: `linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))`
             }}
           >
             #{story.rank}

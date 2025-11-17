@@ -263,7 +263,7 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
             disabled={isLoading || !actualPodcastUrl}
             className="rounded-full w-16 h-16 flex items-center justify-center shadow-glow hover:scale-105 transition-transform relative overflow-hidden"
             style={{
-              background: 'linear-gradient(135deg, hsl(var(--gradient-primary-start)), hsl(var(--gradient-secondary-start)))'
+              background: 'linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))'
             }}
           >
             {isPlaying ? (
