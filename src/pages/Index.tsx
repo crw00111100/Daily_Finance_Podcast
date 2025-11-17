@@ -157,22 +157,23 @@ const Index = () => {
     <div className="min-h-screen pb-8">
       {/* Header with gradient overlay */}
       <header className="glass-strong sticky top-0 z-50 shadow-elevation">
-        <div className="container mx-auto px-6 py-8">
-          <a href="/" className="block hover:opacity-90 transition-opacity">
-            <div className="flex items-center gap-4 mb-3">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-glow relative overflow-hidden"
+        <div className="container mx-auto px-6 py-5">
+          <div className="flex items-center justify-between gap-6">
+            <a href="/" className="flex items-center gap-4 hover:opacity-90 transition-opacity">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-glow relative overflow-hidden flex-shrink-0"
                    style={{ background: 'linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))' }}>
                 <TrendingUp className="w-8 h-8 text-white" />
               </div>
               <div>
-                <h1 className="text-4xl font-semibold gradient-text-vibrant">Daily Finance Podcast</h1>
-                <p className="text-muted-foreground font-light">Discover Global Events & Market Connections</p>
+                <h1 className="text-3xl font-semibold gradient-text-vibrant">Daily Finance Podcast</h1>
+                <p className="text-sm text-muted-foreground font-light">Discover Global Events & Market Connections</p>
               </div>
-            </div>
-          </a>
-          <p className="text-xl font-medium gradient-text">
-            📅 {formatDate(viewingDate)}
-          </p>
+            </a>
+            
+            <p className="text-lg font-medium gradient-text whitespace-nowrap">
+              📅 {formatDate(viewingDate)}
+            </p>
+          </div>
         </div>
       </header>
 
