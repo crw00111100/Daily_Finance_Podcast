@@ -237,66 +237,69 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
 
   if (hasError) {
     return (
-      <div className="bg-card rounded-xl p-6 shadow-lg border border-border">
-        <div className="text-center">
-          <p className="text-muted-foreground mb-2">🎙️ Podcast Generating...</p>
-          <p className="text-sm text-muted-foreground">
-            Today's podcast is being prepared. Check back soon!
-          </p>
-        </div>
+      <div className="text-center py-8">
+        <p className="text-lg mb-2 gradient-text">🎙️ Podcast Generating...</p>
+        <p className="text-sm text-muted-foreground font-light">
+          Today's podcast is being prepared. Check back soon!
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="bg-card rounded-xl p-6 shadow-lg border border-border">
+    <div>
       <audio 
         ref={audioRef} 
         src={actualPodcastUrl} 
         preload="metadata"
       />
       
-      <div className="space-y-4">
-        <div className="flex items-center gap-4">
+      <div className="space-y-6">
+        <div className="flex items-center gap-6">
           <Button
             variant="default"
             size="lg"
             onClick={togglePlayPause}
             disabled={isLoading || !actualPodcastUrl}
-            className="rounded-full w-14 h-14 flex items-center justify-center bg-primary hover:bg-primary/90"
+            className="rounded-full w-16 h-16 flex items-center justify-center shadow-glow hover:scale-105 transition-transform relative overflow-hidden"
+            style={{
+              background: 'linear-gradient(135deg, hsl(var(--gradient-primary-start)), hsl(var(--gradient-secondary-start)))'
+            }}
           >
             {isPlaying ? (
-              <Pause className="w-6 h-6" fill="currentColor" />
+              <Pause className="w-7 h-7 text-white" fill="currentColor" />
             ) : (
-              <Play className="w-6 h-6 ml-1" fill="currentColor" />
+              <Play className="w-7 h-7 ml-1 text-white" fill="currentColor" />
             )}
           </Button>
 
           <div className="flex-1">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="text-sm font-medium text-muted-foreground min-w-[45px]">
+            <div className="flex items-center gap-4 mb-2">
+              <span className="text-sm font-medium text-foreground min-w-[50px] tabular-nums">
                 {formatTime(currentTime)}
               </span>
-              <Slider
-                value={[currentTime]}
-                max={duration || 100}
-                step={0.1}
-                onValueCommit={handleSeek}
-                className="flex-1"
-                disabled={isLoading || !duration}
-              />
-              <span className="text-sm font-medium text-muted-foreground min-w-[45px]">
+              <div className="flex-1 relative">
+                <Slider
+                  value={[currentTime]}
+                  max={duration || 100}
+                  step={0.1}
+                  onValueCommit={handleSeek}
+                  className="flex-1"
+                  disabled={isLoading || !duration}
+                />
+              </div>
+              <span className="text-sm font-medium text-foreground min-w-[50px] tabular-nums">
                 {formatTime(duration)}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleMute}
-              className="rounded-full"
+              className="rounded-full hover:bg-card-glass transition-all"
             >
               {isMuted ? (
                 <VolumeX className="w-5 h-5" />
@@ -309,7 +312,7 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
               max={1}
               step={0.1}
               onValueChange={handleVolumeChange}
-              className="w-24"
+              className="w-28"
             />
           </div>
         </div>
@@ -319,7 +322,7 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
             variant="outline"
             onClick={handleDownload}
             disabled={isLoading || !actualPodcastUrl}
-            className="rounded-full gap-2"
+            className="glass rounded-full gap-2 px-6 py-6 hover:shadow-glow transition-all font-medium"
           >
             <Download className="w-4 h-4" />
             {!actualPodcastUrl ? "Podcast not available" : "Download Podcast"}
