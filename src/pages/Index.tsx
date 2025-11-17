@@ -56,13 +56,17 @@ const Index = () => {
 
         // Load date-specific file
         const jsonPath = `/data/daily_data_${targetDate}.json`;
-        console.log(`Attempting to load: ${jsonPath}`);
+        if (import.meta.env.DEV) {
+          console.log(`Attempting to load: ${jsonPath}`);
+        }
         
         const response = await fetch(jsonPath);
         
         if (!response.ok) {
           // If file doesn't exist, fall back to demo data
-          console.warn(`File not found: ${jsonPath}, loading demo data`);
+          if (import.meta.env.DEV) {
+            console.warn(`File not found: ${jsonPath}, loading demo data`);
+          }
           const demoResponse = await fetch("/data/daily_data_demo.json");
           
           if (demoResponse.ok) {
@@ -93,7 +97,9 @@ const Index = () => {
         setIsLoading(false);
         
       } catch (err) {
-        console.error("Error loading data:", err);
+        if (import.meta.env.DEV) {
+          console.error("Error loading data:", err);
+        }
         setError("Unable to load today's financial news. Please try again later.");
         setIsLoading(false);
         toast.error("Failed to load news data");

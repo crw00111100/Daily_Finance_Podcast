@@ -3,16 +3,34 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mail, Twitter, Linkedin, Share2 } from "lucide-react";
 import { toast } from "sonner";
+import { z } from "zod";
+
+const emailSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Please enter a valid email address" })
+    .max(255, { message: "Email must be less than 255 characters" }),
+});
 
 const Footer = () => {
   const [email, setEmail] = useState("");
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      toast.success("Thanks for subscribing! You'll receive daily updates.");
-      setEmail("");
+    
+    // Validate email with zod
+    const result = emailSchema.safeParse({ email });
+    
+    if (!result.success) {
+      toast.error(result.error.errors[0].message);
+      return;
     }
+    
+    // Use validated and sanitized email
+    const validatedEmail = result.data.email;
+    toast.success("Thanks for subscribing! You'll receive daily updates.");
+    setEmail("");
   };
 
   const generateArchiveLinks = () => {
