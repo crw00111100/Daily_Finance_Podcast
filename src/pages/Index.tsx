@@ -123,8 +123,9 @@ const Index = () => {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading today's financial news...</p>
+          <div className="animate-spin rounded-full h-20 w-20 border-4 border-transparent border-t-gradient-primary-start mx-auto mb-6 shadow-glow" 
+               style={{ borderTopColor: 'hsl(var(--gradient-primary-start))' }}></div>
+          <p className="text-lg gradient-text font-medium">Loading today's financial news...</p>
         </div>
       </div>
     );
@@ -133,14 +134,17 @@ const Index = () => {
   if (error || !data) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center bg-card p-8 rounded-xl shadow-lg border border-border max-w-md">
-          <h2 className="text-2xl font-bold text-card-foreground mb-4">Oops!</h2>
-          <p className="text-muted-foreground mb-4">
+        <div className="text-center glass-strong p-12 rounded-3xl shadow-elevation-lg max-w-md">
+          <h2 className="text-3xl font-semibold gradient-text mb-4">Oops!</h2>
+          <p className="text-muted-foreground mb-6 leading-relaxed">
             {error || "Unable to load today's news. Please refresh the page."}
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+            className="px-8 py-4 rounded-full shadow-glow hover:scale-105 transition-all font-medium text-white"
+            style={{
+              background: 'linear-gradient(135deg, hsl(var(--gradient-primary-start)), hsl(var(--gradient-secondary-start)))'
+            }}
           >
             Retry
           </button>
@@ -151,48 +155,55 @@ const Index = () => {
 
   return (
     <div className="min-h-screen pb-8">
-      {/* Header */}
-      <header className="bg-card/80 backdrop-blur-sm border-b border-border sticky top-0 z-50 shadow-sm">
-        <div className="container mx-auto px-4 py-6">
-          <a href="/" className="block hover:opacity-80 transition-opacity">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
-                <TrendingUp className="w-7 h-7 text-primary-foreground" />
+      {/* Header with gradient overlay */}
+      <header className="glass-strong sticky top-0 z-50 shadow-elevation">
+        <div className="container mx-auto px-6 py-8">
+          <a href="/" className="block hover:opacity-90 transition-opacity">
+            <div className="flex items-center gap-4 mb-3">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-glow relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-gradient-primary-start to-gradient-secondary-start opacity-90"></div>
+                <TrendingUp className="w-8 h-8 text-white relative z-10" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-card-foreground">Daily Finance Podcast</h1>
-                <p className="text-muted-foreground">Discover Global Events & Market Connections</p>
+                <h1 className="text-4xl font-semibold gradient-text-vibrant">Daily Finance Podcast</h1>
+                <p className="text-muted-foreground font-light">Discover Global Events & Market Connections</p>
               </div>
             </div>
           </a>
-          <p className="text-lg font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          <p className="text-xl font-medium gradient-text">
             📅 {formatDate(viewingDate)}
           </p>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-8 max-w-5xl">
-        {/* Audio Player Section */}
-        <section className="mb-12 animate-fade-in">
-          <h2 className="text-2xl font-bold text-card-foreground mb-4 flex items-center gap-2">🎙️ Today's Podcast</h2>
-          <AudioPlayer
-            targetDate={viewingDate}
-            podcastUrl={data.podcast_url}
-            onError={() => toast.info("Podcast is being generated. Check back soon!")}
-          />
+      <main className="container mx-auto px-6 py-12 max-w-6xl">
+        {/* Audio Player Section - Hero Card */}
+        <section className="mb-16 animate-fade-in float">
+          <h2 className="text-3xl font-semibold gradient-text mb-6 flex items-center gap-3">
+            🎙️ Today's Podcast
+          </h2>
+          <div className="glass-strong rounded-3xl p-8 shadow-elevation-lg hover-lift">
+            <AudioPlayer
+              targetDate={viewingDate}
+              podcastUrl={data.podcast_url}
+              onError={() => toast.info("Podcast is being generated. Check back soon!")}
+            />
+          </div>
         </section>
 
         {/* Stories Section */}
         <section>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-card-foreground flex items-center gap-2">📰 Top Stories</h2>
-            <span className="text-sm font-medium text-muted-foreground bg-secondary px-4 py-2 rounded-full">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-3xl font-semibold gradient-text flex items-center gap-3">
+              📰 Top Stories
+            </h2>
+            <span className="glass px-6 py-3 rounded-full text-sm font-medium shadow-elevation">
               {data.total_stories} stories today
             </span>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-8">
             {data.stories.map((story, index) => (
               <div key={story.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
                 <StoryCard story={story} />
