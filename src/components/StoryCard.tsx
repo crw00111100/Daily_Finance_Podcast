@@ -47,34 +47,39 @@ const StoryCard = ({ story }: StoryCardProps) => {
   };
 
   return (
-    <div className="bg-card rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border border-border overflow-hidden card-hover">
+    <div className="glass-strong rounded-3xl shadow-elevation hover-lift overflow-hidden">
       {/* Title Bar */}
       <div
-        className="p-6 cursor-pointer hover:bg-accent/5 transition-colors"
+        className="p-8 cursor-pointer hover:bg-card-glass/50 transition-all"
         onClick={() => setIsExpanded(!isExpanded)}
       >
-        <div className="flex items-start gap-4">
-          {/* Rank Badge */}
-          <div className="rank-badge flex-shrink-0">
+        <div className="flex items-start gap-6">
+          {/* Rank Badge with gradient */}
+          <div 
+            className="flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-glow"
+            style={{
+              background: `linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))`
+            }}
+          >
             #{story.rank}
           </div>
 
           {/* Title and Score */}
           <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <h3 className="text-xl font-bold text-card-foreground leading-tight">
+            <div className="flex items-start justify-between gap-6 mb-3">
+              <h3 className="text-2xl font-semibold text-card-foreground leading-snug">
                 {story.title}
               </h3>
               <div className="flex items-center gap-2 flex-shrink-0">
-                <span className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                <span className="text-3xl font-semibold gradient-text">
                   {story.scores.total.toFixed(1)}
                 </span>
-                <span className="text-sm text-muted-foreground">/10</span>
+                <span className="text-base text-muted-foreground font-light">/10</span>
               </div>
             </div>
 
             {/* Layman Explanation (Always Visible) */}
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-base font-light">
               💡 {story.layman_explanation}
             </p>
           </div>
@@ -90,10 +95,10 @@ const StoryCard = ({ story }: StoryCardProps) => {
 
       {/* Expanded Content */}
       {isExpanded && (
-        <div className="px-6 pb-6 space-y-4 animate-accordion-down">
+        <div className="px-8 pb-8 space-y-6 animate-accordion-down">
           {/* Reasoning Chain */}
-          <div className="bg-secondary/50 rounded-lg p-4 border border-border">
-            <h4 className="font-semibold text-card-foreground mb-2 flex items-center gap-2">
+          <div className="glass rounded-2xl p-6 shadow-elevation">
+            <h4 className="font-semibold text-card-foreground mb-3 flex items-center gap-2 text-lg">
               🔗 Reasoning Chain
             </h4>
             <p className="text-sm text-muted-foreground font-mono leading-relaxed">
@@ -103,15 +108,15 @@ const StoryCard = ({ story }: StoryCardProps) => {
 
           {/* Affected Companies */}
           <div>
-            <h4 className="font-semibold text-card-foreground mb-2 flex items-center gap-2">
+            <h4 className="font-semibold text-card-foreground mb-3 flex items-center gap-2 text-lg">
               🏢 Affected Companies
             </h4>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3">
               {story.affected_companies.map((company, index) => (
                 <Badge
                   key={index}
                   variant="secondary"
-                  className="text-sm px-3 py-1 bg-primary/10 text-primary border border-primary/20"
+                  className="glass px-4 py-2 text-sm font-medium rounded-full shadow-elevation"
                 >
                   {company}
                 </Badge>
@@ -119,27 +124,27 @@ const StoryCard = ({ story }: StoryCardProps) => {
             </div>
           </div>
 
-          {/* Impact Direction */}
+          {/* Market Impact */}
           <div>
-            <h4 className="font-semibold text-card-foreground mb-2 flex items-center gap-2">
+            <h4 className="font-semibold text-card-foreground mb-3 flex items-center gap-2 text-lg">
               📊 Market Impact
             </h4>
-            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border ${getImpactColor()}`}>
+            <div className={`inline-flex items-center gap-3 px-6 py-3 rounded-full glass shadow-elevation ${getImpactColor()}`}>
               {getImpactIcon()}
               <span className="font-semibold capitalize">{story.impact_direction}</span>
             </div>
           </div>
 
-          {/* Source Link */}
-          <div>
+          {/* Original Source */}
+          <div className="pt-2">
             <Button
               variant="outline"
-              className="w-full justify-between"
+              className="w-full justify-start gap-3 glass rounded-2xl py-6 hover:shadow-glow transition-all font-medium"
               asChild
             >
               <a href={story.source_url} target="_blank" rel="noopener noreferrer">
-                <span>🔍 Read Original Source</span>
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="w-5 h-5" />
+                Read Original Article
               </a>
             </Button>
           </div>
