@@ -1,6 +1,6 @@
 {
   "date": "2026-02-05",
-  "generated_at": "2026-02-05T21:13:02.751370",
+  "generated_at": "2026-02-05T21:43:08.542985",
   "podcast_url": "/podcasts/podcast_2026-02-05.mp3",
   "podcast_duration": "15:00",
   "total_stories": 7,
@@ -8,96 +8,92 @@
     {
       "id": 1,
       "rank": 1,
-      "title": "Shell chief pushes for more cost cuts as it keeps rewarding investors",
-      "source": "Financial Times - Markets",
-      "source_url": "https://www.ft.com/content/c289fb8c-73c7-4d44-95f0-75187e8cfc00",
-      "published": "2026-02-05T12:29:22",
+      "title": "Powell probe by Trump DOJ will be resolved, clearing the way for Warsh’s confirmation, Senate Republican says",
+      "source": "MarketWatch - Top Stories",
+      "source_url": "https://www.marketwatch.com/story/powell-probe-will-get-resolved-clearing-the-way-for-warshs-confirmation-key-republican-senator-says-a4dd0169?mod=mw_rss_topstories",
+      "published": "2026-02-05T12:28:00",
       "category": "market",
-      "reasoning_chain": "Shell announces major buyback and dividend boost despite lower oil prices → Signals a strong commitment to shareholder returns over aggressive reinvestment → May pressure other major oil companies (Exxon, Chevron) to follow suit to remain competitive for investor capital → Could lead to reduced capital spending across the industry on new exploration and production → Negatively impacts oilfield service companies (Schlumberger, Halliburton) reliant on that spending → Also signals a view that high oil prices may not be sustained, potentially affecting energy sector allocations by major asset managers (BlackRock, Vanguard).",
-      "layman_explanation": "Shell is choosing to give more money back to its shareholders instead of spending heavily on finding new oil. This could force other big oil companies to do the same to keep investors happy. That means less business for the companies that build oil rigs and provide drilling equipment. It's good news for people who own oil company shares but could be a warning sign about the future growth of the industry.",
+      "reasoning_chain": "DOJ probe of Powell resolved → Warsh likely confirmed as Fed Chair → Warsh historically hawkish, favors higher interest rates → Faster/more aggressive rate hikes expected → Borrowing costs rise for banks, real estate, utilities → Financial sector profits squeezed, real estate demand cools, utility debt costs increase → Market volatility rises on policy uncertainty",
+      "layman_explanation": "If the new Fed boss is someone who likes higher interest rates, it could make loans more expensive for everyone—from homebuyers to big companies—potentially slowing down the economy and hurting bank profits.",
       "affected_companies": [
-        "ExxonMobil",
-        "Chevron",
-        "BP",
-        "TotalEnergies",
-        "Schlumberger",
-        "Halliburton",
-        "BlackRock",
-        "Vanguard"
+        "JPMorgan Chase",
+        "Goldman Sachs",
+        "Blackstone",
+        "Prologis",
+        "NextEra Energy"
       ],
       "affected_sectors": [
-        "Energy",
-        "Oil & Gas",
         "Financials",
-        "Industrials"
+        "Real Estate",
+        "Utilities"
       ],
-      "impact_direction": "mixed",
+      "impact_direction": "negative",
       "scores": {
         "total": 8.7,
         "relevance": 9.0,
-        "novelty": 7.5,
-        "impact": 10.0,
+        "novelty": 8.0,
+        "impact": 9.4,
         "timeliness": 8.0
       }
     },
     {
       "id": 2,
       "rank": 2,
-      "title": "Bringing euros to a weaponised currency fight",
+      "title": "Kevin Warsh will struggle to shrink Fed’s balance sheet",
       "source": "Financial Times - Markets",
-      "source_url": "https://www.ft.com/content/b4212130-de71-4a61-b96a-15b2a56595f4",
-      "published": "2026-02-05T11:00:07",
+      "source_url": "https://www.ft.com/content/f4b18f01-fb90-4ef7-a26b-2bdb16734a5d",
+      "published": "2026-02-05T05:30:07",
       "category": "market",
-      "reasoning_chain": "EU weaponizing the euro → potential for currency sanctions or trade restrictions → increased financial transaction costs and capital controls → higher volatility in EUR/USD exchange rates → impacts European exporters' competitiveness and energy import costs → affects multinationals like Siemens and Airbus → could trigger capital flight from Eurozone banks → pressures financial stocks like UniCredit → may increase demand for alternative reserve assets like gold or USD.",
-      "layman_explanation": "If Europe starts using the euro as a financial weapon in global disputes, it could make the currency more unpredictable. This might hurt big European companies that sell abroad, like car makers or plane manufacturers, because their products could become more expensive for foreign buyers. It could also make banks in Europe less stable as money might move to safer places.",
+      "reasoning_chain": "Warsh historically opposed to QE → If confirmed, likely to shrink Fed balance sheet faster → Reduces liquidity in financial system → Raises long-term interest rates → Increases borrowing costs for companies and homebuyers → Hurts banks' mortgage business and real estate values → Also pressures utilities and capital-intensive firms with high debt → Could slow consumer spending on big-ticket items",
+      "layman_explanation": "If the new Fed chair pulls money out of the system faster, it could make loans for houses and businesses more expensive, cooling the housing market and potentially slowing the economy.",
       "affected_companies": [
-        "Siemens",
-        "Airbus",
-        "TotalEnergies",
-        "Volkswagen",
-        "UniCredit"
+        "JPMorgan Chase",
+        "Goldman Sachs",
+        "Prologis",
+        "American Tower",
+        "Home Depot"
       ],
       "affected_sectors": [
         "Financials",
-        "Energy",
-        "Industrials",
+        "Real Estate",
+        "Utilities",
         "Consumer Discretionary"
       ],
       "impact_direction": "negative",
       "scores": {
-        "total": 8.38,
+        "total": 8.57,
         "relevance": 9.0,
-        "novelty": 7.5,
-        "impact": 8.7,
-        "timeliness": 8.0
+        "novelty": 8.0,
+        "impact": 9.7,
+        "timeliness": 6.0
       }
     },
     {
       "id": 3,
       "rank": 3,
-      "title": "Niche gas engines fill power gap for data centres and solar farms",
+      "title": "Shell chief pushes for more cost cuts as it keeps rewarding investors",
       "source": "Financial Times - Markets",
-      "source_url": "https://www.ft.com/content/5c2d47e8-ce31-4eac-84e9-5b3486b84ed8",
-      "published": "2026-02-05T12:00:08",
+      "source_url": "https://www.ft.com/content/c289fb8c-73c7-4d44-95f0-75187e8cfc00",
+      "published": "2026-02-05T12:29:22",
       "category": "market",
-      "reasoning_chain": "Surge in AI electricity demand strains US power grid → Grid struggles to meet demand, especially for data centers and solar farms → Increased need for reliable, on-site power generation → Demand rises for niche gas engines as backup and supplemental power → Companies making these engines and related infrastructure see higher sales → Tech companies face higher energy costs and potential growth constraints if power is unreliable.",
-      "layman_explanation": "The AI boom is using so much electricity that it's stressing the power grid. To keep data centers and solar farms running smoothly, there's a growing need for on-site gas-powered generators. This could be good for generator makers but might lead to higher costs and potential slowdowns for big tech companies if they can't get enough reliable power.",
+      "reasoning_chain": "Shell announces $3.5bn buyback and dividend boost despite lower oil prices → Signals a focus on shareholder returns over aggressive investment → May pressure other major oil companies to follow suit to remain competitive for investors → Could lead to reduced capital spending across the industry → Potentially limits future production growth and exploration → Supports higher long-term oil prices if demand holds → Also impacts oilfield services companies and refiners as investment tightens",
+      "layman_explanation": "Shell is choosing to give more money back to its shareholders instead of spending heavily on new oil projects. This could push other big oil companies to do the same, meaning less money is spent finding and pumping oil. In the short term, investors might like the extra cash, but over time it could mean less oil supply, which might keep prices from falling too much.",
       "affected_companies": [
-        "Caterpillar",
-        "Generac",
-        "Bloom Energy",
-        "Nvidia",
-        "Microsoft"
+        "ExxonMobil",
+        "Chevron",
+        "BP",
+        "TotalEnergies",
+        "ConocoPhillips"
       ],
       "affected_sectors": [
         "Energy",
-        "Technology",
-        "Industrials"
+        "Oil & Gas",
+        "Financials"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 8.2,
-        "relevance": 8.0,
+        "total": 8.55,
+        "relevance": 9.0,
         "novelty": 7.5,
         "impact": 9.4,
         "timeliness": 8.0
@@ -106,132 +102,140 @@
     {
       "id": 4,
       "rank": 4,
-      "title": "Sterling hit by Starmer leadership speculation and BoE decision",
-      "source": "Financial Times - Markets",
-      "source_url": "https://www.ft.com/content/b5da6a78-14e4-4b65-b0f5-a45b695181b3",
-      "published": "2026-02-05T12:11:08",
-      "category": "market",
-      "reasoning_chain": "Sterling weakness due to political/Bank of England uncertainty → UK import costs rise (especially for commodities priced in USD) → potential inflation pressure → Bank of England may delay rate cuts → higher mortgage rates pressure UK housing market → homebuilder stocks face headwinds. Also, weaker pound boosts export competitiveness for UK luxury goods, but raises costs for imported consumer goods.",
-      "layman_explanation": "Political jitters and central bank moves are making the British pound wobble. A weaker pound makes imports like fuel and food more expensive, which could keep interest rates higher for longer, squeezing the housing market. But it also makes UK-made luxury goods cheaper for foreign buyers, potentially helping some exporters.",
+      "title": "Silver resumes its slide, plunging 11%, after short-lived rebound",
+      "source": "CNBC - World",
+      "source_url": "https://www.cnbc.com/2026/02/05/silver-resumes-its-slide-plunging-12percent-after-short-lived-rebound.html",
+      "published": "2026-02-05T11:38:42",
+      "category": "world_economy",
+      "reasoning_chain": "Silver price plunges 11% → Lower revenue for silver mining companies → Reduced input costs for industrial users (electronics, solar panels) → Potential margin boost for manufacturers using silver → Jewelry costs may drop, possibly increasing consumer demand → Silver ETFs and related financial products see volatility",
+      "layman_explanation": "A big drop in silver prices means companies that mine silver might earn less, but it could make things like solar panels, smartphones, and jewelry cheaper to produce, which might lower prices or boost profits for those companies.",
       "affected_companies": [
-        "Lloyds Banking Group",
-        "Barclays",
-        "Taylor Wimpey",
-        "Persimmon",
-        "Burberry"
+        "Pan American Silver",
+        "Wheaton Precious Metals",
+        "Apple",
+        "First Solar",
+        "Tiffany & Co."
       ],
       "affected_sectors": [
-        "Financials",
-        "Real Estate",
-        "Consumer Discretionary"
+        "Precious Metals",
+        "Mining",
+        "Electronics",
+        "Renewable Energy",
+        "Jewelry"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 7.77,
-        "relevance": 7.5,
-        "novelty": 7.5,
-        "impact": 8.4,
+        "total": 8.55,
+        "relevance": 9.0,
+        "novelty": 7.0,
+        "impact": 10.0,
         "timeliness": 8.0
       }
     },
     {
       "id": 5,
       "rank": 5,
-      "title": "Barrick to pursue IPO of North American gold-mining business",
-      "source": "Financial Times - Markets",
-      "source_url": "https://www.ft.com/content/b04ce034-f074-4cfe-b4d0-6e8b08cd4c2f",
-      "published": "2026-02-05T12:22:56",
-      "category": "market",
-      "reasoning_chain": "Barrick pursuing IPO of North American gold business → Potential for increased focus on high-margin core assets → Could signal strategic shift in gold mining sector → May pressure peers like Newmont to consider similar portfolio streamlining → Could attract investor capital to new gold equity vehicle → May impact valuations of streaming/royalty companies like Franco-Nevada if asset base changes → Review of Reko Diq copper-gold project introduces uncertainty for future copper supply, affecting energy transition metal markets.",
-      "layman_explanation": "A major gold miner is planning to spin off its North American mines into a separate company. This could shake up the gold industry, possibly leading other miners to reorganize and affecting companies that invest in mining projects. The delay on a big copper project might also tighten future supplies for things like electric vehicles.",
+      "title": "Google parent Alphabet shares are down premarket after its earnings beat. Here's what's happening",
+      "source": "CNBC - Technology",
+      "source_url": "https://www.cnbc.com/2026/02/05/alphabet-earnings-share-price-google-beat-artifical-intelligence.html",
+      "published": "2026-02-05T12:50:19",
+      "category": "technology",
+      "reasoning_chain": "Alphabet announces huge AI spending increase for 2026 → Signals massive, long-term demand for AI chips and data centers → Directly boosts semiconductor companies like NVIDIA and TSMC → Increases competition for AI talent and resources, pressuring rivals like Microsoft and Amazon → Drives massive electricity demand for data centers, benefiting utility and renewable energy providers → Could strain global chip and power supply chains, creating shortages and price increases for other industries.",
+      "layman_explanation": "Google's parent company planning to spend a fortune on AI means companies that make the chips for AI, like NVIDIA, will see more business. It also means a huge need for more data centers, which use massive amounts of electricity, potentially boosting companies that provide power, especially from renewable sources. However, this spending race could make it more expensive for other tech companies to keep up.",
       "affected_companies": [
-        "Newmont Corporation",
-        "Agnico Eagle Mines",
-        "Franco-Nevada",
-        "Wheaton Precious Metals",
-        "Kinross Gold"
+        "NVIDIA",
+        "AMD",
+        "Taiwan Semiconductor Manufacturing Company (TSMC)",
+        "Microsoft",
+        "Amazon",
+        "NextEra Energy"
       ],
       "affected_sectors": [
-        "Materials",
-        "Financials",
-        "Energy"
+        "Technology",
+        "Semiconductors",
+        "Utilities",
+        "Renewable Energy"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 7.75,
-        "relevance": 7.5,
+        "total": 8.55,
+        "relevance": 9.0,
         "novelty": 7.0,
-        "impact": 8.9,
+        "impact": 10.0,
         "timeliness": 8.0
       }
     },
     {
       "id": 6,
       "rank": 6,
-      "title": "Submit your questions: Are US markets and the economy as strong as Trump claims?",
-      "source": "Financial Times - Markets",
-      "source_url": "https://www.ft.com/content/c33069f5-1fcd-409e-bc2a-6bbd4780243d",
-      "published": "2026-02-05T10:44:13",
-      "category": "market",
-      "reasoning_chain": "Expert Q&A on US economic strength → Potential for conflicting expert views → Could influence investor sentiment and market volatility → Financial services firms see trading volume shifts → Media coverage amplifies narratives → Consumer confidence may be affected, impacting discretionary spending.",
-      "layman_explanation": "When experts publicly debate how strong the economy really is, it can make investors nervous or excited, leading to more ups and downs in the stock market. This affects companies that handle investments and those in the news business. If people start worrying, they might also hold off on big purchases.",
+      "title": "Dow Jones Futures Fall, Bitcoin Dives Below $70,000; Google AI Spending Stuns",
+      "source": "Yahoo Finance - Top Stories",
+      "source_url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-google-earnings-capital-spending/?src=A00220&yptr=yahoo",
+      "published": "2026-02-05T13:09:02",
+      "category": "market_pulse",
+      "reasoning_chain": "Google's massive AI spending signals intense capital competition → Tech giants accelerate data center and chip investments → Demand surge for AI semiconductors and related infrastructure → Potential supply constraints and margin pressure for other tech firms → Simultaneous Bitcoin drop below key level may signal risk-off sentiment or liquidity shifts → Combined effect pressures high-growth tech and crypto-exposed stocks.",
+      "layman_explanation": "Google's huge spending on AI is like an arms race, forcing other tech companies to spend heavily too, which could squeeze their profits. At the same time, Bitcoin's sharp fall might make investors nervous about other risky bets, potentially hitting tech stocks.",
       "affected_companies": [
-        "BlackRock",
-        "The Goldman Sachs Group",
-        "The Charles Schwab Corporation",
-        "Fox Corporation",
-        "The Walt Disney Company"
+        "NVIDIA",
+        "Advanced Micro Devices (AMD)",
+        "Taiwan Semiconductor Manufacturing Company (TSMC)",
+        "Microsoft",
+        "Amazon",
+        "Coinbase",
+        "MicroStrategy",
+        "Tesla"
       ],
       "affected_sectors": [
-        "Financial Services",
-        "Media",
+        "Technology",
+        "Semiconductors",
+        "Cryptocurrency",
         "Consumer Discretionary"
       ],
-      "impact_direction": "neutral",
+      "impact_direction": "negative",
       "scores": {
-        "total": 7.75,
-        "relevance": 7.5,
+        "total": 8.55,
+        "relevance": 9.0,
         "novelty": 7.0,
-        "impact": 8.9,
+        "impact": 10.0,
         "timeliness": 8.0
       }
     },
     {
       "id": 7,
       "rank": 7,
-      "title": "Syria courts energy majors as it takes control of oilfields",
-      "source": "Financial Times - Markets",
-      "source_url": "https://www.ft.com/content/165bb585-0107-4fa5-893a-4d51e7dc4631",
-      "published": "2026-02-05T11:00:07",
+      "title": "Stock-market winners suffered their worst day in six years. Here’s what made the move really unusual, according to Goldman.",
+      "source": "MarketWatch - Top Stories",
+      "source_url": "https://www.marketwatch.com/story/stock-market-winners-suffered-their-worst-day-in-six-years-what-made-the-move-unusual-according-to-goldman-2e692c0e?mod=mw_rss_topstories",
+      "published": "2026-02-05T11:41:00",
       "category": "market",
-      "reasoning_chain": "Syria regains control of oilfields → Potential for new investment deals with international energy majors → Increased geopolitical competition in Middle East energy → Possible long-term increase in global oil supply → Downward pressure on oil prices → Benefits for oil-consuming industries (e.g., airlines, shipping) but hurts some oil producers → Also raises risk of regional instability affecting energy transport routes.",
-      "layman_explanation": "If Syria can fix its broken oil industry with help from big foreign companies, it could eventually mean more oil on the global market, which might lead to slightly cheaper fuel. But getting involved in Syria is risky, and tensions in the region could disrupt shipments, causing fuel prices to jump.",
+      "reasoning_chain": "High beta momentum names dive amid tech rout → These stocks are often growth/tech with high volatility and investor enthusiasm → Sharp sell-off signals risk aversion and potential de-leveraging → Could trigger margin calls and forced selling in other speculative assets → May reduce liquidity and increase market volatility broadly → Impacts market-makers and brokers like Goldman Sachs",
+      "layman_explanation": "When the market's recent high-flyers—like hot tech stocks—take a sudden nosedive, it can spook investors into pulling money out of other risky bets, potentially causing a wider market slide and hurting investment firms.",
       "affected_companies": [
-        "TotalEnergies",
-        "Eni",
-        "Halliburton",
-        "Schlumberger",
-        "iShares MSCI Emerging Markets ETF (EEM)"
+        "NVIDIA",
+        "Microsoft",
+        "Tesla",
+        "ARK Innovation ETF",
+        "Goldman Sachs"
       ],
       "affected_sectors": [
-        "Energy",
-        "Industrials",
-        "Geopolitical Risk Assets"
+        "Technology",
+        "Consumer Discretionary",
+        "Financials"
       ],
-      "impact_direction": "mixed",
+      "impact_direction": "negative",
       "scores": {
-        "total": 7.62,
-        "relevance": 7.5,
+        "total": 8.53,
+        "relevance": 9.0,
         "novelty": 7.0,
-        "impact": 8.4,
+        "impact": 9.9,
         "timeliness": 8.0
       }
     }
   ],
   "statistics": {
-    "average_score": 8.024285714285714,
+    "average_score": 8.571428571428571,
     "top_story_score": 8.7,
-    "total_companies": 33,
-    "total_sectors": 11
+    "total_companies": 27,
+    "total_sectors": 14
   }
 }
