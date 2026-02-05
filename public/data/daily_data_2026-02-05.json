@@ -1,173 +1,237 @@
 {
   "date": "2026-02-05",
-  "generated_at": "2026-02-05T20:42:43.170326",
+  "generated_at": "2026-02-05T21:13:02.751370",
   "podcast_url": "/podcasts/podcast_2026-02-05.mp3",
   "podcast_duration": "15:00",
-  "total_stories": 5,
+  "total_stories": 7,
   "stories": [
     {
       "id": 1,
       "rank": 1,
-      "title": "US launches plan to tackle China's critical minerals dominance",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c5y41r5rzrno?at_medium=RSS&at_campaign=rss",
-      "published": "2026-02-05T03:33:48",
-      "category": "world",
-      "reasoning_chain": "US plan to counter China's critical minerals dominance → Focus on securing supply chains for minerals like lithium, cobalt, rare earths → Increased investment in alternative mining/processing projects → Potential price volatility and supply competition → Higher costs for electric vehicle batteries and electronics → Impacts automakers and tech manufacturers reliant on these materials",
-      "layman_explanation": "The US trying to break China's hold on key minerals could shake up the market for things like battery metals. Companies mining these materials might see more business, but carmakers like Tesla could face uncertain prices and supply as new sources are developed.",
+      "title": "Shell chief pushes for more cost cuts as it keeps rewarding investors",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/c289fb8c-73c7-4d44-95f0-75187e8cfc00",
+      "published": "2026-02-05T12:29:22",
+      "category": "market",
+      "reasoning_chain": "Shell announces major buyback and dividend boost despite lower oil prices → Signals a strong commitment to shareholder returns over aggressive reinvestment → May pressure other major oil companies (Exxon, Chevron) to follow suit to remain competitive for investor capital → Could lead to reduced capital spending across the industry on new exploration and production → Negatively impacts oilfield service companies (Schlumberger, Halliburton) reliant on that spending → Also signals a view that high oil prices may not be sustained, potentially affecting energy sector allocations by major asset managers (BlackRock, Vanguard).",
+      "layman_explanation": "Shell is choosing to give more money back to its shareholders instead of spending heavily on finding new oil. This could force other big oil companies to do the same to keep investors happy. That means less business for the companies that build oil rigs and provide drilling equipment. It's good news for people who own oil company shares but could be a warning sign about the future growth of the industry.",
       "affected_companies": [
-        "Albemarle",
-        "Freeport-McMoRan",
-        "Tesla",
-        "General Motors",
-        "Rio Tinto",
-        "MP Materials"
+        "ExxonMobil",
+        "Chevron",
+        "BP",
+        "TotalEnergies",
+        "Schlumberger",
+        "Halliburton",
+        "BlackRock",
+        "Vanguard"
       ],
       "affected_sectors": [
-        "Materials",
         "Energy",
-        "Technology",
+        "Oil & Gas",
+        "Financials",
         "Industrials"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 9.17,
+        "total": 8.7,
         "relevance": 9.0,
-        "novelty": 10.0,
-        "impact": 9.7,
-        "timeliness": 6.0
+        "novelty": 7.5,
+        "impact": 10.0,
+        "timeliness": 8.0
       }
     },
     {
       "id": 2,
       "rank": 2,
-      "title": "US must be prudent when supplying arms to Taiwan, Xi tells Trump",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c62wpjd3j1zo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-02-05T12:08:09",
-      "category": "world",
-      "reasoning_chain": "Xi's warning on Taiwan arms sales → Heightens US-China geopolitical tension → Risk of sanctions or export controls increases → Defense contractors may see order volatility; TSMC's operations could face disruption fears → Global tech supply chains reliant on TSMC face uncertainty → Chip shortages could re-emerge, impacting electronics and auto makers → Industrial metals like copper may see volatile demand on defense production shifts",
-      "layman_explanation": "Tensions over Taiwan could make it harder to get the latest gadgets or parts for cars, as the world's top chip maker is based there. Defense companies might see unpredictable orders, and prices for materials like copper could jump around.",
+      "title": "Bringing euros to a weaponised currency fight",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/b4212130-de71-4a61-b96a-15b2a56595f4",
+      "published": "2026-02-05T11:00:07",
+      "category": "market",
+      "reasoning_chain": "EU weaponizing the euro → potential for currency sanctions or trade restrictions → increased financial transaction costs and capital controls → higher volatility in EUR/USD exchange rates → impacts European exporters' competitiveness and energy import costs → affects multinationals like Siemens and Airbus → could trigger capital flight from Eurozone banks → pressures financial stocks like UniCredit → may increase demand for alternative reserve assets like gold or USD.",
+      "layman_explanation": "If Europe starts using the euro as a financial weapon in global disputes, it could make the currency more unpredictable. This might hurt big European companies that sell abroad, like car makers or plane manufacturers, because their products could become more expensive for foreign buyers. It could also make banks in Europe less stable as money might move to safer places.",
       "affected_companies": [
-        "Lockheed Martin",
-        "Raytheon Technologies",
-        "Taiwan Semiconductor Manufacturing Company (TSMC)",
-        "Nvidia",
-        "Boeing",
-        "Freeport-McMoRan"
+        "Siemens",
+        "Airbus",
+        "TotalEnergies",
+        "Volkswagen",
+        "UniCredit"
       ],
       "affected_sectors": [
-        "Aerospace & Defense",
-        "Semiconductors",
-        "Technology",
-        "Industrial Metals"
+        "Financials",
+        "Energy",
+        "Industrials",
+        "Consumer Discretionary"
       ],
       "impact_direction": "negative",
       "scores": {
-        "total": 8.85,
-        "relevance": 7.5,
-        "novelty": 10.0,
-        "impact": 9.7,
+        "total": 8.38,
+        "relevance": 9.0,
+        "novelty": 7.5,
+        "impact": 8.7,
         "timeliness": 8.0
       }
     },
     {
       "id": 3,
       "rank": 3,
-      "title": "Gunmen kill dozens in Nigeria as US military deployment confirmed",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/ckgvllk3lx9o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-02-05T02:47:14",
-      "category": "world",
-      "reasoning_chain": "Jihadist attack in Nigeria → Heightened regional instability → Potential disruption to Nigerian oil production/export → Global oil supply concerns → Oil prices may rise → Increased costs for energy companies and consumers → US military deployment signals geopolitical risk premium → Defense contractors may see increased demand for security/surveillance equipment",
-      "layman_explanation": "If trouble in Nigeria makes it harder to get oil out, gas prices could go up. Also, when the US sends troops, companies that make military gear might get more business.",
+      "title": "Niche gas engines fill power gap for data centres and solar farms",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/5c2d47e8-ce31-4eac-84e9-5b3486b84ed8",
+      "published": "2026-02-05T12:00:08",
+      "category": "market",
+      "reasoning_chain": "Surge in AI electricity demand strains US power grid → Grid struggles to meet demand, especially for data centers and solar farms → Increased need for reliable, on-site power generation → Demand rises for niche gas engines as backup and supplemental power → Companies making these engines and related infrastructure see higher sales → Tech companies face higher energy costs and potential growth constraints if power is unreliable.",
+      "layman_explanation": "The AI boom is using so much electricity that it's stressing the power grid. To keep data centers and solar farms running smoothly, there's a growing need for on-site gas-powered generators. This could be good for generator makers but might lead to higher costs and potential slowdowns for big tech companies if they can't get enough reliable power.",
       "affected_companies": [
-        "ExxonMobil",
-        "Shell",
-        "Chevron",
-        "Lockheed Martin",
-        "Raytheon Technologies"
+        "Caterpillar",
+        "Generac",
+        "Bloom Energy",
+        "Nvidia",
+        "Microsoft"
       ],
       "affected_sectors": [
         "Energy",
-        "Commodities",
-        "Aerospace & Defense"
+        "Technology",
+        "Industrials"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 8.4,
-        "relevance": 7.0,
-        "novelty": 10.0,
+        "total": 8.2,
+        "relevance": 8.0,
+        "novelty": 7.5,
         "impact": 9.4,
-        "timeliness": 6.0
+        "timeliness": 8.0
       }
     },
     {
       "id": 4,
       "rank": 4,
-      "title": "Fearing Russia will seize her town, war widow moves husband's grave to Kyiv",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/cvgr25e2lj5o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-02-04T21:59:59",
-      "category": "world",
-      "reasoning_chain": "News highlights Russia's battlefield gains in Ukraine → Conflict escalation likely → Increased military spending by NATO allies → Higher demand for defense contractors → Potential disruption to Ukrainian grain exports → Global wheat/corn prices rise → Food inflation pressures consumer staples companies → Energy supply risks from region could tighten oil/gas markets",
-      "layman_explanation": "When wars intensify, governments buy more weapons (good for defense companies), but it can disrupt food and energy supplies from the region, making groceries and fuel more expensive for everyone.",
+      "title": "Sterling hit by Starmer leadership speculation and BoE decision",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/b5da6a78-14e4-4b65-b0f5-a45b695181b3",
+      "published": "2026-02-05T12:11:08",
+      "category": "market",
+      "reasoning_chain": "Sterling weakness due to political/Bank of England uncertainty → UK import costs rise (especially for commodities priced in USD) → potential inflation pressure → Bank of England may delay rate cuts → higher mortgage rates pressure UK housing market → homebuilder stocks face headwinds. Also, weaker pound boosts export competitiveness for UK luxury goods, but raises costs for imported consumer goods.",
+      "layman_explanation": "Political jitters and central bank moves are making the British pound wobble. A weaker pound makes imports like fuel and food more expensive, which could keep interest rates higher for longer, squeezing the housing market. But it also makes UK-made luxury goods cheaper for foreign buyers, potentially helping some exporters.",
       "affected_companies": [
-        "Lockheed Martin",
-        "Raytheon Technologies",
-        "ExxonMobil",
-        "Archer-Daniels-Midland",
-        "Nestle"
+        "Lloyds Banking Group",
+        "Barclays",
+        "Taylor Wimpey",
+        "Persimmon",
+        "Burberry"
       ],
       "affected_sectors": [
-        "Defense",
-        "Energy",
-        "Agriculture",
-        "Consumer Staples"
+        "Financials",
+        "Real Estate",
+        "Consumer Discretionary"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 8.3,
-        "relevance": 6.5,
-        "novelty": 10.0,
-        "impact": 9.7,
-        "timeliness": 6.0
+        "total": 7.77,
+        "relevance": 7.5,
+        "novelty": 7.5,
+        "impact": 8.4,
+        "timeliness": 8.0
       }
     },
     {
       "id": 5,
       "rank": 5,
-      "title": "Watch: Inside Gaza hospital struggling to provide care to newborn babies",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/videos/c62wpd7wj3ro?at_medium=RSS&at_campaign=rss",
-      "published": "2026-02-05T05:55:32",
-      "category": "world",
-      "reasoning_chain": "Gaza hospital crisis → International aid pressure increases → Demand for medical supplies and infant nutrition rises → Companies like J&J and Abbott may see higher sales → Potential supply chain disruptions in region could affect logistics and construction firms → Commodity transport through Suez Canal may face renewed risk premiums",
-      "layman_explanation": "When hospitals in conflict zones struggle, it can mean more business for companies that make medical supplies and baby formula, but also creates uncertainty for shipping and construction in the region.",
+      "title": "Barrick to pursue IPO of North American gold-mining business",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/b04ce034-f074-4cfe-b4d0-6e8b08cd4c2f",
+      "published": "2026-02-05T12:22:56",
+      "category": "market",
+      "reasoning_chain": "Barrick pursuing IPO of North American gold business → Potential for increased focus on high-margin core assets → Could signal strategic shift in gold mining sector → May pressure peers like Newmont to consider similar portfolio streamlining → Could attract investor capital to new gold equity vehicle → May impact valuations of streaming/royalty companies like Franco-Nevada if asset base changes → Review of Reko Diq copper-gold project introduces uncertainty for future copper supply, affecting energy transition metal markets.",
+      "layman_explanation": "A major gold miner is planning to spin off its North American mines into a separate company. This could shake up the gold industry, possibly leading other miners to reorganize and affecting companies that invest in mining projects. The delay on a big copper project might also tighten future supplies for things like electric vehicles.",
       "affected_companies": [
-        "Johnson & Johnson",
-        "Abbott Laboratories",
-        "Caterpillar"
+        "Newmont Corporation",
+        "Agnico Eagle Mines",
+        "Franco-Nevada",
+        "Wheaton Precious Metals",
+        "Kinross Gold"
       ],
       "affected_sectors": [
-        "Healthcare",
-        "Consumer Staples",
-        "Industrials"
+        "Materials",
+        "Financials",
+        "Energy"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 7.72,
-        "relevance": 6.5,
-        "novelty": 10.0,
-        "impact": 7.4,
-        "timeliness": 6.0
+        "total": 7.75,
+        "relevance": 7.5,
+        "novelty": 7.0,
+        "impact": 8.9,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "title": "Submit your questions: Are US markets and the economy as strong as Trump claims?",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/c33069f5-1fcd-409e-bc2a-6bbd4780243d",
+      "published": "2026-02-05T10:44:13",
+      "category": "market",
+      "reasoning_chain": "Expert Q&A on US economic strength → Potential for conflicting expert views → Could influence investor sentiment and market volatility → Financial services firms see trading volume shifts → Media coverage amplifies narratives → Consumer confidence may be affected, impacting discretionary spending.",
+      "layman_explanation": "When experts publicly debate how strong the economy really is, it can make investors nervous or excited, leading to more ups and downs in the stock market. This affects companies that handle investments and those in the news business. If people start worrying, they might also hold off on big purchases.",
+      "affected_companies": [
+        "BlackRock",
+        "The Goldman Sachs Group",
+        "The Charles Schwab Corporation",
+        "Fox Corporation",
+        "The Walt Disney Company"
+      ],
+      "affected_sectors": [
+        "Financial Services",
+        "Media",
+        "Consumer Discretionary"
+      ],
+      "impact_direction": "neutral",
+      "scores": {
+        "total": 7.75,
+        "relevance": 7.5,
+        "novelty": 7.0,
+        "impact": 8.9,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 7,
+      "rank": 7,
+      "title": "Syria courts energy majors as it takes control of oilfields",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/165bb585-0107-4fa5-893a-4d51e7dc4631",
+      "published": "2026-02-05T11:00:07",
+      "category": "market",
+      "reasoning_chain": "Syria regains control of oilfields → Potential for new investment deals with international energy majors → Increased geopolitical competition in Middle East energy → Possible long-term increase in global oil supply → Downward pressure on oil prices → Benefits for oil-consuming industries (e.g., airlines, shipping) but hurts some oil producers → Also raises risk of regional instability affecting energy transport routes.",
+      "layman_explanation": "If Syria can fix its broken oil industry with help from big foreign companies, it could eventually mean more oil on the global market, which might lead to slightly cheaper fuel. But getting involved in Syria is risky, and tensions in the region could disrupt shipments, causing fuel prices to jump.",
+      "affected_companies": [
+        "TotalEnergies",
+        "Eni",
+        "Halliburton",
+        "Schlumberger",
+        "iShares MSCI Emerging Markets ETF (EEM)"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Industrials",
+        "Geopolitical Risk Assets"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 7.62,
+        "relevance": 7.5,
+        "novelty": 7.0,
+        "impact": 8.4,
+        "timeliness": 8.0
       }
     }
   ],
   "statistics": {
-    "average_score": 8.488,
-    "top_story_score": 9.17,
-    "total_companies": 19,
-    "total_sectors": 12
+    "average_score": 8.024285714285714,
+    "top_story_score": 8.7,
+    "total_companies": 33,
+    "total_sectors": 11
   }
 }
