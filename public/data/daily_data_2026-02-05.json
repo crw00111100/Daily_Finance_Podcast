@@ -1,0 +1,173 @@
+{
+  "date": "2026-02-05",
+  "generated_at": "2026-02-05T20:42:43.170326",
+  "podcast_url": "/podcasts/podcast_2026-02-05.mp3",
+  "podcast_duration": "15:00",
+  "total_stories": 5,
+  "stories": [
+    {
+      "id": 1,
+      "rank": 1,
+      "title": "US launches plan to tackle China's critical minerals dominance",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c5y41r5rzrno?at_medium=RSS&at_campaign=rss",
+      "published": "2026-02-05T03:33:48",
+      "category": "world",
+      "reasoning_chain": "US plan to counter China's critical minerals dominance → Focus on securing supply chains for minerals like lithium, cobalt, rare earths → Increased investment in alternative mining/processing projects → Potential price volatility and supply competition → Higher costs for electric vehicle batteries and electronics → Impacts automakers and tech manufacturers reliant on these materials",
+      "layman_explanation": "The US trying to break China's hold on key minerals could shake up the market for things like battery metals. Companies mining these materials might see more business, but carmakers like Tesla could face uncertain prices and supply as new sources are developed.",
+      "affected_companies": [
+        "Albemarle",
+        "Freeport-McMoRan",
+        "Tesla",
+        "General Motors",
+        "Rio Tinto",
+        "MP Materials"
+      ],
+      "affected_sectors": [
+        "Materials",
+        "Energy",
+        "Technology",
+        "Industrials"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 9.17,
+        "relevance": 9.0,
+        "novelty": 10.0,
+        "impact": 9.7,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "title": "US must be prudent when supplying arms to Taiwan, Xi tells Trump",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c62wpjd3j1zo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-02-05T12:08:09",
+      "category": "world",
+      "reasoning_chain": "Xi's warning on Taiwan arms sales → Heightens US-China geopolitical tension → Risk of sanctions or export controls increases → Defense contractors may see order volatility; TSMC's operations could face disruption fears → Global tech supply chains reliant on TSMC face uncertainty → Chip shortages could re-emerge, impacting electronics and auto makers → Industrial metals like copper may see volatile demand on defense production shifts",
+      "layman_explanation": "Tensions over Taiwan could make it harder to get the latest gadgets or parts for cars, as the world's top chip maker is based there. Defense companies might see unpredictable orders, and prices for materials like copper could jump around.",
+      "affected_companies": [
+        "Lockheed Martin",
+        "Raytheon Technologies",
+        "Taiwan Semiconductor Manufacturing Company (TSMC)",
+        "Nvidia",
+        "Boeing",
+        "Freeport-McMoRan"
+      ],
+      "affected_sectors": [
+        "Aerospace & Defense",
+        "Semiconductors",
+        "Technology",
+        "Industrial Metals"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.85,
+        "relevance": 7.5,
+        "novelty": 10.0,
+        "impact": 9.7,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "title": "Gunmen kill dozens in Nigeria as US military deployment confirmed",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/ckgvllk3lx9o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-02-05T02:47:14",
+      "category": "world",
+      "reasoning_chain": "Jihadist attack in Nigeria → Heightened regional instability → Potential disruption to Nigerian oil production/export → Global oil supply concerns → Oil prices may rise → Increased costs for energy companies and consumers → US military deployment signals geopolitical risk premium → Defense contractors may see increased demand for security/surveillance equipment",
+      "layman_explanation": "If trouble in Nigeria makes it harder to get oil out, gas prices could go up. Also, when the US sends troops, companies that make military gear might get more business.",
+      "affected_companies": [
+        "ExxonMobil",
+        "Shell",
+        "Chevron",
+        "Lockheed Martin",
+        "Raytheon Technologies"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Commodities",
+        "Aerospace & Defense"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 8.4,
+        "relevance": 7.0,
+        "novelty": 10.0,
+        "impact": 9.4,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "title": "Fearing Russia will seize her town, war widow moves husband's grave to Kyiv",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/cvgr25e2lj5o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-02-04T21:59:59",
+      "category": "world",
+      "reasoning_chain": "News highlights Russia's battlefield gains in Ukraine → Conflict escalation likely → Increased military spending by NATO allies → Higher demand for defense contractors → Potential disruption to Ukrainian grain exports → Global wheat/corn prices rise → Food inflation pressures consumer staples companies → Energy supply risks from region could tighten oil/gas markets",
+      "layman_explanation": "When wars intensify, governments buy more weapons (good for defense companies), but it can disrupt food and energy supplies from the region, making groceries and fuel more expensive for everyone.",
+      "affected_companies": [
+        "Lockheed Martin",
+        "Raytheon Technologies",
+        "ExxonMobil",
+        "Archer-Daniels-Midland",
+        "Nestle"
+      ],
+      "affected_sectors": [
+        "Defense",
+        "Energy",
+        "Agriculture",
+        "Consumer Staples"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 8.3,
+        "relevance": 6.5,
+        "novelty": 10.0,
+        "impact": 9.7,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "title": "Watch: Inside Gaza hospital struggling to provide care to newborn babies",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/videos/c62wpd7wj3ro?at_medium=RSS&at_campaign=rss",
+      "published": "2026-02-05T05:55:32",
+      "category": "world",
+      "reasoning_chain": "Gaza hospital crisis → International aid pressure increases → Demand for medical supplies and infant nutrition rises → Companies like J&J and Abbott may see higher sales → Potential supply chain disruptions in region could affect logistics and construction firms → Commodity transport through Suez Canal may face renewed risk premiums",
+      "layman_explanation": "When hospitals in conflict zones struggle, it can mean more business for companies that make medical supplies and baby formula, but also creates uncertainty for shipping and construction in the region.",
+      "affected_companies": [
+        "Johnson & Johnson",
+        "Abbott Laboratories",
+        "Caterpillar"
+      ],
+      "affected_sectors": [
+        "Healthcare",
+        "Consumer Staples",
+        "Industrials"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 7.72,
+        "relevance": 6.5,
+        "novelty": 10.0,
+        "impact": 7.4,
+        "timeliness": 6.0
+      }
+    }
+  ],
+  "statistics": {
+    "average_score": 8.488,
+    "top_story_score": 9.17,
+    "total_companies": 19,
+    "total_sectors": 12
+  }
+}
