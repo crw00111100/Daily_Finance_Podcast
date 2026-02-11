@@ -1,0 +1,104 @@
+{
+  "date": "2025-10-23",
+  "generated_at": "2026-02-05T23:41:48.877022",
+  "podcast_url": "/podcasts/podcast_2025-10-23.mp3",
+  "podcast_duration": "15:00",
+  "total_stories": 3,
+  "stories": [
+    {
+      "id": 1,
+      "rank": 1,
+      "title": "Typhoon approaches Taiwan, TSMC factories on alert",
+      "source": "BBC Asia",
+      "source_url": "https://example.com/typhoon-taiwan",
+      "published": "2025-10-23T09:00:00",
+      "category": "asia",
+      "reasoning_chain": "Typhoon → TSMC shutdown → Chip shortage → Apple/Nvidia supply chain disruption → Stock price impact",
+      "layman_explanation": "Your next iPhone might be delayed because of bad weather in Taiwan affecting chip production.",
+      "affected_companies": [
+        "TSMC",
+        "Apple",
+        "Nvidia",
+        "AMD"
+      ],
+      "affected_sectors": [
+        "Technology",
+        "Semiconductors",
+        "Electronics"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 9.15,
+        "relevance": 9.5,
+        "novelty": 8.0,
+        "impact": 9.5,
+        "timeliness": 10.0
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "title": "Brazil faces worst rainfall in 50 years, coffee regions flooded",
+      "source": "BBC World",
+      "source_url": "https://example.com/brazil-rain",
+      "published": "2025-10-23T05:00:00",
+      "category": "world",
+      "reasoning_chain": "Heavy rain → Coffee plantation damage → 15% supply reduction → Global coffee price surge → Starbucks cost increase → Potential price hikes",
+      "layman_explanation": "Your morning latte is getting more expensive! Brazilian floods mean less coffee beans, higher costs for Starbucks.",
+      "affected_companies": [
+        "Starbucks",
+        "Nestle",
+        "JDE Peet's"
+      ],
+      "affected_sectors": [
+        "Consumer Staples",
+        "Commodities",
+        "Restaurants"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.73,
+        "relevance": 9.0,
+        "novelty": 8.5,
+        "impact": 8.0,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "title": "Middle East tensions escalate, oil supply concerns",
+      "source": "Reuters",
+      "source_url": "https://example.com/mideast-oil",
+      "published": "2025-10-23T08:00:00",
+      "category": "world",
+      "reasoning_chain": "Conflict escalation → Oil transport risk → Supply shortage fears → Energy price spike → Airline/Transport costs up",
+      "layman_explanation": "Gas prices might go up at the pump as Middle East tensions threaten oil supplies.",
+      "affected_companies": [
+        "ExxonMobil",
+        "Shell",
+        "BP",
+        "Delta Airlines"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Transportation",
+        "Airlines"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 7.98,
+        "relevance": 8.5,
+        "novelty": 6.5,
+        "impact": 8.5,
+        "timeliness": 8.0
+      }
+    }
+  ],
+  "statistics": {
+    "average_score": 8.620000000000001,
+    "top_story_score": 9.15,
+    "total_companies": 11,
+    "total_sectors": 9
+  }
+}

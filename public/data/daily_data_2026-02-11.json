@@ -1,0 +1,244 @@
+{
+  "date": "2026-02-11",
+  "generated_at": "2026-02-11T21:12:40.237323",
+  "podcast_url": "/podcasts/podcast_2026-02-11.mp3",
+  "podcast_duration": "15:00",
+  "total_stories": 7,
+  "stories": [
+    {
+      "id": 1,
+      "rank": 1,
+      "title": "Gold and silver are rallying again ahead of payrolls report",
+      "source": "MarketWatch - Top Stories",
+      "source_url": "https://www.marketwatch.com/story/gold-and-silver-are-rallying-again-ahead-of-payrolls-report-11c12a2b?mod=mw_rss_topstories",
+      "published": "2026-02-11T11:13:00",
+      "category": "market",
+      "reasoning_chain": "Gold/silver rally on Fed rate cut expectations & geopolitics → Lower interest rates reduce opportunity cost of holding non-yielding gold → Geopolitical risk boosts safe-haven demand → Higher precious metal prices directly benefit mining companies' revenues and margins → ETF and physical bullion demand rises → Jewelry retailers face higher input costs, potentially squeezing margins or raising consumer prices → Financial sector sees shifts in asset allocation and trading volumes.",
+      "layman_explanation": "When people worry about the economy or world events, they often buy gold and silver as a safe place to put their money. If it looks like interest rates might drop, gold becomes more attractive because it doesn't pay interest. This rally means companies that mine gold and silver could make more money, and funds that track these metals go up. However, jewelry stores might have to pay more for their gold and silver materials, which could lead to higher prices for rings and necklaces.",
+      "affected_companies": [
+        "Newmont Corporation",
+        "Barrick Gold",
+        "Wheaton Precious Metals",
+        "VanEck Gold Miners ETF (GDX)",
+        "SPDR Gold Shares (GLD)",
+        "Tiffany & Co.",
+        "Signet Jewelers"
+      ],
+      "affected_sectors": [
+        "Precious Metals",
+        "Mining",
+        "Financials",
+        "Consumer Discretionary"
+      ],
+      "impact_direction": "positive for mining/ETFs, mixed for jewelers (cost pressure)",
+      "scores": {
+        "total": 8.62,
+        "relevance": 9.0,
+        "novelty": 7.5,
+        "impact": 9.7,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "title": "US stock futures stall in run-up to January jobs data",
+      "source": "Investing.com - Economic Outlook",
+      "source_url": "https://www.investing.com/news/economy-news/us-stock-futures-pause-ahead-of-january-employment-data-4499087",
+      "published": "2026-02-11T12:50:04",
+      "category": "economy",
+      "reasoning_chain": "US stock futures stall → Indicates investor caution ahead of jobs data → Strong jobs data could signal persistent inflation → Federal Reserve may delay interest rate cuts → Higher borrowing costs for banks and consumers → Reduced spending on big-ticket items and tech investments → Financials face margin pressure, discretionary spending slows, tech valuations adjust",
+      "layman_explanation": "Investors are holding back before the jobs report because if hiring stays strong, the Fed might keep interest rates high longer. That means loans for houses or cars get more expensive, and people might cut back on spending, which could hurt banks, retailers, and tech companies.",
+      "affected_companies": [
+        "JPMorgan Chase",
+        "Goldman Sachs",
+        "Amazon",
+        "Tesla",
+        "Nvidia",
+        "Meta Platforms"
+      ],
+      "affected_sectors": [
+        "Financials",
+        "Consumer Discretionary",
+        "Technology"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.55,
+        "relevance": 9.0,
+        "novelty": 7.0,
+        "impact": 10.0,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "title": "Jobs Report May Be A Game-Changer For The Fed (Live Coverage)",
+      "source": "Yahoo Finance - Top Stories",
+      "source_url": "https://www.investors.com/news/economy/jobs-report-january-federal-reserve-sp-500/?src=A00220&yptr=yahoo",
+      "published": "2026-02-11T12:17:54",
+      "category": "market_pulse",
+      "reasoning_chain": "Strong jobs report → Fed may delay rate cuts → borrowing costs stay higher for longer → bank lending margins pressured (JPMorgan) and M&A activity impacted (Goldman) → higher rates hurt tech valuations (Apple) and big-ticket consumer spending (Tesla) → mortgage rates remain elevated, cooling housing demand (Home Depot, PulteGroup)",
+      "layman_explanation": "A strong jobs report means the Fed might keep interest rates high to fight inflation. That makes loans for homes and cars more expensive, which could slow down spending and hurt stocks, especially for banks, tech companies, and home builders.",
+      "affected_companies": [
+        "JPMorgan Chase",
+        "Goldman Sachs",
+        "Apple",
+        "Tesla",
+        "Home Depot",
+        "PulteGroup"
+      ],
+      "affected_sectors": [
+        "Financials",
+        "Technology",
+        "Consumer Discretionary",
+        "Real Estate"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.55,
+        "relevance": 9.0,
+        "novelty": 7.0,
+        "impact": 10.0,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "title": "The 10 Fastest-Growing S&P 500 Stocks Of 2025 Blast Past The Rest",
+      "source": "Yahoo Finance - Top Stories",
+      "source_url": "https://www.investors.com/etfs-and-funds/sectors/sp-500-stocks-the-10-fastest-growing-of-2025-blast-past-the-rest/?src=A00220&yptr=yahoo",
+      "published": "2026-02-11T12:00:21",
+      "category": "market_pulse",
+      "reasoning_chain": "News highlights fastest-growing S&P 500 stocks → Signals investor focus on high-growth themes like AI and e-commerce → Capital flows toward these winners, potentially away from slower-growth sectors → Could inflate valuations in tech/consumer discretionary → May increase market volatility as money chases momentum → Strong performance could boost consumer and business confidence, increasing spending and transaction volumes → Financial sector benefits from higher payment activity and investment flows.",
+      "layman_explanation": "When a handful of stocks shoot up much faster than the rest, it's like a spotlight shining on the hottest trends—right now, that's things like artificial intelligence and online shopping. Money tends to rush into those areas, which can push their prices even higher. This can make the overall stock market a bit more jumpy, but it also shows where the economy's energy is going, which can encourage more spending and investing.",
+      "affected_companies": [
+        "NVIDIA",
+        "Advanced Micro Devices",
+        "Amazon",
+        "Microsoft",
+        "Visa",
+        "Mastercard"
+      ],
+      "affected_sectors": [
+        "Technology",
+        "Consumer Discretionary",
+        "Financials"
+      ],
+      "impact_direction": "positive",
+      "scores": {
+        "total": 8.53,
+        "relevance": 9.0,
+        "novelty": 7.0,
+        "impact": 9.9,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "title": "Analysis-Software selloff is disrupting some M&A and IPO deals, US bankers say",
+      "source": "Yahoo Finance - Top Stories",
+      "source_url": "https://finance.yahoo.com/news/analysis-software-selloff-disrupting-m-110332906.html",
+      "published": "2026-02-11T11:03:32",
+      "category": "market_pulse",
+      "reasoning_chain": "Software stock selloff → Lower valuations for tech companies → Makes M&A deals harder (acquirers use stock as currency, targets want higher prices) → IPO plans delayed (companies wait for better market prices) → Investment banking fees decline → Slows capital flow to high-growth tech firms → Could delay expansion or R&D spending → Impacts software vendors and tech-dependent gig economy platforms",
+      "layman_explanation": "When software company stocks fall, it's harder for them to buy other companies or go public. This means less business for investment banks and could slow down innovation and growth for apps and services you might use.",
+      "affected_companies": [
+        "Salesforce",
+        "Microsoft",
+        "Snowflake",
+        "Goldman Sachs",
+        "Morgan Stanley",
+        "Uber",
+        "DoorDash"
+      ],
+      "affected_sectors": [
+        "Technology",
+        "Financials",
+        "Consumer Discretionary"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.47,
+        "relevance": 8.0,
+        "novelty": 8.0,
+        "impact": 9.9,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "title": "Total may be forced to halt all Russian LNG exports, says CEO",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/6cd925b8-f372-4480-9101-c195731c9e08",
+      "published": "2026-02-11T12:25:32",
+      "category": "market",
+      "reasoning_chain": "Total may halt Russian LNG exports → Global LNG supply tightens, especially in Europe → European gas prices rise → Higher energy costs for factories and power plants → Increased demand for non-Russian LNG (e.g., from US, Qatar) → Benefits LNG exporters and related infrastructure firms → Potential delays in Europe's energy transition if gas remains expensive",
+      "layman_explanation": "If a major energy company stops shipping Russian natural gas, it could make gas more expensive in Europe, raising costs for manufacturers and heating bills. Companies that export gas from other places, like the US, might see more business.",
+      "affected_companies": [
+        "Cheniere Energy",
+        "Shell",
+        "Siemens Energy",
+        "Gazprom",
+        "Novatek"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Utilities",
+        "Industrials"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 8.43,
+        "relevance": 9.0,
+        "novelty": 7.5,
+        "impact": 8.9,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 7,
+      "rank": 7,
+      "title": "Crude moves higher as Netanyahu visits Washington",
+      "source": "MarketWatch - Top Stories",
+      "source_url": "https://www.marketwatch.com/story/crude-moves-higher-as-netanyahu-visits-washington-d9ff180e?mod=mw_rss_topstories",
+      "published": "2026-02-11T10:53:00",
+      "category": "market",
+      "reasoning_chain": "Netanyahu visit to Washington → Heightened U.S.-Israel coordination on Iran → Increased risk of U.S. military action against Iran → Iran is a major oil producer → Fears of supply disruption in Strait of Hormuz → Crude oil prices rise sharply → Higher fuel costs for airlines, shipping, and trucking → Increased input costs for petrochemicals and plastics → Potential consumer price inflation on goods transported by fuel",
+      "layman_explanation": "If tensions with Iran lead to higher oil prices, you'll likely pay more for plane tickets, shipping fees, and many everyday products that rely on fuel for transport or oil as an ingredient.",
+      "affected_companies": [
+        "Exxon Mobil",
+        "Chevron",
+        "Delta Air Lines",
+        "United Airlines",
+        "FedEx",
+        "Dow Inc."
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Transportation",
+        "Airlines",
+        "Shipping",
+        "Chemicals"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.43,
+        "relevance": 9.0,
+        "novelty": 7.0,
+        "impact": 9.5,
+        "timeliness": 8.0
+      }
+    }
+  ],
+  "statistics": {
+    "average_score": 8.51142857142857,
+    "top_story_score": 8.62,
+    "total_companies": 37,
+    "total_sectors": 13
+  }
+}
