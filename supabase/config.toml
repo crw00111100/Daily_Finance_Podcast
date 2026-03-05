@@ -1,1 +1,4 @@
 project_id = "xlbtpcpeogysprbezjhz"
+
+[functions.send-newsletter]
+verify_jwt = false
