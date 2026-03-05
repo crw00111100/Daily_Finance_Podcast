@@ -29,25 +29,42 @@ const Footer = () => {
 
     setIsLoading(true);
     try {
-      const { error } = await supabase
-        .from("subscribers")
-        .insert({ email: result.data.email });
+      const validEmail = result.data.email;
 
-      if (error) {
-        if (error.code === "23505") {
+      // Check if email already exists
+      const { data: existing } = await supabase
+        .from("subscribers")
+        .select("is_active")
+        .eq("email", validEmail)
+        .maybeSingle();
+
+      if (existing) {
+        if (existing.is_active) {
           toast.info("You're already subscribed! 🎉");
-        } else {
-          toast.error("Subscription failed. Please try again.");
+          return;
         }
-        return;
+        // Re-activate
+        const { error } = await supabase
+          .from("subscribers")
+          .update({ is_active: true })
+          .eq("email", validEmail);
+        if (error) throw error;
+      } else {
+        // New subscriber
+        const { error } = await supabase
+          .from("subscribers")
+          .insert({ email: validEmail });
+        if (error) throw error;
       }
 
-      // Send confirmation email via Edge Function
+      // Send confirmation email
       supabase.functions.invoke("confirm-subscription", {
-        body: { email: result.data.email },
+        body: { email: validEmail },
       });
 
-      toast.success("Thanks for subscribing! Check your inbox for a confirmation email.");
+      toast.success(
+        existing ? "Welcome back! You've been re-subscribed. 🎉" : "Thanks for subscribing! Check your inbox for a confirmation email."
+      );
       setEmail("");
     } catch {
       toast.error("Something went wrong. Please try again.");
