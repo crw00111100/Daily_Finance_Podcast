@@ -1,6 +1,6 @@
 {
   "date": "2026-03-05",
-  "generated_at": "2026-03-05T17:26:34.766658",
+  "generated_at": "2026-03-05T17:38:49.575609",
   "podcast_url": "/podcasts/podcast_2026-03-05.mp3",
   "podcast_duration": "15:00",
   "total_stories": 7,
@@ -8,55 +8,20 @@
     {
       "id": 1,
       "rank": 1,
-      "title": "European markets open lower as Iran war unsettles traders",
-      "source": "CNBC - World",
-      "source_url": "https://www.cnbc.com/2026/03/05/european-markets-stoxx-600-ftse-dax-cac-iran-latest.html",
-      "published": "2026-03-05T08:33:02",
-      "category": "world_economy",
-      "reasoning_chain": "Iran conflict escalates → Heightened risk in Strait of Hormuz → Potential oil supply disruption → Global oil prices spike → Higher costs for airlines and shipping → Increased demand for defense stocks → Higher insurance premiums for cargo and travel → Market volatility and risk-off sentiment hits European equities",
-      "layman_explanation": "A conflict with Iran could block a key oil shipping route, making fuel more expensive. That means higher costs for airlines and shipping companies, which could lead to pricier flights and goods. Defense companies might see more business, but overall, market uncertainty makes investors nervous, pulling stock prices down.",
-      "affected_companies": [
-        "BP",
-        "Shell",
-        "Airbus",
-        "Lockheed Martin",
-        "A.P. Moller - Maersk",
-        "Allianz",
-        "Ryanair"
-      ],
-      "affected_sectors": [
-        "Energy",
-        "Aerospace & Defense",
-        "Insurance",
-        "Shipping & Logistics",
-        "Travel & Leisure"
-      ],
-      "impact_direction": "negative",
-      "scores": {
-        "total": 8.85,
-        "relevance": 9.0,
-        "novelty": 8.0,
-        "impact": 10.0,
-        "timeliness": 8.0
-      }
-    },
-    {
-      "id": 2,
-      "rank": 2,
       "title": "Pentagon identifies six US soldiers killed in Iran conflict",
       "source": "BBC World",
       "source_url": "https://www.bbc.com/news/articles/c4gq33ynl07o?at_medium=RSS&at_campaign=rss",
       "published": "2026-03-05T01:42:40",
       "category": "world",
-      "reasoning_chain": "US soldiers killed in Iran conflict → Heightened risk of direct US-Iran military escalation → Potential disruption to Strait of Hormuz shipping → Global oil supply fears spike oil prices → Higher costs for airlines, shipping, and energy-intensive industries → Increased demand for air defense systems and military contractors → Higher geopolitical risk premiums for insurers in the region",
-      "layman_explanation": "This news makes a bigger fight between the US and Iran more likely, which could block a key oil shipping route. That might push up gas prices and shipping costs. Companies that make missiles and defense systems could see more orders, while insurance for ships in the area gets more expensive.",
+      "reasoning_chain": "US soldiers killed in Iran conflict → Heightened risk of direct US-Iran military escalation → Potential for disruption to Strait of Hormuz shipping → Global oil supply fears spike crude prices → Increased costs for airlines, shipping, and consumers → Defense contractors see demand surge for air defense and drone systems → Marine insurers raise premiums for Middle East routes → Energy and transport stocks volatile, defense stocks rally",
+      "layman_explanation": "This attack could make gas and shipping more expensive if it leads to a bigger fight that blocks oil tankers. Companies that make missiles and drones might get more orders, but airlines and cargo ships face higher fuel and insurance costs.",
       "affected_companies": [
         "Lockheed Martin",
         "Raytheon Technologies",
         "Exxon Mobil",
         "BP",
         "Maersk",
-        "AIG"
+        "American International Group"
       ],
       "affected_sectors": [
         "Energy",
@@ -66,8 +31,40 @@
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 8.82,
-        "relevance": 8.0,
+        "total": 9.17,
+        "relevance": 9.0,
+        "novelty": 10.0,
+        "impact": 9.7,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "title": "China sets lowest economic growth target since 1991",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/cqxddwl93qjo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-05T03:10:52",
+      "category": "world",
+      "reasoning_chain": "China lowers growth target → Reduced demand for raw materials like iron ore and copper → Prices for these commodities fall → Hurts mining companies like Rio Tinto and BHP → Lower industrial activity reduces demand for machinery from Caterpillar → Slower consumer spending in China affects sales for companies like Apple and Tesla",
+      "layman_explanation": "China aiming for slower growth means it will buy less stuff like metals and machinery, which can hurt big mining and equipment companies worldwide. It could also mean fewer people in China buying new phones or cars.",
+      "affected_companies": [
+        "Rio Tinto",
+        "BHP Group",
+        "Caterpillar",
+        "Apple",
+        "Tesla"
+      ],
+      "affected_sectors": [
+        "Commodities",
+        "Industrials",
+        "Consumer Discretionary",
+        "Basic Materials"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 9.17,
+        "relevance": 9.0,
         "novelty": 10.0,
         "impact": 9.7,
         "timeliness": 6.0
@@ -76,172 +73,160 @@
     {
       "id": 3,
       "rank": 3,
-      "title": "China’s parliament rolls out economic, political blue-print; here’s what you need to know",
-      "source": "Investing.com - Economic Outlook",
-      "source_url": "https://www.investing.com/news/economy-news/chinas-parliament-rolls-out-economic-political-blueprint-heres-what-you-need-to-know-4542800",
-      "published": "2026-03-05T07:06:49",
-      "category": "economy",
-      "reasoning_chain": "China's economic blueprint signals policy priorities → Likely increased focus on high-tech manufacturing and green energy → Boosts demand for metals like copper and lithium → Benefits miners and EV makers → Also signals regulatory direction for tech giants and financial market reforms → Impacts foreign investment flows and financial service firms.",
-      "layman_explanation": "China's big economic plan is like a roadmap for what it will spend money on—think more electric cars and tech factories. That could mean more business for companies making those products or supplying materials like copper, but also new rules for big tech companies and banks operating there.",
-      "affected_companies": [
-        "Tesla",
-        "NIO",
-        "Rio Tinto",
-        "BHP Group",
-        "Alibaba",
-        "Tencent",
-        "HSBC",
-        "BlackRock"
-      ],
-      "affected_sectors": [
-        "Technology",
-        "Renewable Energy",
-        "Industrial Metals",
-        "Consumer Discretionary",
-        "Financials"
-      ],
-      "impact_direction": "mixed",
-      "scores": {
-        "total": 8.7,
-        "relevance": 9.0,
-        "novelty": 7.5,
-        "impact": 10.0,
-        "timeliness": 8.0
-      }
-    },
-    {
-      "id": 4,
-      "rank": 4,
-      "title": "Iran targets headquarters of Iranian Kurdish forces in Iraq",
+      "title": "US sub sinks Iranian warship in Indian Ocean, Hegseth says",
       "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c2k88y1147jo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-05T08:18:19",
+      "source_url": "https://www.bbc.com/news/articles/c0e55g03v2zo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-05T06:52:36",
       "category": "world",
-      "reasoning_chain": "Iran strikes Kurdish groups in Iraq → Escalates regional tensions near key oil producer → Raises risk of supply disruptions in Middle East → Global oil prices increase → Higher costs for energy companies and shipping lines → Defense contractors may see increased demand for security/military equipment",
-      "layman_explanation": "Tensions in the Middle East could make oil more expensive, raising costs for shipping and energy companies, while defense firms might get more business.",
+      "reasoning_chain": "US sub sinks Iranian warship in Indian Ocean → Heightened military tensions in key shipping lane → Risk of disruption to oil tanker traffic through Strait of Hormuz → Global oil supply concerns → Oil prices rise → Energy company profits may increase, shipping costs rise → Defense stocks gain on geopolitical risk premium",
+      "layman_explanation": "A clash between US and Iranian forces in a major shipping route could make oil shipments riskier and more expensive, potentially raising gas prices and boosting companies that sell oil or build military equipment.",
       "affected_companies": [
         "ExxonMobil",
-        "Lockheed Martin",
         "BP",
-        "Maersk"
+        "Maersk",
+        "Lockheed Martin"
       ],
       "affected_sectors": [
         "Energy",
-        "Defense",
-        "Shipping"
+        "Shipping",
+        "Defense"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 8.65,
-        "relevance": 7.5,
+        "total": 8.83,
+        "relevance": 8.0,
         "novelty": 10.0,
         "impact": 8.9,
         "timeliness": 8.0
       }
     },
     {
-      "id": 5,
-      "rank": 5,
-      "title": "Futures lower, oil rises amid Iran conflict - what’s moving markets",
-      "source": "Investing.com - Economic Outlook",
-      "source_url": "https://www.investing.com/news/economy-news/futures-lower-oil-rises-amid-iran-conflict--whats-moving-markets-4543057",
-      "published": "2026-03-05T09:04:51",
-      "category": "economy",
-      "reasoning_chain": "Iran conflict escalates → Heightened risk to Strait of Hormuz oil transit → Global oil supply fears → Oil prices rise sharply → Increased costs for airlines, shipping, and manufacturers → Defense stocks rise on geopolitical tension → Consumer spending may weaken as fuel costs rise, hitting car sales and travel.",
-      "layman_explanation": "Trouble with Iran could make oil shipments through a key waterway risky, pushing up fuel prices. That means higher costs for airlines and shipping, and you might pay more at the pump. Defense companies might see more business, but overall, it could slow down spending on things like travel and new cars.",
+      "id": 4,
+      "rank": 4,
+      "title": "Musk tells jury 'people read too much' into his posts",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c7433dz4ykwo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-05T02:55:34",
+      "category": "world",
+      "reasoning_chain": "Musk's court testimony on social media posts → Raises scrutiny on executive communication and market influence → Could lead to stricter regulations or investor caution on CEO-driven stocks → Increased volatility for Tesla shares due to governance concerns → Potential spillover to social media and tech sectors as regulatory risk rises → Financial sector exposed via holdings in Musk-related companies and debt.",
+      "layman_explanation": "When a high-profile CEO like Musk is in court over his tweets, it reminds investors that a single post can swing stock prices. This might make people more nervous about investing in companies heavily tied to one person's online statements, potentially affecting Tesla's stock and raising questions about rules for all big tech leaders.",
       "affected_companies": [
-        "Exxon Mobil",
-        "Chevron",
-        "Lockheed Martin",
-        "Raytheon Technologies",
-        "Delta Air Lines",
-        "United Airlines",
-        "Tesla"
+        "Tesla",
+        "SpaceX (private)",
+        "X (private)",
+        "Twitter bondholders",
+        "Meta",
+        "Alphabet"
       ],
       "affected_sectors": [
-        "Energy",
-        "Aerospace & Defense",
-        "Transportation",
-        "Consumer Discretionary"
+        "Communication Services",
+        "Technology",
+        "Financials"
       ],
       "impact_direction": "negative",
       "scores": {
-        "total": 8.62,
-        "relevance": 9.0,
-        "novelty": 7.5,
-        "impact": 9.7,
-        "timeliness": 8.0
+        "total": 8.7,
+        "relevance": 7.5,
+        "novelty": 10.0,
+        "impact": 9.9,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "title": "Trade court orders tariff refunds in setback for Trump administration",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c1d66k5r1x4o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-05T00:13:16",
+      "category": "world",
+      "reasoning_chain": "Trade court orders tariff refunds → Businesses to receive cash back for previously paid tariffs → Improves cash flow and reduces past costs for importers → Particularly benefits companies that imported large volumes of goods under Trump-era tariffs (e.g., steel, aluminum, washing machines, Chinese goods) → Could boost profitability and allow for price adjustments or investment → May pressure domestic producers who benefited from tariff protection.",
+      "layman_explanation": "Companies that had to pay extra taxes on imported goods like car parts or washing machines are now in line to get some of that money back. This is like a surprise refund that could help their bottom line or allow them to lower prices for customers.",
+      "affected_companies": [
+        "Ford",
+        "General Motors",
+        "Whirlpool",
+        "Home Depot",
+        "Walmart"
+      ],
+      "affected_sectors": [
+        "Industrials",
+        "Consumer Discretionary",
+        "Consumer Staples"
+      ],
+      "impact_direction": "positive",
+      "scores": {
+        "total": 8.5,
+        "relevance": 8.0,
+        "novelty": 10.0,
+        "impact": 8.4,
+        "timeliness": 6.0
       }
     },
     {
       "id": 6,
       "rank": 6,
-      "title": "China sets lowest economic growth target since 1991",
+      "title": "Iran targets headquarters of Iranian Kurdish forces in Iraq",
       "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/cqxddwl93qjo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-05T03:10:52",
+      "source_url": "https://www.bbc.com/news/articles/c2k88y1147jo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-05T08:18:19",
       "category": "world",
-      "reasoning_chain": "China lowers growth target → Reduced infrastructure and construction spending expected → Lower demand for industrial metals like iron ore and copper → Prices for these commodities fall → Mining companies' revenues decline → Luxury goods demand may soften as Chinese consumer confidence wanes → Industrial machinery sales to China may slow",
-      "layman_explanation": "When China aims for slower growth, it builds fewer roads, bridges, and buildings. That means less need for materials like steel and copper, which hurts mining companies. Also, when Chinese consumers feel less confident about the economy, they might cut back on expensive handbags and watches.",
+      "reasoning_chain": "Iran strikes Kurdish groups in Iraq → Escalates regional tensions near key oil producer → Raises risk of supply disruptions in the Strait of Hormuz → Global oil prices increase → Higher costs for energy companies and shipping lines → Defense contractors may see increased demand for security systems",
+      "layman_explanation": "Tensions in the Middle East could make oil and shipping more expensive, while defense companies might get more orders for security equipment.",
       "affected_companies": [
-        "Rio Tinto",
-        "BHP Group",
-        "LVMH",
-        "Caterpillar",
-        "Vale S.A."
+        "ExxonMobil",
+        "Lockheed Martin",
+        "Maersk"
       ],
       "affected_sectors": [
-        "Industrial Metals",
-        "Luxury Goods",
-        "Industrial Machinery",
-        "Construction Materials"
+        "Energy",
+        "Defense",
+        "Transportation"
       ],
-      "impact_direction": "negative",
+      "impact_direction": "mixed",
       "scores": {
-        "total": 8.57,
-        "relevance": 8.0,
+        "total": 8.4,
+        "relevance": 7.5,
         "novelty": 10.0,
-        "impact": 8.7,
-        "timeliness": 6.0
+        "impact": 7.9,
+        "timeliness": 8.0
       }
     },
     {
       "id": 7,
       "rank": 7,
-      "title": "Israel hits Iran and Lebanon on sixth day of conflict",
-      "source": "Financial Times - Markets",
-      "source_url": "https://www.ft.com/content/923c67e7-99d0-4044-9228-8ae381369822",
-      "published": "2026-03-05T00:06:23",
-      "category": "market",
-      "reasoning_chain": "Israel-Iran-Lebanon conflict escalation → Heightened risk of regional war → Potential disruption to Strait of Hormuz oil shipments → Global oil supply fears → Oil prices spike → Higher costs for airlines, shipping, and energy-intensive industries → Increased demand for defense stocks and war risk insurance → Market volatility rises",
-      "layman_explanation": "If this conflict shuts down a key oil shipping route, gas prices could jump worldwide, making everything from plane tickets to shipping goods more expensive. Defense companies might see more orders, but overall market uncertainty increases.",
+      "title": "US Senate vote fails to rein in Trump war powers on Iran",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c5yjj28jjd0o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-04T23:42:08",
+      "category": "world",
+      "reasoning_chain": "US Senate fails to limit presidential war powers → Higher probability of US military action against Iran → Increased geopolitical risk in Middle East → Oil supply disruption fears → Global oil prices rise → Higher fuel costs for airlines and shipping → Defense contractors may see increased demand for weapons and systems",
+      "layman_explanation": "This political move makes it easier for the US to take military action against Iran, which could disrupt oil supplies from the Middle East. That might mean higher gas prices and more expensive plane tickets, while companies that make fighter jets and missiles could get more business.",
       "affected_companies": [
-        "ExxonMobil",
         "Lockheed Martin",
-        "BP",
-        "Maersk",
-        "AIG"
+        "Raytheon Technologies",
+        "Exxon Mobil",
+        "United Airlines"
       ],
       "affected_sectors": [
         "Energy",
-        "Defense & Aerospace",
-        "Shipping & Logistics",
-        "Insurance"
+        "Aerospace & Defense",
+        "Transportation"
       ],
-      "impact_direction": "negative",
+      "impact_direction": "mixed",
       "scores": {
-        "total": 8.57,
-        "relevance": 9.0,
-        "novelty": 8.0,
-        "impact": 9.7,
+        "total": 8.38,
+        "relevance": 8.0,
+        "novelty": 10.0,
+        "impact": 7.9,
         "timeliness": 6.0
       }
     }
   ],
   "statistics": {
-    "average_score": 8.682857142857143,
-    "top_story_score": 8.85,
-    "total_companies": 26,
-    "total_sectors": 17
+    "average_score": 8.735714285714286,
+    "top_story_score": 9.17,
+    "total_companies": 23,
+    "total_sectors": 14
   }
 }
