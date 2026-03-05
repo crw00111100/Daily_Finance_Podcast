@@ -73,27 +73,6 @@ const Footer = () => {
     }
   };
 
-  const generateArchiveLinks = () => {
-    const links = [];
-    const today = new Date();
-
-    // Show only 6 past days (as files older than 7 days are auto-deleted)
-    for (let i = 1; i <= 6; i++) {
-      const date = new Date(today);
-      date.setDate(date.getDate() - i);
-      // Format date in local time zone
-      const dateString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-      const displayDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-
-      links.push({
-        date: displayDate,
-        url: `/?date=${dateString}`
-      });
-    }
-
-    return links;
-  };
-
   const shareOnSocial = (platform: string) => {
     const url = window.location.href;
     const text = "Check out Daily Finance Podcast - Daily financial news explained simply!";
@@ -113,45 +92,18 @@ const Footer = () => {
 
   return (
     <footer className="glass-strong mt-24">
-      <div className="container mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Archive Links */}
-          <div>
-            <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center gap-2">
-              📅 Past Podcasts
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="/"
-                  className="text-primary hover:text-primary/80 transition-colors text-sm font-semibold"
-                >
-                  📍 Today
-                </a>
-              </li>
-              {generateArchiveLinks().map((link, index) => (
-                <li key={index}>
-                  <a
-                    href={link.url}
-                    className="text-muted-foreground hover:text-primary transition-colors text-sm"
-                  >
-                    {link.date}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
+      <div className="container mx-auto px-6 py-12 max-w-4xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8">
           {/* Email Subscription */}
-          <div>
-            <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center gap-2">
+          <div className="flex flex-col items-center text-center">
+            <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center justify-center gap-2">
               <Mail className="w-5 h-5" />
               Subscribe
             </h3>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-muted-foreground mb-6">
               Get daily financial news delivered to your inbox
             </p>
-            <form onSubmit={handleSubscribe} className="flex gap-2">
+            <form onSubmit={handleSubscribe} className="flex gap-2 w-full max-w-sm">
               <Input
                 type="email"
                 placeholder="your@email.com"
@@ -160,27 +112,29 @@ const Footer = () => {
                 required
                 className="flex-1"
               />
-              <Button type="submit" variant="default" disabled={isLoading}>
+              <Button type="submit" variant="default" disabled={isLoading}
+                style={{ background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))", border: "none" }}
+              >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Subscribe"}
               </Button>
             </form>
           </div>
 
           {/* Social Sharing */}
-          <div>
-            <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center gap-2">
+          <div className="flex flex-col items-center text-center">
+            <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center justify-center gap-2">
               <Share2 className="w-5 h-5" />
               Share
             </h3>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-muted-foreground mb-6">
               Share Daily Finance Podcast with your network
             </p>
-            <div className="flex gap-2">
+            <div className="flex justify-center gap-4">
               <Button
                 variant="outline"
                 size="icon"
                 onClick={() => shareOnSocial("twitter")}
-                className="hover:bg-primary hover:text-primary-foreground"
+                className="hover:shadow-glow hover:border-transparent transition-all"
               >
                 <Twitter className="w-5 h-5" />
               </Button>
@@ -188,7 +142,7 @@ const Footer = () => {
                 variant="outline"
                 size="icon"
                 onClick={() => shareOnSocial("linkedin")}
-                className="hover:bg-primary hover:text-primary-foreground"
+                className="hover:shadow-glow hover:border-transparent transition-all"
               >
                 <Linkedin className="w-5 h-5" />
               </Button>
@@ -196,7 +150,7 @@ const Footer = () => {
                 variant="outline"
                 size="icon"
                 onClick={() => shareOnSocial("copy")}
-                className="hover:bg-primary hover:text-primary-foreground"
+                className="hover:shadow-glow hover:border-transparent transition-all"
               >
                 <Share2 className="w-5 h-5" />
               </Button>
