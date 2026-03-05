@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail, Twitter, Linkedin, Share2 } from "lucide-react";
+import { Mail, Twitter, Linkedin, Share2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
+import { supabase } from "@/integrations/supabase/client";
 
 const emailSchema = z.object({
   email: z
@@ -15,22 +16,39 @@ const emailSchema = z.object({
 
 const Footer = () => {
   const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validate email with zod
     const result = emailSchema.safeParse({ email });
-    
     if (!result.success) {
       toast.error(result.error.errors[0].message);
       return;
     }
-    
-    // Use validated and sanitized email
-    const validatedEmail = result.data.email;
-    toast.success("Thanks for subscribing! You'll receive daily updates.");
-    setEmail("");
+
+    setIsLoading(true);
+    try {
+      const { error } = await supabase
+        .from("subscribers")
+        .insert({ email: result.data.email });
+
+      if (error) {
+        if (error.code === "23505") {
+          toast.info("You're already subscribed! 🎉");
+        } else {
+          toast.error("Subscription failed. Please try again.");
+        }
+        return;
+      }
+
+      toast.success("Thanks for subscribing! You'll receive daily updates.");
+      setEmail("");
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const generateArchiveLinks = () => {
@@ -120,8 +138,8 @@ const Footer = () => {
                 required
                 className="flex-1"
               />
-              <Button type="submit" variant="default">
-                Subscribe
+              <Button type="submit" variant="default" disabled={isLoading}>
+                {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Subscribe"}
               </Button>
             </form>
           </div>
