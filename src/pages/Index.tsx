@@ -71,8 +71,8 @@ const WeekDayCard = ({ dateStr, label, weekday, isSelected, onClick }: {
     <div
       onClick={onClick}
       className={`flex-shrink-0 w-64 rounded-2xl cursor-pointer transition-all duration-300 overflow-hidden border ${isSelected
-          ? "shadow-glow border-transparent"
-          : "glass border-border/30 hover:shadow-elevation hover:border-border/60"
+        ? "shadow-glow border-transparent"
+        : "glass border-border/30 hover:shadow-elevation hover:border-border/60"
         }`}
       style={isSelected ? { background: "linear-gradient(135deg, hsl(235 60% 70% / 0.15), hsl(245 55% 75% / 0.15))", borderColor: "hsl(235 60% 70% / 0.5)" } : {}}
     >
@@ -109,7 +109,7 @@ const WeekDayCard = ({ dateStr, label, weekday, isSelected, onClick }: {
         {!loading && !data && (
           <p className="text-xs text-muted-foreground text-center py-8">No data available</p>
         )}
-        {!loading && data && data.stories.slice(0, 5).map((story) => (
+        {!loading && data && data.stories.slice(0, 7).map((story) => (
           <div key={story.id} className="flex items-start gap-2">
             <div
               className="flex-shrink-0 w-5 h-5 rounded-md text-white text-[10px] font-bold flex items-center justify-center"
@@ -127,7 +127,77 @@ const WeekDayCard = ({ dateStr, label, weekday, isSelected, onClick }: {
 
       {data && (
         <div className="px-4 pb-3">
-          <p className="text-[10px] text-muted-foreground">{data.total_stories} stories · Tap to preview</p>
+          <p className="text-[10px] text-muted-foreground">{data.total_stories} stories · Click to expand below</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Full detail panel shown below the cards when a day is selected
+const WeekDetailPanel = ({ dateStr, formatDate }: { dateStr: string; formatDate: (d: string) => string }) => {
+  const [data, setData] = useState<DailyData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setLoading(true);
+    fetch(`/data/daily_data_${dateStr}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { setData(d); setLoading(false); })
+      .catch(() => setLoading(false));
+  }, [dateStr]);
+
+  return (
+    <div className="mt-8 glass-strong rounded-3xl p-8 shadow-elevation-lg animate-fade-in">
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-xl font-semibold gradient-text">
+          📰 {formatDate(dateStr)}
+        </h3>
+        <a
+          href={`/?date=${dateStr}`}
+          className="px-5 py-2 rounded-full text-sm font-medium text-white shadow-glow hover:scale-105 transition-all"
+          style={{ background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" }}
+        >
+          🎙️ Full Day View →
+        </a>
+      </div>
+
+      {loading && (
+        <div className="flex items-center justify-center py-12">
+          <div className="animate-spin rounded-full h-10 w-10 border-2 border-transparent"
+            style={{ borderTopColor: "hsl(235 60% 70%)" }} />
+        </div>
+      )}
+
+      {!loading && !data && (
+        <div className="text-center py-12 text-muted-foreground">
+          <p>No content available for this date.</p>
+        </div>
+      )}
+
+      {!loading && data && (
+        <div className="space-y-4">
+          {data.stories.map((story) => (
+            <div key={story.id} className="flex items-start gap-4 glass rounded-2xl p-4 hover:shadow-elevation transition-all">
+              {/* Rank */}
+              <div
+                className="flex-shrink-0 w-9 h-9 rounded-xl text-white text-sm font-bold flex items-center justify-center"
+                style={{ background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" }}
+              >
+                #{story.rank}
+              </div>
+              {/* Content */}
+              <div className="flex-1 min-w-0">
+                <p className="text-card-foreground font-semibold text-sm leading-snug mb-1">{story.title}</p>
+                <p className="text-muted-foreground text-xs leading-relaxed line-clamp-2">💡 {story.layman_explanation}</p>
+              </div>
+              {/* Score + Impact */}
+              <div className="flex-shrink-0 flex flex-col items-end gap-1">
+                <span className="gradient-text font-bold text-base">{story.scores.total.toFixed(1)}</span>
+                <ImpactIcon direction={story.impact_direction} />
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>
@@ -269,8 +339,8 @@ const Index = () => {
               <button
                 onClick={() => setActiveTab("today")}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${activeTab === "today"
-                    ? "text-white shadow-glow"
-                    : "text-muted-foreground hover:text-card-foreground"
+                  ? "text-white shadow-glow"
+                  : "text-muted-foreground hover:text-card-foreground"
                   }`}
                 style={activeTab === "today" ? { background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" } : {}}
               >
@@ -280,8 +350,8 @@ const Index = () => {
               <button
                 onClick={() => setActiveTab("week")}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${activeTab === "week"
-                    ? "text-white shadow-glow"
-                    : "text-muted-foreground hover:text-card-foreground"
+                  ? "text-white shadow-glow"
+                  : "text-muted-foreground hover:text-card-foreground"
                   }`}
                 style={activeTab === "week" ? { background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" } : {}}
               >
@@ -368,20 +438,7 @@ const Index = () => {
           </div>
 
           {/* Detail panel for selected day */}
-          <div className="mt-8">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold text-card-foreground">
-                {weekDates.find(d => d.dateStr === selectedWeekDate)?.label} &mdash; {formatDate(selectedWeekDate)}
-              </h3>
-              <a
-                href={`/?date=${selectedWeekDate}`}
-                className="px-5 py-2 rounded-full text-sm font-medium text-white shadow-glow hover:scale-105 transition-all"
-                style={{ background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" }}
-              >
-                Full Day View →
-              </a>
-            </div>
-          </div>
+          <WeekDetailPanel dateStr={selectedWeekDate} formatDate={formatDate} />
         </main>
       )}
 
