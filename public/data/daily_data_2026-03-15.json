@@ -1,0 +1,255 @@
+{
+  "date": "2026-03-15",
+  "generated_at": "2026-03-15T19:11:14.067537",
+  "podcast_url": "/podcasts/podcast_2026-03-15.mp3",
+  "podcast_duration": "15:00",
+  "total_stories": 7,
+  "stories": [
+    {
+      "id": 1,
+      "rank": 1,
+      "title": "Trump urges UK and other nations to send warships to Strait of Hormuz",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/cd039n9vj3vo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-14T20:33:34",
+      "category": "world",
+      "reasoning_chain": "Trump urges warships to Strait of Hormuz → Heightened military presence in key oil chokepoint → Risk of conflict or disruption to oil shipments increases → Global oil prices likely to rise → Higher fuel costs for airlines, shipping companies, and consumers → Energy companies benefit from higher prices, but transportation and manufacturing sectors face cost pressures → Potential for broader inflation concerns affecting consumer spending",
+      "layman_explanation": "If tensions rise in a major oil shipping lane, it could make oil and gasoline more expensive worldwide. That might mean higher ticket prices for flights and shipping costs for goods, while oil companies could see bigger profits.",
+      "affected_companies": [
+        "Exxon Mobil",
+        "Chevron",
+        "BP",
+        "Shell",
+        "Maersk",
+        "United Airlines"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Industrials",
+        "Transportation"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 8.88,
+        "relevance": 8.0,
+        "novelty": 10.0,
+        "impact": 9.9,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "title": "Price caps, taking the stairs, and short-sleeved shirts: How countries are coping with the Iran war energy shock",
+      "source": "CNBC - World",
+      "source_url": "https://www.cnbc.com/2026/03/15/price-caps-and-stairs-how-nations-are-coping-with-the-iran-oil-shock.html",
+      "published": "2026-03-15T11:01:07",
+      "category": "world_economy",
+      "reasoning_chain": "Escalating Iran conflict → Heightened risk to Strait of Hormuz oil transit → Global oil supply fears and price volatility → Countries impose price caps and release strategic reserves → Increased government intervention in energy markets → Higher operational and fuel costs for airlines, shipping, and manufacturers → Consumer energy bills rise, potentially reducing spending on other goods → Utilities face input cost pressures and demand shifts → Refiners and integrated oil majors navigate price caps and inventory releases, impacting profitability.",
+      "layman_explanation": "If the conflict with Iran gets worse, it could threaten a major oil shipping route, making oil prices jumpy and expensive. Governments might step in to cap prices or use emergency stockpiles, creating uncertainty. This means higher costs for airlines, trucking, and factories, which could lead to pricier plane tickets and goods. Your home heating and electricity bills might also go up, leaving less money for other purchases.",
+      "affected_companies": [
+        "ExxonMobil",
+        "Chevron",
+        "BP",
+        "Shell",
+        "Marathon Petroleum",
+        "Delta Air Lines",
+        "United Airlines",
+        "American Airlines",
+        "Ford",
+        "General Motors",
+        "NextEra Energy"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Industrials",
+        "Consumer Discretionary",
+        "Utilities"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.7,
+        "relevance": 9.0,
+        "novelty": 7.5,
+        "impact": 10.0,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "title": "Trump rejects Iran’s deal offers and threatens further strikes on energy assets",
+      "source": "Investing.com - Economic Outlook",
+      "source_url": "https://www.investing.com/news/economy-news/trump-rejects-irans-deal-offers-and-threatens-further-strikes-on-energy-assets-4561544",
+      "published": "2026-03-15T09:47:22",
+      "category": "economy",
+      "reasoning_chain": "Trump rejects Iran's deal and threatens strikes → Heightened risk of conflict in Strait of Hormuz → Potential disruption to 20% of global oil shipments → Oil prices spike → Higher fuel costs for airlines, shipping, and consumers → Increased inflation fears → Central banks may delay rate cuts → Pressure on stock markets",
+      "layman_explanation": "If tensions with Iran block a key oil shipping route, gas and plane ticket prices could jump, hurting everyone from trucking companies to vacationers.",
+      "affected_companies": [
+        "Exxon Mobil",
+        "Chevron",
+        "BP",
+        "Shell",
+        "Maersk",
+        "United Airlines"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Industrials",
+        "Transportation"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.68,
+        "relevance": 9.0,
+        "novelty": 7.5,
+        "impact": 9.9,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "title": "Defense Secretary Pete Hegseth on Strait of Hormuz: 'Don't need to worry about it'",
+      "source": "CNBC - World",
+      "source_url": "https://www.cnbc.com/2026/03/13/iran-war-strait-of-hormuz-hegseth.html",
+      "published": "2026-03-15T01:52:01",
+      "category": "world_economy",
+      "reasoning_chain": "Strait of Hormuz closure → ~20% of global oil shipments blocked → Global oil supply shock → Oil prices spike sharply → Transportation fuel costs surge → Airline and shipping company profits squeezed → Higher manufacturing and logistics costs globally → Consumer goods prices rise, demand may weaken → Broader economic slowdown risk increases",
+      "layman_explanation": "If the world's most important oil shipping lane gets blocked, the price of gasoline and diesel would shoot up overnight. That means everything from plane tickets and shipping costs to the price of goods in stores would get more expensive, hurting companies and your wallet.",
+      "affected_companies": [
+        "ExxonMobil",
+        "Chevron",
+        "BP",
+        "Shell",
+        "Maersk",
+        "FedEx",
+        "Delta Air Lines",
+        "Toyota",
+        "General Motors"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Transportation",
+        "Consumer Discretionary",
+        "Industrials"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.67,
+        "relevance": 9.5,
+        "novelty": 7.5,
+        "impact": 10.0,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "title": "BBC visits aftermath of Israeli strike on Lebanon that killed family as IDF targets Hezbollah",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c20lvn0ex6yo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-14T22:55:40",
+      "category": "world",
+      "reasoning_chain": "Escalating Israel-Lebanon conflict → Heightened risk of wider regional war → Potential disruption to oil flows from Middle East → Global oil price volatility → Increased costs for energy companies and shipping → Defense sector may see demand for weapons and monitoring systems rise → Shipping routes (e.g., Mediterranean) face insurance and rerouting risks",
+      "layman_explanation": "If fighting spreads, it could push up oil prices, making gas and shipping more expensive. Companies that make military equipment might get more orders, but ships might avoid the area, causing delays.",
+      "affected_companies": [
+        "ExxonMobil",
+        "BP",
+        "Lockheed Martin",
+        "Raytheon",
+        "Maersk"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Defense",
+        "Shipping & Logistics"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 8.57,
+        "relevance": 7.5,
+        "novelty": 10.0,
+        "impact": 9.4,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "title": "Iran retaliates against Israel and Gulf nations after U.S. hits Kharg Island",
+      "source": "Investing.com - Economic Outlook",
+      "source_url": "https://www.investing.com/news/economy-news/iran-retaliates-against-israel-and-gulf-nations-after-us-hits-kharg-island-4561545",
+      "published": "2026-03-15T09:57:38",
+      "category": "economy",
+      "reasoning_chain": "Iran retaliates against Israel and Gulf nations → Heightened risk of conflict in Strait of Hormuz → Potential disruption to 20% of global oil shipments → Oil and LNG prices spike → Shipping insurance premiums soar and routes divert → Increased costs for global shipping and airlines → Defense stocks rise on geopolitical tension and potential orders → Broader market volatility from energy shock.",
+      "layman_explanation": "If Iran blocks or attacks ships near the Persian Gulf, it could choke off a huge amount of the world's oil supply. This would make gasoline, shipping, and air travel more expensive everywhere. Companies that move goods by sea face higher costs and delays, while defense contractors might see more business. Your gas bill and the price of many shipped goods could go up.",
+      "affected_companies": [
+        "ExxonMobil",
+        "BP",
+        "Maersk",
+        "A.P. Moller - Maersk",
+        "ZIM Integrated Shipping Services",
+        "Lockheed Martin",
+        "Raytheon Technologies",
+        "Allianz",
+        "Chubb"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Shipping & Logistics",
+        "Insurance",
+        "Aerospace & Defense"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.55,
+        "relevance": 9.0,
+        "novelty": 7.0,
+        "impact": 10.0,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 7,
+      "rank": 7,
+      "title": "$15 billion exit: Asian equities tumble as Goldman warns of prolonged oil shock",
+      "source": "Investing.com - Economic Outlook",
+      "source_url": "https://www.investing.com/news/economy-news/15-billion-exit-asian-equities-tumble-as-goldman-warns-of-prolonged-oil-shock-4561512",
+      "published": "2026-03-15T09:49:33",
+      "category": "economy",
+      "reasoning_chain": "Goldman warns of prolonged oil shock → Oil prices expected to stay high → Increased costs for airlines, shipping, and manufacturers → Potential for higher consumer prices on travel and goods → Reduced consumer spending on non-essentials → Asian equities see $15B outflow as investors shift away from energy-sensitive markets",
+      "layman_explanation": "If oil prices stay high for a long time, it gets more expensive to fly, ship packages, and make things like cars. That could mean pricier plane tickets and slower deliveries, and people might cut back on spending, which worries investors in Asia and elsewhere.",
+      "affected_companies": [
+        "Exxon Mobil",
+        "Chevron",
+        "Delta Air Lines",
+        "United Airlines",
+        "Ford",
+        "Toyota",
+        "FedEx",
+        "UPS"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Transportation",
+        "Consumer Discretionary",
+        "Industrials"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.5,
+        "relevance": 9.0,
+        "novelty": 7.5,
+        "impact": 9.2,
+        "timeliness": 8.0
+      }
+    }
+  ],
+  "statistics": {
+    "average_score": 8.65,
+    "top_story_score": 8.88,
+    "total_companies": 23,
+    "total_sectors": 9
+  }
+}
