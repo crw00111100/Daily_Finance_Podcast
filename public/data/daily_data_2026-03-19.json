@@ -1,6 +1,6 @@
 {
   "date": "2026-03-19",
-  "generated_at": "2026-03-19T15:43:24.099308",
+  "generated_at": "2026-03-19T16:16:21.863721",
   "podcast_url": "/podcasts/podcast_2026-03-19.mp3",
   "podcast_duration": "15:00",
   "total_stories": 7,
@@ -8,33 +8,36 @@
     {
       "id": 1,
       "rank": 1,
-      "title": "Oil crosses $110 a barrel after gas field strike",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c78x83lpgngo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-19T01:35:37",
-      "category": "world",
-      "reasoning_chain": "Iran gas field strike → Iran military threats → Heightened Middle East tensions → Risk of supply disruption in Strait of Hormuz → Global oil supply fears → Oil price spike above $110/barrel → Higher fuel costs for airlines, shipping, and chemical producers → Increased operating expenses and potential margin pressure → Possible inflationary pressure on consumer goods via transport costs",
-      "layman_explanation": "A strike on Iran's gas field and their military warning could make oil prices jump, meaning higher costs for airlines (so ticket prices might rise), shipping companies (which could make shipped goods more expensive), and industries that use oil to make things like plastics and chemicals.",
+      "title": "Middle East war day 19 as it happened: Oil prices briefly top $110 after attacks on Gulf energy facilities",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/6112e127-3ee2-4fce-acfc-f7644e5c6c30",
+      "published": "2026-03-18T22:34:18",
+      "category": "market",
+      "reasoning_chain": "Iran strike damages Qatar's Ras Laffan LNG plant → Global LNG supply disruption → European/Asian natural gas prices spike → Higher energy costs for utilities and manufacturers → Alternative fuel demand rises (oil, coal) → Oil prices surge above $110 → Transportation and airline fuel costs jump → Shipping rates may increase due to rerouting/risk → Broader inflationary pressure on goods and energy-intensive industries",
+      "layman_explanation": "An attack on a huge gas plant in Qatar could make heating homes and running factories more expensive worldwide, push up gasoline and flight ticket prices, and ripple through the cost of many goods due to higher energy and shipping costs.",
       "affected_companies": [
+        "Shell",
+        "TotalEnergies",
+        "Cheniere Energy",
         "ExxonMobil",
         "Chevron",
-        "Delta Air Lines",
-        "United Airlines",
+        "BP",
+        "Air Products",
         "Maersk",
-        "Dow Inc."
+        "FedEx",
+        "Delta Air Lines"
       ],
       "affected_sectors": [
         "Energy",
-        "Transportation",
-        "Airlines",
-        "Shipping",
-        "Chemicals"
+        "Utilities",
+        "Industrials",
+        "Transportation"
       ],
       "impact_direction": "negative",
       "scores": {
-        "total": 9.08,
-        "relevance": 9.0,
-        "novelty": 9.4,
+        "total": 9.38,
+        "relevance": 9.5,
+        "novelty": 9.9,
         "impact": 10.0,
         "timeliness": 6.0
       }
@@ -42,194 +45,209 @@
     {
       "id": 2,
       "rank": 2,
-      "title": "Iran's intelligence minister Esmail Khatib killed in air strike",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c2d1dz14k51o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-18T17:05:46",
-      "category": "world",
-      "reasoning_chain": "Senior Iranian official killed by Israel → Escalation risk in Middle East conflict → Heightened threat to oil shipments through Strait of Hormuz → Global oil supply fears → Oil prices (Brent crude) rise → Energy company profits and stock prices impacted; Defense stocks rise on increased geopolitical risk and potential military spending; Shipping costs and insurance premiums spike for vessels in region → Higher costs for global trade.",
-      "layman_explanation": "This event makes the Middle East more tense, which could push up gas prices worldwide due to risks to oil shipments. It might also boost stocks for defense companies and increase costs for shipping goods through the region.",
+      "title": "What happens next in Hormuz? ING outlines three scenarios",
+      "source": "Investing.com - Economic Outlook",
+      "source_url": "https://www.investing.com/news/economy-news/what-happens-next-in-hormuz-ing-outlines-three-scenarios-4569861",
+      "published": "2026-03-19T07:32:10",
+      "category": "economy",
+      "reasoning_chain": "Hormuz Strait disruption scenarios → Oil tanker traffic threatened → Global oil supply chain bottleneck → Brent crude prices spike 20-40% → Shipping insurance premiums skyrocket → Airline fuel costs surge → Defense contractors benefit from regional military buildup → Alternative shipping routes increase costs for container lines",
+      "layman_explanation": "If shipping through the Persian Gulf gets blocked, oil prices could jump dramatically, making gasoline and plane tickets more expensive. Shipping companies would face delays and higher costs, while defense companies might get more business. Some energy companies with diversified routes could benefit.",
       "affected_companies": [
-        "Exxon Mobil",
         "BP",
-        "Lockheed Martin",
-        "Northrop Grumman",
+        "Shell",
         "Maersk",
-        "AIG"
+        "Frontline",
+        "AIG",
+        "Lockheed Martin",
+        "United Airlines",
+        "Delta Air Lines"
       ],
       "affected_sectors": [
         "Energy",
-        "Defense & Aerospace",
         "Shipping & Logistics",
-        "Insurance"
+        "Insurance",
+        "Defense",
+        "Airlines"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 8.91,
-        "relevance": 9.0,
+        "total": 9.28,
+        "relevance": 9.2,
         "novelty": 9.0,
-        "impact": 9.7,
-        "timeliness": 6.0
+        "impact": 10.0,
+        "timeliness": 8.0
       }
     },
     {
       "id": 3,
       "rank": 3,
-      "title": "How the Iran war has left Europe facing yet another energy crisis",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c24de9e97vno?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-19T05:59:49",
-      "category": "world",
-      "reasoning_chain": "Conflict involving Iran → Potential disruption to Strait of Hormuz oil shipments → Global oil and gas supply fears → European natural gas prices spike → Higher energy costs for utilities and manufacturers → Squeezes profits for energy-intensive companies → May delay Europe's industrial recovery and inflation fight",
-      "layman_explanation": "A war involving Iran could threaten a key oil shipping route, making gas and electricity more expensive across Europe. This hurts factories and power companies, potentially slowing down the economy and keeping prices high for longer.",
+      "title": "The Fed can only wait and wonder",
+      "source": "Financial Times - Markets",
+      "source_url": "https://www.ft.com/content/278fe91f-c4d6-4a71-81c0-d0103252b3f1",
+      "published": "2026-03-19T06:30:06",
+      "category": "market",
+      "reasoning_chain": "Fed uncertainty on policy → prolonged high interest rates → increased borrowing costs for companies and consumers → pressure on bank profits and tech valuations. Stock market 'wartime reversal' suggests geopolitical risk premium → increased defense spending and oil price volatility → benefits defense contractors and impacts energy companies.",
+      "layman_explanation": "The Fed being unsure means interest rates might stay high longer, making loans more expensive for everyone, which can hurt bank profits and tech company stock prices. Talk of a 'wartime' market shift could mean more government spending on defense and jitters that push up oil prices, helping companies that make fighter jets but raising costs for airlines and drivers.",
       "affected_companies": [
-        "Shell",
-        "TotalEnergies",
-        "Siemens Energy",
-        "Uniper",
-        "BASF"
+        "JPMorgan Chase",
+        "Goldman Sachs",
+        "Apple",
+        "Microsoft",
+        "Lockheed Martin",
+        "Northrop Grumman",
+        "Exxon Mobil",
+        "Chevron"
       ],
       "affected_sectors": [
-        "Energy",
-        "Utilities",
-        "Industrials",
-        "Materials"
+        "Financials",
+        "Technology",
+        "Defense",
+        "Energy"
       ],
-      "impact_direction": "negative",
+      "impact_direction": "mixed",
       "scores": {
-        "total": 8.54,
-        "relevance": 8.0,
-        "novelty": 8.9,
-        "impact": 9.2,
+        "total": 9.24,
+        "relevance": 9.0,
+        "novelty": 9.2,
+        "impact": 10.0,
         "timeliness": 8.0
       }
     },
     {
       "id": 4,
       "rank": 4,
-      "title": "US aircraft carrier to sail to Crete for repairs after fire on board",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c0rjr28nxrwo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-19T00:44:57",
-      "category": "world",
-      "reasoning_chain": "USS Gerald R. Ford (key US carrier) diverted for repairs → Temporary reduction in US naval power projection in Eastern Mediterranean/Middle East → Perceived increase in regional risk, especially near key oil chokepoints → Potential for higher risk premiums in oil prices and shipping insurance → Defense contractors may see increased scrutiny/orders for carrier systems and repairs → Energy and shipping companies face higher operational costs in region.",
-      "layman_explanation": "A major US warship needing repairs could make the Middle East seem less stable for a while. This might nudge up oil prices and shipping costs because insurers get nervous. Companies that build and fix warships could see more business, but oil companies might face higher costs to move their fuel.",
+      "title": "Analysis-Investors face cloudier Fed rate view as Iran war grips markets",
+      "source": "Investing.com - Economic Outlook",
+      "source_url": "https://www.investing.com/news/economy-news/analysisinvestors-face-cloudier-fed-rate-view-as-iran-war-grips-markets-4569745",
+      "published": "2026-03-19T05:06:54",
+      "category": "economy",
+      "reasoning_chain": "Iran-Israel conflict escalates → Heightened risk of regional war → Potential disruption to Strait of Hormuz oil shipments → Global oil supply fears spike → Oil prices surge → Higher costs for airlines, shipping, and energy-intensive industries → Increased demand for defense stocks and safe-haven assets → Market volatility rises, impacting financial stocks and bond yields → Fed may delay rate cuts due to inflation risks from energy prices, altering investor expectations.",
+      "layman_explanation": "Fighting in the Middle East could block a key oil shipping route, making gasoline and jet fuel more expensive worldwide. This might delay expected interest rate cuts, spooking stock markets while boosting prices for oil companies and defense contractors.",
       "affected_companies": [
+        "Exxon Mobil",
         "Lockheed Martin",
-        "Northrop Grumman",
-        "General Dynamics",
-        "Huntington Ingalls Industries",
-        "Exxon Mobil"
+        "JPMorgan Chase",
+        "United Airlines",
+        "BP"
       ],
       "affected_sectors": [
-        "Defense",
-        "Aerospace",
-        "Shipping & Logistics",
-        "Energy"
+        "Energy",
+        "Defense & Aerospace",
+        "Financials",
+        "Transportation",
+        "Commodities"
       ],
-      "impact_direction": "mixed",
+      "impact_direction": "negative",
       "scores": {
-        "total": 7.95,
-        "relevance": 7.5,
-        "novelty": 8.7,
-        "impact": 8.7,
-        "timeliness": 6.0
+        "total": 9.24,
+        "relevance": 9.0,
+        "novelty": 9.2,
+        "impact": 10.0,
+        "timeliness": 8.0
       }
     },
     {
       "id": 5,
       "rank": 5,
-      "title": "US intelligence chief says Iran's regime 'intact' but 'degraded'",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c1d6dk569w6o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-18T22:18:19",
-      "category": "world",
-      "reasoning_chain": "US intelligence assessment that Iran's regime is 'degraded' → Suggests reduced immediate threat of major conflict disrupting Strait of Hormuz → Lower perceived geopolitical risk premium on oil prices → Potential downward pressure on crude oil futures → Impacts revenues for oil majors like Exxon and BP → Reduced urgency for defense spending on Middle East contingencies, affecting companies like Lockheed Martin → Lower risk of shipping disruptions in Persian Gulf, benefiting logistics firms like Maersk",
-      "layman_explanation": "If Iran is seen as less of an immediate threat, it could mean cheaper oil and gas prices because traders worry less about supply cuts. That might hurt oil company profits but help shipping costs. Defense contractors might also see less demand for weapons related to that region.",
+      "title": "Morning Bid: Central bankers sound inflation alarm",
+      "source": "Investing.com - Economic Outlook",
+      "source_url": "https://www.investing.com/news/economy-news/morning-bid-central-bankers-sound-inflation-alarm-4569749",
+      "published": "2026-03-19T05:36:27",
+      "category": "economy",
+      "reasoning_chain": "Central bankers sound inflation alarm → Markets expect higher interest rates for longer → Borrowing costs rise for businesses and consumers → Mortgage rates increase → Housing demand cools → Home improvement spending slows → Bank lending margins improve but loan volumes may drop → Utility stocks become less attractive as bond yields rise",
+      "layman_explanation": "When central bankers worry about inflation, they often keep interest rates higher. This makes mortgages and business loans more expensive, which can slow down home buying and big purchases. Banks might make more money on loans, but people borrow less. Companies that rely on people spending money on their homes could see slower business.",
       "affected_companies": [
-        "Exxon Mobil",
-        "Lockheed Martin",
-        "BP",
-        "Maersk"
+        "JPMorgan Chase",
+        "Wells Fargo",
+        "Home Depot",
+        "Lowe's",
+        "D.R. Horton",
+        "NextEra Energy"
       ],
       "affected_sectors": [
-        "Energy",
-        "Defense & Aerospace",
-        "Shipping & Logistics"
+        "Financials",
+        "Consumer Discretionary",
+        "Real Estate",
+        "Utilities"
       ],
       "impact_direction": "mixed",
       "scores": {
-        "total": 7.86,
-        "relevance": 7.5,
-        "novelty": 8.7,
-        "impact": 8.4,
-        "timeliness": 6.0
+        "total": 9.21,
+        "relevance": 9.0,
+        "novelty": 9.5,
+        "impact": 9.7,
+        "timeliness": 8.0
       }
     },
     {
       "id": 6,
       "rank": 6,
-      "title": "Ecuador gang leader wanted for murder of presidential candidate arrested",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/cy8g81k5xzgo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-18T22:20:16",
-      "category": "world",
-      "reasoning_chain": "Ecuador gang leader arrest → Potential reduction in violent crime targeting infrastructure → Improved security for mining operations in Ecuador → Reduced operational disruptions for copper/gold production → Slight positive impact on global supply → Lower risk premium for companies operating in region → Potential cost savings and production stability",
-      "layman_explanation": "If this arrest helps make Ecuador safer for mining companies, it could mean more steady production of metals like copper and gold, which might slightly lower costs for products that use these materials.",
+      "title": "Morgan Stanley pushes back Fed rate cut forecast to September",
+      "source": "Investing.com - Economic Outlook",
+      "source_url": "https://www.investing.com/news/economy-news/morgan-stanley-pushes-back-fed-rate-cut-forecast-to-september-4569845",
+      "published": "2026-03-19T07:18:46",
+      "category": "economy",
+      "reasoning_chain": "Morgan Stanley delays Fed rate cut forecast → Market expectations shift to higher-for-longer rates → Treasury yields rise, bond prices fall → Bank net interest margins may improve but lending slows → Mortgage rates stay elevated, pressuring homebuilders and real estate → Consumer borrowing costs (auto loans, credit cards) remain high, hurting discretionary spending → Utility stocks become less attractive as yield alternative → Stock market volatility may increase as investors reassess valuations.",
+      "layman_explanation": "If the Fed keeps interest rates high for longer, it becomes more expensive to borrow money for a house or car, which can slow down the housing market and big-ticket purchases. Banks might make more money on loans, but people and businesses borrow less. Stocks that pay steady dividends, like utilities, could look less appealing compared to safer bonds paying higher interest.",
       "affected_companies": [
-        "Freeport-McMoRan",
-        "Newmont Corporation",
-        "Coca-Cola FEMSA"
+        "JPMorgan Chase",
+        "Goldman Sachs",
+        "Home Depot",
+        "Tesla",
+        "Duke Energy"
       ],
       "affected_sectors": [
-        "Mining",
-        "Commodities",
-        "Consumer Staples"
+        "Financials",
+        "Real Estate",
+        "Consumer Discretionary",
+        "Utilities"
       ],
-      "impact_direction": "positive",
+      "impact_direction": "mixed",
       "scores": {
-        "total": 7.27,
-        "relevance": 6.5,
-        "novelty": 8.5,
-        "impact": 7.9,
-        "timeliness": 6.0
+        "total": 9.2,
+        "relevance": 9.0,
+        "novelty": 9.0,
+        "impact": 10.0,
+        "timeliness": 8.0
       }
     },
     {
       "id": 7,
       "rank": 7,
-      "title": "Labubu film is official with Paddington director at the helm",
-      "source": "BBC World",
-      "source_url": "https://www.bbc.com/news/articles/c20j01gqx1eo?at_medium=RSS&at_campaign=rss",
-      "published": "2026-03-19T00:01:18",
-      "category": "world",
-      "reasoning_chain": "Labubu film announcement → Increased brand visibility and licensing potential for Labubu IP → Potential surge in demand for related toys and merchandise → Direct benefit to Pop Mart (Labubu's creator) → Increased licensing revenue opportunities for toy and media companies → Potential for film to drive broader 'collectible' toy market interest → Could impact stock prices of companies with strong licensing portfolios.",
-      "layman_explanation": "A new movie about a popular toy character could make that toy and related products much more popular, boosting sales for the company that makes it and others that might sell related merchandise.",
+      "title": "Here's what changed in the new Fed statement",
+      "source": "CNBC - Finance",
+      "source_url": "https://www.cnbc.com/2026/03/18/federal-reserve-meeting-statement-march.html",
+      "published": "2026-03-18T18:05:12",
+      "category": "market",
+      "reasoning_chain": "Fed statement changes monetary policy outlook → Alters interest rate expectations → Directly impacts bank net interest margins and lending → Changes discount rates for asset valuations (stocks, real estate) → Influences corporate borrowing costs for capex and buybacks → Affects high-growth tech valuations most sensitive to rates → Alters consumer spending on big-ticket items via loan rates",
+      "layman_explanation": "What the Fed says about interest rates changes the price of money for everyone. If they signal higher rates, your mortgage and car loan get more expensive, and the stock market often dips, especially for tech companies. Banks might make more from loans, but builders and buyers face higher costs. It's a ripple effect touching loans, savings, and investments.",
       "affected_companies": [
-        "Pop Mart International Group Ltd.",
-        "Hasbro",
-        "Mattel",
-        "Walt Disney"
+        "JPMorgan Chase",
+        "Goldman Sachs",
+        "Prologis",
+        "Apple",
+        "Tesla"
       ],
       "affected_sectors": [
-        "Consumer Discretionary",
-        "Media",
-        "Toys & Entertainment"
+        "Financials",
+        "Real Estate",
+        "Technology",
+        "Consumer Discretionary"
       ],
-      "impact_direction": "positive",
+      "impact_direction": "mixed",
       "scores": {
-        "total": 7.27,
-        "relevance": 6.5,
-        "novelty": 8.5,
-        "impact": 7.9,
+        "total": 9.2,
+        "relevance": 9.5,
+        "novelty": 9.0,
+        "impact": 10.0,
         "timeliness": 6.0
       }
     }
   ],
   "statistics": {
-    "average_score": 8.125714285714285,
-    "top_story_score": 9.08,
-    "total_companies": 25,
-    "total_sectors": 19
+    "average_score": 9.25,
+    "top_story_score": 9.38,
+    "total_companies": 28,
+    "total_sectors": 14
   }
 }
