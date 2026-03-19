@@ -1,0 +1,235 @@
+{
+  "date": "2026-03-19",
+  "generated_at": "2026-03-19T15:43:24.099308",
+  "podcast_url": "/podcasts/podcast_2026-03-19.mp3",
+  "podcast_duration": "15:00",
+  "total_stories": 7,
+  "stories": [
+    {
+      "id": 1,
+      "rank": 1,
+      "title": "Oil crosses $110 a barrel after gas field strike",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c78x83lpgngo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-19T01:35:37",
+      "category": "world",
+      "reasoning_chain": "Iran gas field strike → Iran military threats → Heightened Middle East tensions → Risk of supply disruption in Strait of Hormuz → Global oil supply fears → Oil price spike above $110/barrel → Higher fuel costs for airlines, shipping, and chemical producers → Increased operating expenses and potential margin pressure → Possible inflationary pressure on consumer goods via transport costs",
+      "layman_explanation": "A strike on Iran's gas field and their military warning could make oil prices jump, meaning higher costs for airlines (so ticket prices might rise), shipping companies (which could make shipped goods more expensive), and industries that use oil to make things like plastics and chemicals.",
+      "affected_companies": [
+        "ExxonMobil",
+        "Chevron",
+        "Delta Air Lines",
+        "United Airlines",
+        "Maersk",
+        "Dow Inc."
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Transportation",
+        "Airlines",
+        "Shipping",
+        "Chemicals"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 9.08,
+        "relevance": 9.0,
+        "novelty": 9.4,
+        "impact": 10.0,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "title": "Iran's intelligence minister Esmail Khatib killed in air strike",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c2d1dz14k51o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-18T17:05:46",
+      "category": "world",
+      "reasoning_chain": "Senior Iranian official killed by Israel → Escalation risk in Middle East conflict → Heightened threat to oil shipments through Strait of Hormuz → Global oil supply fears → Oil prices (Brent crude) rise → Energy company profits and stock prices impacted; Defense stocks rise on increased geopolitical risk and potential military spending; Shipping costs and insurance premiums spike for vessels in region → Higher costs for global trade.",
+      "layman_explanation": "This event makes the Middle East more tense, which could push up gas prices worldwide due to risks to oil shipments. It might also boost stocks for defense companies and increase costs for shipping goods through the region.",
+      "affected_companies": [
+        "Exxon Mobil",
+        "BP",
+        "Lockheed Martin",
+        "Northrop Grumman",
+        "Maersk",
+        "AIG"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Defense & Aerospace",
+        "Shipping & Logistics",
+        "Insurance"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 8.91,
+        "relevance": 9.0,
+        "novelty": 9.0,
+        "impact": 9.7,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "title": "How the Iran war has left Europe facing yet another energy crisis",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c24de9e97vno?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-19T05:59:49",
+      "category": "world",
+      "reasoning_chain": "Conflict involving Iran → Potential disruption to Strait of Hormuz oil shipments → Global oil and gas supply fears → European natural gas prices spike → Higher energy costs for utilities and manufacturers → Squeezes profits for energy-intensive companies → May delay Europe's industrial recovery and inflation fight",
+      "layman_explanation": "A war involving Iran could threaten a key oil shipping route, making gas and electricity more expensive across Europe. This hurts factories and power companies, potentially slowing down the economy and keeping prices high for longer.",
+      "affected_companies": [
+        "Shell",
+        "TotalEnergies",
+        "Siemens Energy",
+        "Uniper",
+        "BASF"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Utilities",
+        "Industrials",
+        "Materials"
+      ],
+      "impact_direction": "negative",
+      "scores": {
+        "total": 8.54,
+        "relevance": 8.0,
+        "novelty": 8.9,
+        "impact": 9.2,
+        "timeliness": 8.0
+      }
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "title": "US aircraft carrier to sail to Crete for repairs after fire on board",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c0rjr28nxrwo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-19T00:44:57",
+      "category": "world",
+      "reasoning_chain": "USS Gerald R. Ford (key US carrier) diverted for repairs → Temporary reduction in US naval power projection in Eastern Mediterranean/Middle East → Perceived increase in regional risk, especially near key oil chokepoints → Potential for higher risk premiums in oil prices and shipping insurance → Defense contractors may see increased scrutiny/orders for carrier systems and repairs → Energy and shipping companies face higher operational costs in region.",
+      "layman_explanation": "A major US warship needing repairs could make the Middle East seem less stable for a while. This might nudge up oil prices and shipping costs because insurers get nervous. Companies that build and fix warships could see more business, but oil companies might face higher costs to move their fuel.",
+      "affected_companies": [
+        "Lockheed Martin",
+        "Northrop Grumman",
+        "General Dynamics",
+        "Huntington Ingalls Industries",
+        "Exxon Mobil"
+      ],
+      "affected_sectors": [
+        "Defense",
+        "Aerospace",
+        "Shipping & Logistics",
+        "Energy"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 7.95,
+        "relevance": 7.5,
+        "novelty": 8.7,
+        "impact": 8.7,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "title": "US intelligence chief says Iran's regime 'intact' but 'degraded'",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c1d6dk569w6o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-18T22:18:19",
+      "category": "world",
+      "reasoning_chain": "US intelligence assessment that Iran's regime is 'degraded' → Suggests reduced immediate threat of major conflict disrupting Strait of Hormuz → Lower perceived geopolitical risk premium on oil prices → Potential downward pressure on crude oil futures → Impacts revenues for oil majors like Exxon and BP → Reduced urgency for defense spending on Middle East contingencies, affecting companies like Lockheed Martin → Lower risk of shipping disruptions in Persian Gulf, benefiting logistics firms like Maersk",
+      "layman_explanation": "If Iran is seen as less of an immediate threat, it could mean cheaper oil and gas prices because traders worry less about supply cuts. That might hurt oil company profits but help shipping costs. Defense contractors might also see less demand for weapons related to that region.",
+      "affected_companies": [
+        "Exxon Mobil",
+        "Lockheed Martin",
+        "BP",
+        "Maersk"
+      ],
+      "affected_sectors": [
+        "Energy",
+        "Defense & Aerospace",
+        "Shipping & Logistics"
+      ],
+      "impact_direction": "mixed",
+      "scores": {
+        "total": 7.86,
+        "relevance": 7.5,
+        "novelty": 8.7,
+        "impact": 8.4,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "title": "Ecuador gang leader wanted for murder of presidential candidate arrested",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/cy8g81k5xzgo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-18T22:20:16",
+      "category": "world",
+      "reasoning_chain": "Ecuador gang leader arrest → Potential reduction in violent crime targeting infrastructure → Improved security for mining operations in Ecuador → Reduced operational disruptions for copper/gold production → Slight positive impact on global supply → Lower risk premium for companies operating in region → Potential cost savings and production stability",
+      "layman_explanation": "If this arrest helps make Ecuador safer for mining companies, it could mean more steady production of metals like copper and gold, which might slightly lower costs for products that use these materials.",
+      "affected_companies": [
+        "Freeport-McMoRan",
+        "Newmont Corporation",
+        "Coca-Cola FEMSA"
+      ],
+      "affected_sectors": [
+        "Mining",
+        "Commodities",
+        "Consumer Staples"
+      ],
+      "impact_direction": "positive",
+      "scores": {
+        "total": 7.27,
+        "relevance": 6.5,
+        "novelty": 8.5,
+        "impact": 7.9,
+        "timeliness": 6.0
+      }
+    },
+    {
+      "id": 7,
+      "rank": 7,
+      "title": "Labubu film is official with Paddington director at the helm",
+      "source": "BBC World",
+      "source_url": "https://www.bbc.com/news/articles/c20j01gqx1eo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-03-19T00:01:18",
+      "category": "world",
+      "reasoning_chain": "Labubu film announcement → Increased brand visibility and licensing potential for Labubu IP → Potential surge in demand for related toys and merchandise → Direct benefit to Pop Mart (Labubu's creator) → Increased licensing revenue opportunities for toy and media companies → Potential for film to drive broader 'collectible' toy market interest → Could impact stock prices of companies with strong licensing portfolios.",
+      "layman_explanation": "A new movie about a popular toy character could make that toy and related products much more popular, boosting sales for the company that makes it and others that might sell related merchandise.",
+      "affected_companies": [
+        "Pop Mart International Group Ltd.",
+        "Hasbro",
+        "Mattel",
+        "Walt Disney"
+      ],
+      "affected_sectors": [
+        "Consumer Discretionary",
+        "Media",
+        "Toys & Entertainment"
+      ],
+      "impact_direction": "positive",
+      "scores": {
+        "total": 7.27,
+        "relevance": 6.5,
+        "novelty": 8.5,
+        "impact": 7.9,
+        "timeliness": 6.0
+      }
+    }
+  ],
+  "statistics": {
+    "average_score": 8.125714285714285,
+    "top_story_score": 9.08,
+    "total_companies": 25,
+    "total_sectors": 19
+  }
+}
