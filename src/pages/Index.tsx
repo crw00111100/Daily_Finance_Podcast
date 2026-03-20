@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import AudioPlayer from "@/components/AudioPlayer";
 import StoryCard from "@/components/StoryCard";
 import Footer from "@/components/Footer";
+import Chatbot from "@/components/Chatbot";
 import { toast } from "sonner";
 
 interface Story {
@@ -445,6 +446,9 @@ const Index = () => {
 
       {/* Footer */}
       <Footer />
+
+      {/* AI Chatbot */}
+      <Chatbot />
     </div>
   );
 };
