@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      daily_news: {
+        Row: {
+          created_at: string | null
+          date: string
+          email_url: string | null
+          id: string
+          podcast_url: string | null
+          stories: Json
+          total_stories: number
+        }
+        Insert: {
+          created_at?: string | null
+          date: string
+          email_url?: string | null
+          id?: string
+          podcast_url?: string | null
+          stories: Json
+          total_stories: number
+        }
+        Update: {
+          created_at?: string | null
+          date?: string
+          email_url?: string | null
+          id?: string
+          podcast_url?: string | null
+          stories?: Json
+          total_stories?: number
+        }
+        Relationships: []
+      }
       subscribers: {
         Row: {
           email: string
