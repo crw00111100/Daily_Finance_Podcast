@@ -28,13 +28,30 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Fetch email content from the published site
-    const siteUrl = Deno.env.get("SITE_URL") || "https://daily-finance-podcast.lovable.app";
-    const emailContentRes = await fetch(`${siteUrl}/email/email_${date}.json`);
-    if (!emailContentRes.ok) {
+    // Query email content from database
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+    );
+
+    const { data: newsRow } = await supabase
+      .from("daily_news")
+      .select("email_url")
+      .eq("date", date)
+      .maybeSingle();
+
+    if (!newsRow?.email_url) {
       return new Response(
         JSON.stringify({ error: `Email content not found for date ${date}` }),
         { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const emailContentRes = await fetch(newsRow.email_url);
+    if (!emailContentRes.ok) {
+      return new Response(
+        JSON.stringify({ error: `Failed to fetch email content from storage` }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
     const emailData = await emailContentRes.json();
