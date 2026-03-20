@@ -23,16 +23,20 @@ const AudioPlayer = ({ targetDate, podcastUrl, onError }: AudioPlayerProps) => {
 
   useEffect(() => {
     const checkAndSetAudioUrl = async () => {
+      // Prioritize DB podcast URL (full Supabase Storage URL), then local files
       const possibleUrls = [
+        podcastUrl,
         `/podcasts/podcast_${targetDate}.mp3`,
         `/podcasts/podcast_${targetDate}.m4a`,
-        podcastUrl,
-      ];
+      ].filter(Boolean);
       
       for (const url of possibleUrls) {
         try {
           const response = await fetch(url, { method: 'HEAD' });
           if (response.ok) {
+            const contentType = response.headers.get("content-type") || "";
+            // Skip HTML fallback responses (SPA catch-all)
+            if (contentType.includes("text/html")) continue;
             if (import.meta.env.DEV) {
               console.log(`✅ Found audio file: ${url}`);
             }
