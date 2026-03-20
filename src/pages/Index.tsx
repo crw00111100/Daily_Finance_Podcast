@@ -236,8 +236,9 @@ const Index = () => {
 
         const jsonPath = `/data/daily_data_${targetDate}.json`;
         const response = await fetch(jsonPath);
+        const contentType = response.headers.get("content-type") || "";
 
-        if (!response.ok) {
+        if (!response.ok || !contentType.includes("application/json")) {
           const demoResponse = await fetch("/data/daily_data_demo.json");
           if (demoResponse.ok) {
             const demoData: DailyData = await demoResponse.json();
