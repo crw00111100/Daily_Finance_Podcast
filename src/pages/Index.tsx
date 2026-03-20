@@ -446,6 +446,9 @@ const Index = () => {
 
       {/* Footer */}
       <Footer />
+
+      {/* AI Chatbot */}
+      <Chatbot />
     </div>
   );
 };
