@@ -194,7 +194,8 @@ const Chatbot = () => {
             {messages.length === 0 && (
               <div className="text-center text-muted-foreground text-sm py-8">
                 <p className="mb-2">👋 Hi! Ask me anything about today's financial news.</p>
-                <p className="text-xs">e.g. "Summarize today's top story" or "How does this affect tech stocks?"</p>
+                <p className="text-xs mb-2">💡 Tip: Switch dates on the main page to ask about past news too!</p>
+                <p className="text-xs">e.g. "What's the biggest story today?" or "Explain the impact on tech stocks"</p>
               </div>
             )}
             {messages.map((msg, i) => (
