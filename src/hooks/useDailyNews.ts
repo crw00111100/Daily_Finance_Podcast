@@ -56,7 +56,7 @@ export function useDailyNews(date: string) {
         if (cancelled) return;
 
         if (row && !dbError) {
-          const stories = (Array.isArray(row.stories) ? row.stories : []) as Story[];
+          const stories = (Array.isArray(row.stories) ? row.stories : []) as unknown as Story[];
           setData({
             date: row.date,
             podcast_url: row.podcast_url || "",
