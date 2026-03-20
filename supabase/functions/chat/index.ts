@@ -43,24 +43,26 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    // Build system prompt with news context
+    // Build system prompt with news context from database
     let newsContext = "";
     if (date) {
       try {
-        const siteUrl = "https://daily-finance-podcast.lovable.app";
-        const newsResp = await fetch(`${siteUrl}/data/daily_data_${date}.json`);
-        if (newsResp.ok) {
-          const contentType = newsResp.headers.get("content-type") || "";
-          if (contentType.includes("application/json")) {
-            const newsData = await newsResp.json();
-            const storySummaries = newsData.stories
-              .map((s: any) => `#${s.rank} ${s.title}\n   Impact: ${s.impact_direction}\n   Explanation: ${s.layman_explanation}\n   Companies: ${s.affected_companies?.join(", ") || "N/A"}`)
-              .join("\n\n");
-            newsContext = `\n\nToday's news (${newsData.date}):\n${storySummaries}`;
-          }
+        const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+        const adminClient = createClient(supabaseUrl, serviceKey);
+        const { data: newsRow } = await adminClient
+          .from("daily_news")
+          .select("date, stories")
+          .eq("date", date)
+          .maybeSingle();
+
+        if (newsRow && Array.isArray(newsRow.stories)) {
+          const storySummaries = newsRow.stories
+            .map((s: any) => `#${s.rank} ${s.title}\n   Impact: ${s.impact_direction}\n   Explanation: ${s.layman_explanation}\n   Companies: ${s.affected_companies?.join(", ") || "N/A"}`)
+            .join("\n\n");
+          newsContext = `\n\nToday's news (${newsRow.date}):\n${storySummaries}`;
         }
       } catch {
-        // Ignore fetch errors for news context
+        // Ignore DB errors for news context
       }
     }
 
