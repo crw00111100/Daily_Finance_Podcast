@@ -22,17 +22,7 @@ export interface DailyData {
   stories: Story[];
 }
 
-const DEMO_FALLBACK_PATH = "/data/daily_data_demo.json";
-
-async function fetchDemoData(): Promise<DailyData | null> {
-  try {
-    const res = await fetch(DEMO_FALLBACK_PATH);
-    if (res.ok) return res.json();
-  } catch {}
-  return null;
-}
-
-export function useDailyNews(date: string) {
+export function useDailyNews(date: string, { useDemoFallback = false } = {}) {
   const [data, setData] = useState<DailyData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -79,24 +69,34 @@ export function useDailyNews(date: string) {
           return;
         }
 
-        // Final fallback: demo data
-        const demo = await fetchDemoData();
+        // Only use demo fallback if explicitly requested (main page today view)
+        if (useDemoFallback) {
+          try {
+            const demoRes = await fetch("/data/daily_data_demo.json");
+            if (demoRes.ok) {
+              const demo: DailyData = await demoRes.json();
+              if (!cancelled) { setData(demo); setIsLoading(false); }
+              return;
+            }
+          } catch {}
+        }
+
+        // No data available
         if (!cancelled) {
-          setData(demo);
+          setData(null);
           setIsLoading(false);
         }
       } catch {
         if (!cancelled) {
-          const demo = await fetchDemoData();
-          setData(demo);
-          setError(demo ? null : "Unable to load data");
+          setData(null);
+          setError("Unable to load data");
           setIsLoading(false);
         }
       }
     })();
 
     return () => { cancelled = true; };
-  }, [date]);
+  }, [date, useDemoFallback]);
 
   return { data, isLoading, error };
 }
