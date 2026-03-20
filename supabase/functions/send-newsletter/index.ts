@@ -56,11 +56,7 @@ Deno.serve(async (req) => {
     }
     const emailData = await emailContentRes.json();
 
-    // Query active subscribers
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-    );
+    // Query active subscribers (reuse supabase client from above)
 
     const { data: subscribers, error: dbError } = await supabase
       .from("subscribers")
