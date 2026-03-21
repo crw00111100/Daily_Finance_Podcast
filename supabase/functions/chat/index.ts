@@ -7,13 +7,14 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+const DAILY_LIMIT = 3;
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    // Verify user is authenticated
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       return new Response(JSON.stringify({ error: "Not authenticated" }), {
@@ -36,6 +37,48 @@ serve(async (req) => {
       });
     }
 
+    // Check daily usage with service role
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const adminClient = createClient(supabaseUrl, serviceKey);
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    const { data: usage } = await adminClient
+      .from("chat_usage")
+      .select("message_count")
+      .eq("user_id", user.id)
+      .eq("date", today)
+      .maybeSingle();
+
+    const currentCount = usage?.message_count ?? 0;
+
+    if (currentCount >= DAILY_LIMIT) {
+      return new Response(
+        JSON.stringify({
+          error: "Daily limit reached",
+          limit: DAILY_LIMIT,
+          remaining: 0,
+        }),
+        {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // Increment usage
+    if (usage) {
+      await adminClient
+        .from("chat_usage")
+        .update({ message_count: currentCount + 1 })
+        .eq("user_id", user.id)
+        .eq("date", today);
+    } else {
+      await adminClient
+        .from("chat_usage")
+        .insert({ user_id: user.id, date: today, message_count: 1 });
+    }
+
     const { messages, date } = await req.json();
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
@@ -43,12 +86,10 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    // Build system prompt with news context from database
+    // Build system prompt with news context
     let newsContext = "";
     if (date) {
       try {
-        const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-        const adminClient = createClient(supabaseUrl, serviceKey);
         const { data: newsRow } = await adminClient
           .from("daily_news")
           .select("date, stories")
@@ -67,6 +108,8 @@ serve(async (req) => {
     }
 
     const systemPrompt = `You are a financial news AI assistant for Daily Finance Podcast. You help users understand financial news, market trends, and economic events. Be concise, accurate, and explain complex concepts in simple terms. Use data from the news context when available. Answer in the same language as the user's question.${newsContext}`;
+
+    const remaining = DAILY_LIMIT - currentCount - 1;
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -105,8 +148,13 @@ serve(async (req) => {
       });
     }
 
+    // Return stream with remaining count header
     return new Response(response.body, {
-      headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "text/event-stream",
+        "X-Remaining": String(remaining),
+      },
     });
   } catch (e) {
     console.error("chat error:", e);

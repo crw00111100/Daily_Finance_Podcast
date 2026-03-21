@@ -4,10 +4,12 @@ import ReactMarkdown from "react-markdown";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
+const DAILY_LIMIT = 3;
 
 async function streamChat({
   messages,
@@ -16,13 +18,15 @@ async function streamChat({
   onDelta,
   onDone,
   onError,
+  onRemaining,
 }: {
   messages: Msg[];
   date: string;
   token: string;
   onDelta: (text: string) => void;
   onDone: () => void;
-  onError: (msg: string) => void;
+  onError: (msg: string, isLimit?: boolean) => void;
+  onRemaining: (n: number) => void;
 }) {
   const resp = await fetch(CHAT_URL, {
     method: "POST",
@@ -35,9 +39,16 @@ async function streamChat({
 
   if (!resp.ok) {
     const err = await resp.json().catch(() => ({ error: "Request failed" }));
-    onError(err.error || "Request failed");
+    if (resp.status === 429 && err.remaining === 0) {
+      onError("今日对话次数已用完，明天再来吧！", true);
+    } else {
+      onError(err.error || "Request failed");
+    }
     return;
   }
+
+  const remaining = resp.headers.get("X-Remaining");
+  if (remaining !== null) onRemaining(parseInt(remaining, 10));
 
   if (!resp.body) {
     onError("No response stream");
@@ -82,6 +93,7 @@ const Chatbot = () => {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [remaining, setRemaining] = useState<number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { user, session } = useAuth();
   const navigate = useNavigate();
@@ -92,12 +104,31 @@ const Chatbot = () => {
     return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
   })();
 
+  // Fetch remaining count on open
+  useEffect(() => {
+    if (!open || !user) return;
+    const today = new Date().toISOString().slice(0, 10);
+    supabase
+      .from("chat_usage")
+      .select("message_count")
+      .eq("user_id", user.id)
+      .eq("date", today)
+      .maybeSingle()
+      .then(({ data }) => {
+        setRemaining(DAILY_LIMIT - (data?.message_count ?? 0));
+      });
+  }, [open, user]);
+
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
   const send = async () => {
     if (!input.trim() || loading) return;
+    if (remaining !== null && remaining <= 0) {
+      toast.error("今日对话次数已用完，明天再来吧！");
+      return;
+    }
 
     const userMsg: Msg = { role: "user", content: input.trim() };
     setMessages((prev) => [...prev, userMsg]);
@@ -123,10 +154,12 @@ const Chatbot = () => {
         token: session?.access_token || "",
         onDelta: upsert,
         onDone: () => setLoading(false),
-        onError: (msg) => {
+        onError: (msg, isLimit) => {
+          if (isLimit) setRemaining(0);
           toast.error(msg);
           setLoading(false);
         },
+        onRemaining: (n) => setRemaining(n),
       });
     } catch {
       toast.error("Failed to connect to AI");
@@ -134,7 +167,6 @@ const Chatbot = () => {
     }
   };
 
-  // Floating button
   if (!open) {
     return (
       <button
@@ -159,9 +191,14 @@ const Chatbot = () => {
           <MessageCircle className="w-5 h-5" />
           <span className="font-semibold text-sm">AI Financial Assistant</span>
         </div>
-        <button onClick={() => setOpen(false)} className="hover:opacity-70 transition-opacity">
-          <X className="w-5 h-5" />
-        </button>
+        <div className="flex items-center gap-3">
+          {remaining !== null && (
+            <span className="text-xs opacity-80">{remaining}/{DAILY_LIMIT}</span>
+          )}
+          <button onClick={() => setOpen(false)} className="hover:opacity-70 transition-opacity">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
       {/* Not logged in */}
@@ -195,7 +232,8 @@ const Chatbot = () => {
               <div className="text-center text-muted-foreground text-sm py-8">
                 <p className="mb-2">👋 Hi! Ask me anything about today's financial news.</p>
                 <p className="text-xs mb-2">💡 Tip: Switch dates on the main page to ask about past news too!</p>
-                <p className="text-xs">e.g. "What's the biggest story today?" or "Explain the impact on tech stocks"</p>
+                <p className="text-xs mb-3">e.g. "What's the biggest story today?" or "Explain the impact on tech stocks"</p>
+                <p className="text-xs opacity-60">⚡ Free users: {DAILY_LIMIT} messages per day</p>
               </div>
             )}
             {messages.map((msg, i) => (
@@ -229,26 +267,32 @@ const Chatbot = () => {
 
           {/* Input */}
           <div className="p-3 border-t border-border/30">
-            <form
-              onSubmit={(e) => { e.preventDefault(); send(); }}
-              className="flex items-center gap-2"
-            >
-              <input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about today's news..."
-                className="flex-1 bg-transparent text-sm text-card-foreground placeholder:text-muted-foreground outline-none px-3 py-2"
-                disabled={loading}
-              />
-              <button
-                type="submit"
-                disabled={loading || !input.trim()}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-white disabled:opacity-40 hover:scale-105 transition-transform"
-                style={{ background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" }}
+            {remaining !== null && remaining <= 0 ? (
+              <p className="text-center text-xs text-muted-foreground py-2">
+                今日对话次数已用完，明天再来吧！
+              </p>
+            ) : (
+              <form
+                onSubmit={(e) => { e.preventDefault(); send(); }}
+                className="flex items-center gap-2"
               >
-                <Send className="w-4 h-4" />
-              </button>
-            </form>
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask about today's news..."
+                  className="flex-1 bg-transparent text-sm text-card-foreground placeholder:text-muted-foreground outline-none px-3 py-2"
+                  disabled={loading}
+                />
+                <button
+                  type="submit"
+                  disabled={loading || !input.trim()}
+                  className="w-9 h-9 rounded-full flex items-center justify-center text-white disabled:opacity-40 hover:scale-105 transition-transform"
+                  style={{ background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" }}
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              </form>
+            )}
           </div>
         </>
       )}
