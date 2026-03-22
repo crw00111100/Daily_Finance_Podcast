@@ -286,7 +286,7 @@ const Chatbot = () => {
           <div className="p-3 border-t border-border/30">
             {remaining !== null && remaining <= 0 ? (
               <p className="text-center text-xs text-muted-foreground py-2">
-                今日对话次数已用完，明天再来吧！
+                You've reached today's chat limit. Come back tomorrow!
               </p>
             ) : (
               <form
