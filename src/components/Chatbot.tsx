@@ -1,11 +1,11 @@
-import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Loader2, LogIn } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { MessageCircle, X, Send, Loader2, LogIn, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-
+import { useSpeechRecognition, useSpeechSynthesis } from "@/hooks/useSpeech";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
@@ -98,6 +98,12 @@ const Chatbot = () => {
   const { user, session } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+
+  const onSpeechResult = useCallback((text: string) => {
+    setInput((prev) => (prev ? prev + " " + text : text));
+  }, []);
+  const { listening, startListening, stopListening } = useSpeechRecognition(onSpeechResult);
+  const { speaking, speak, stop: stopSpeaking } = useSpeechSynthesis();
 
   const date = searchParams.get("date") || (() => {
     const n = new Date();
@@ -238,20 +244,31 @@ const Chatbot = () => {
             )}
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                <div
-                  className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                    msg.role === "user"
-                      ? "text-white whitespace-pre-wrap"
-                      : "glass text-card-foreground"
-                  }`}
-                  style={msg.role === "user" ? { background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" } : {}}
-                >
-                  {msg.role === "user" ? (
-                    msg.content
-                  ) : (
-                    <div className="prose prose-sm dark:prose-invert max-w-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 [&>h1]:text-base [&>h2]:text-sm [&>h3]:text-sm">
-                      <ReactMarkdown>{msg.content}</ReactMarkdown>
-                    </div>
+                <div className={`max-w-[80%] ${msg.role === "assistant" ? "group" : ""}`}>
+                  <div
+                    className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                      msg.role === "user"
+                        ? "text-white whitespace-pre-wrap"
+                        : "glass text-card-foreground"
+                    }`}
+                    style={msg.role === "user" ? { background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" } : {}}
+                  >
+                    {msg.role === "user" ? (
+                      msg.content
+                    ) : (
+                      <div className="prose prose-sm dark:prose-invert max-w-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 [&>h1]:text-base [&>h2]:text-sm [&>h3]:text-sm">
+                        <ReactMarkdown>{msg.content}</ReactMarkdown>
+                      </div>
+                    )}
+                  </div>
+                  {msg.role === "assistant" && msg.content && (
+                    <button
+                      onClick={() => speaking ? stopSpeaking() : speak(msg.content)}
+                      className="mt-1 ml-1 opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-foreground"
+                      aria-label={speaking ? "Stop speaking" : "Read aloud"}
+                    >
+                      {speaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                    </button>
                   )}
                 </div>
               </div>
@@ -274,13 +291,26 @@ const Chatbot = () => {
             ) : (
               <form
                 onSubmit={(e) => { e.preventDefault(); send(); }}
-                className="flex items-center gap-2"
+                className="flex items-center gap-1.5"
               >
+                <button
+                  type="button"
+                  onClick={listening ? stopListening : startListening}
+                  className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+                    listening
+                      ? "text-white animate-pulse"
+                      : "text-muted-foreground hover:text-foreground hover:scale-105"
+                  }`}
+                  style={listening ? { background: "linear-gradient(135deg, hsl(0 70% 55%), hsl(10 70% 60%))" } : {}}
+                  aria-label={listening ? "Stop recording" : "Voice input"}
+                >
+                  {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                </button>
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about today's news..."
-                  className="flex-1 bg-transparent text-sm text-card-foreground placeholder:text-muted-foreground outline-none px-3 py-2"
+                  placeholder={listening ? "Listening..." : "Ask about today's news..."}
+                  className="flex-1 bg-transparent text-sm text-card-foreground placeholder:text-muted-foreground outline-none px-2 py-2"
                   disabled={loading}
                 />
                 <button
