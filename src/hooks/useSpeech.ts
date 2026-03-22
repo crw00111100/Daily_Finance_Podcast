@@ -1,7 +1,4 @@
-import { useState, useRef, useCallback } from "react";
-
-
-type SpeechRecognitionType = typeof window extends { SpeechRecognition: infer T } ? T : any;
+import { useState, useRef, useCallback, useEffect } from "react";
 
 // STT via Web Speech API
 export function useSpeechRecognition(onResult: (text: string) => void) {
@@ -16,7 +13,7 @@ export function useSpeechRecognition(onResult: (text: string) => void) {
     }
 
     const recog = new SR();
-    recog.lang = "zh-CN"; // default Chinese, will also pick up English
+    recog.lang = "en-US";
     recog.interimResults = false;
     recog.maxAlternatives = 1;
 
@@ -40,73 +37,99 @@ export function useSpeechRecognition(onResult: (text: string) => void) {
   return { listening, startListening, stopListening };
 }
 
-// TTS via Edge-TTS (Microsoft Neural Voices)
-const TTS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/tts`;
+// TTS via Web Speech API with smart voice selection
+// Picks the best available neural/natural voice
+function pickBestVoice(lang: string): SpeechSynthesisVoice | null {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return null;
+
+  // Prefer neural/natural/premium voices
+  const preferredKeywords = ["neural", "natural", "premium", "enhanced"];
+  const langVoices = voices.filter((v) => v.lang.startsWith(lang.split("-")[0]));
+
+  // Try to find a neural/natural voice
+  for (const kw of preferredKeywords) {
+    const match = langVoices.find((v) => v.name.toLowerCase().includes(kw));
+    if (match) return match;
+  }
+
+  // Prefer specific high-quality voices by name
+  const preferredNames = [
+    // English
+    "Microsoft Emma", "Microsoft Aria", "Microsoft Jenny", "Google US English",
+    "Samantha", "Karen", "Daniel",
+    // Chinese
+    "Microsoft Xiaoxiao", "Microsoft Yunxi", "Google 普通话",
+  ];
+  for (const name of preferredNames) {
+    const match = langVoices.find((v) => v.name.includes(name));
+    if (match) return match;
+  }
+
+  // Fall back to any voice for the language
+  return langVoices[0] || voices[0] || null;
+}
 
 export function useSpeechSynthesis() {
   const [speaking, setSpeaking] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
 
-  const speak = useCallback(async (text: string) => {
-    // Stop any current playback
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
-    }
-    abortRef.current?.abort();
+  // Pre-load voices (they load async in some browsers)
+  useEffect(() => {
+    if (!window.speechSynthesis) return;
 
-    if (!text.trim()) return;
+    const loadVoices = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) setVoicesLoaded(true);
+    };
 
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setSpeaking(true);
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
 
-    try {
-      const resp = await fetch(TTS_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-        signal: controller.signal,
-      });
-
-      if (!resp.ok) {
-        console.error("TTS error:", resp.status);
-        setSpeaking(false);
-        return;
-      }
-
-      const blob = await resp.blob();
-      const url = URL.createObjectURL(blob);
-      const audio = new Audio(url);
-      audioRef.current = audio;
-
-      audio.onended = () => {
-        setSpeaking(false);
-        URL.revokeObjectURL(url);
-        audioRef.current = null;
-      };
-      audio.onerror = () => {
-        setSpeaking(false);
-        URL.revokeObjectURL(url);
-        audioRef.current = null;
-      };
-
-      await audio.play();
-    } catch (e) {
-      if ((e as Error).name !== "AbortError") {
-        console.error("TTS playback error:", e);
-      }
-      setSpeaking(false);
-    }
+    return () => {
+      window.speechSynthesis.onvoiceschanged = null;
+    };
   }, []);
 
-  const stop = useCallback(() => {
-    abortRef.current?.abort();
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
+  const speak = useCallback((text: string) => {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+
+    // Clean markdown for better speech
+    const cleanText = text
+      .replace(/#{1,6}\s/g, "")
+      .replace(/\*{1,3}(.*?)\*{1,3}/g, "$1")
+      .replace(/`{1,3}[^`]*`{1,3}/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[-*+]\s/g, "")
+      .replace(/\n{2,}/g, ". ")
+      .replace(/\n/g, " ")
+      .trim();
+
+    // Detect language
+    const cjk = cleanText.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g);
+    const lang = ((cjk?.length || 0) / cleanText.length) > 0.15 ? "zh-CN" : "en-US";
+
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = lang;
+    utter.rate = 1.0;
+    utter.pitch = 1.0;
+
+    const bestVoice = pickBestVoice(lang);
+    if (bestVoice) {
+      utter.voice = bestVoice;
+      console.log("TTS using voice:", bestVoice.name);
     }
+
+    utter.onstart = () => setSpeaking(true);
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+
+    window.speechSynthesis.speak(utter);
+  }, [voicesLoaded]);
+
+  const stop = useCallback(() => {
+    window.speechSynthesis.cancel();
     setSpeaking(false);
   }, []);
 
