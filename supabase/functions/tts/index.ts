@@ -51,7 +51,7 @@ async function synthesize(text: string, voice: string): Promise<Uint8Array> {
   const connId = generateConnId();
   const url = WSS_URL + connId;
 
-  const ws = new WebSocket(url, {
+  const ws = new WebSocket(url);
     // @ts-ignore — Deno supports headers in WebSocket constructor
   });
 
