@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { EdgeTTS } from "jsr:@anthropic-edge-tts/universal@^1.4.0";
+import { EdgeTTS } from "npm:edge-tts-universal@^1.4.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -8,7 +8,7 @@ const corsHeaders = {
 };
 
 const VOICE_ZH = "zh-CN-XiaoxiaoNeural";
-const VOICE_EN = "en-US-JennyNeural";
+const VOICE_EN = "en-US-EmmaMultilingualNeural";
 
 function detectLang(text: string): string {
   const cjk = text.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g);
@@ -46,11 +46,15 @@ serve(async (req) => {
     const cleanText = cleanMarkdown(text);
     const voice = requestedVoice || detectLang(cleanText);
 
-    const tts = new EdgeTTS();
-    await tts.synthesize(cleanText, voice, { rate: "+0%", pitch: "+0Hz" });
-    const audioBuffer = await tts.toBuffer();
+    // Use EdgeTTS simple API
+    const tts = new EdgeTTS(cleanText, voice);
+    const result = await tts.synthesize();
+    
+    // Get audio as ArrayBuffer
+    const audioArrayBuffer = await result.audio.arrayBuffer();
+    const audioData = new Uint8Array(audioArrayBuffer);
 
-    return new Response(audioBuffer, {
+    return new Response(audioData, {
       headers: {
         ...corsHeaders,
         "Content-Type": "audio/mpeg",
