@@ -99,6 +99,12 @@ const Chatbot = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
+  const onSpeechResult = useCallback((text: string) => {
+    setInput((prev) => (prev ? prev + " " + text : text));
+  }, []);
+  const { listening, startListening, stopListening } = useSpeechRecognition(onSpeechResult);
+  const { speaking, speak, stop: stopSpeaking } = useSpeechSynthesis();
+
   const date = searchParams.get("date") || (() => {
     const n = new Date();
     return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
