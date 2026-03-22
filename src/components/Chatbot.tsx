@@ -244,20 +244,31 @@ const Chatbot = () => {
             )}
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                <div
-                  className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                    msg.role === "user"
-                      ? "text-white whitespace-pre-wrap"
-                      : "glass text-card-foreground"
-                  }`}
-                  style={msg.role === "user" ? { background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" } : {}}
-                >
-                  {msg.role === "user" ? (
-                    msg.content
-                  ) : (
-                    <div className="prose prose-sm dark:prose-invert max-w-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 [&>h1]:text-base [&>h2]:text-sm [&>h3]:text-sm">
-                      <ReactMarkdown>{msg.content}</ReactMarkdown>
-                    </div>
+                <div className={`max-w-[80%] ${msg.role === "assistant" ? "group" : ""}`}>
+                  <div
+                    className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                      msg.role === "user"
+                        ? "text-white whitespace-pre-wrap"
+                        : "glass text-card-foreground"
+                    }`}
+                    style={msg.role === "user" ? { background: "linear-gradient(135deg, hsl(235 60% 70%), hsl(245 55% 75%))" } : {}}
+                  >
+                    {msg.role === "user" ? (
+                      msg.content
+                    ) : (
+                      <div className="prose prose-sm dark:prose-invert max-w-none [&>p]:my-1 [&>ul]:my-1 [&>ol]:my-1 [&>h1]:text-base [&>h2]:text-sm [&>h3]:text-sm">
+                        <ReactMarkdown>{msg.content}</ReactMarkdown>
+                      </div>
+                    )}
+                  </div>
+                  {msg.role === "assistant" && msg.content && (
+                    <button
+                      onClick={() => speaking ? stopSpeaking() : speak(msg.content)}
+                      className="mt-1 ml-1 opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-foreground"
+                      aria-label={speaking ? "Stop speaking" : "Read aloud"}
+                    >
+                      {speaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                    </button>
                   )}
                 </div>
               </div>
