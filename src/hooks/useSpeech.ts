@@ -1,5 +1,7 @@
 import { useState, useRef, useCallback } from "react";
 
+type SpeechRecognitionType = typeof window extends { SpeechRecognition: infer T } ? T : any;
+
 // STT via Web Speech API
 export function useSpeechRecognition(onResult: (text: string) => void) {
   const [listening, setListening] = useState(false);
