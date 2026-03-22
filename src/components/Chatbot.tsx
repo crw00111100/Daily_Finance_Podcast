@@ -132,7 +132,7 @@ const Chatbot = () => {
   const send = async () => {
     if (!input.trim() || loading) return;
     if (remaining !== null && remaining <= 0) {
-      toast.error("今日对话次数已用完，明天再来吧！");
+      toast.error("You've reached today's chat limit. Come back tomorrow!");
       return;
     }
 
