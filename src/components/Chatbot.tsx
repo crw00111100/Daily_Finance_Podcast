@@ -40,7 +40,7 @@ async function streamChat({
   if (!resp.ok) {
     const err = await resp.json().catch(() => ({ error: "Request failed" }));
     if (resp.status === 429 && err.remaining === 0) {
-      onError("今日对话次数已用完，明天再来吧！", true);
+      onError("You've reached today's chat limit. Come back tomorrow!", true);
     } else {
       onError(err.error || "Request failed");
     }
@@ -132,7 +132,7 @@ const Chatbot = () => {
   const send = async () => {
     if (!input.trim() || loading) return;
     if (remaining !== null && remaining <= 0) {
-      toast.error("今日对话次数已用完，明天再来吧！");
+      toast.error("You've reached today's chat limit. Come back tomorrow!");
       return;
     }
 
@@ -286,7 +286,7 @@ const Chatbot = () => {
           <div className="p-3 border-t border-border/30">
             {remaining !== null && remaining <= 0 ? (
               <p className="text-center text-xs text-muted-foreground py-2">
-                今日对话次数已用完，明天再来吧！
+                You've reached today's chat limit. Come back tomorrow!
               </p>
             ) : (
               <form
