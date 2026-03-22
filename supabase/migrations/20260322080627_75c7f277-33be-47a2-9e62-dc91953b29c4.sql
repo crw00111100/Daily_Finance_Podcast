@@ -1,0 +1,1 @@
+UPDATE chat_usage SET message_count = 0 WHERE user_id = '760e8046-7bc5-4956-b77b-c7aa779e29be' AND date = CURRENT_DATE;
