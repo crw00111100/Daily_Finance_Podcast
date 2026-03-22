@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+
 import { MessageCircle, X, Send, Loader2, LogIn, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { useAuth } from "@/hooks/useAuth";
