@@ -14,7 +14,7 @@ export function useSpeechRecognition(onResult: (text: string) => void) {
       return;
     }
 
-    const recog = new SpeechRecognition();
+    const recog = new SR();
     recog.lang = "zh-CN"; // default Chinese, will also pick up English
     recog.interimResults = false;
     recog.maxAlternatives = 1;
