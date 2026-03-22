@@ -291,13 +291,26 @@ const Chatbot = () => {
             ) : (
               <form
                 onSubmit={(e) => { e.preventDefault(); send(); }}
-                className="flex items-center gap-2"
+                className="flex items-center gap-1.5"
               >
+                <button
+                  type="button"
+                  onClick={listening ? stopListening : startListening}
+                  className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+                    listening
+                      ? "text-white animate-pulse"
+                      : "text-muted-foreground hover:text-foreground hover:scale-105"
+                  }`}
+                  style={listening ? { background: "linear-gradient(135deg, hsl(0 70% 55%), hsl(10 70% 60%))" } : {}}
+                  aria-label={listening ? "Stop recording" : "Voice input"}
+                >
+                  {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                </button>
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about today's news..."
-                  className="flex-1 bg-transparent text-sm text-card-foreground placeholder:text-muted-foreground outline-none px-3 py-2"
+                  placeholder={listening ? "Listening..." : "Ask about today's news..."}
+                  className="flex-1 bg-transparent text-sm text-card-foreground placeholder:text-muted-foreground outline-none px-2 py-2"
                   disabled={loading}
                 />
                 <button
