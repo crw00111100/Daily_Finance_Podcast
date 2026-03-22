@@ -5,11 +5,11 @@ type SpeechRecognitionType = typeof window extends { SpeechRecognition: infer T 
 // STT via Web Speech API
 export function useSpeechRecognition(onResult: (text: string) => void) {
   const [listening, setListening] = useState(false);
-  const recogRef = useRef<SpeechRecognition | null>(null);
+  const recogRef = useRef<any>(null);
 
   const startListening = useCallback(() => {
-    const SpeechRecognition = window.SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) {
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) {
       alert("Your browser does not support speech recognition.");
       return;
     }
