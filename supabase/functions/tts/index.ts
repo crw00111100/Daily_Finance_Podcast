@@ -51,9 +51,7 @@ async function synthesize(text: string, voice: string): Promise<Uint8Array> {
   const connId = generateConnId();
   const url = WSS_URL + connId;
 
-  const ws = new WebSocket(url, {
-    // @ts-ignore — Deno supports headers in WebSocket constructor
-  });
+  const ws = new WebSocket(url);
 
   return new Promise<Uint8Array>((resolve, reject) => {
     const audioChunks: Uint8Array[] = [];
