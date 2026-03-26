@@ -32,11 +32,13 @@ const Footer = () => {
       const validEmail = result.data.email;
 
       // Check if email already exists
-      const { data: existing } = await supabase
+      const { data: existing, error: selectError } = await supabase
         .from("subscribers")
         .select("is_active")
         .eq("email", validEmail)
         .maybeSingle();
+
+      if (selectError) throw selectError;
 
       if (existing) {
         if (existing.is_active) {
@@ -54,7 +56,18 @@ const Footer = () => {
         const { error } = await supabase
           .from("subscribers")
           .insert({ email: validEmail });
-        if (error) throw error;
+        if (error) {
+          // Handle race condition: email was inserted between SELECT and INSERT
+          if (error.code === "23505") {
+            const { error: updateError } = await supabase
+              .from("subscribers")
+              .update({ is_active: true })
+              .eq("email", validEmail);
+            if (updateError) throw updateError;
+          } else {
+            throw error;
+          }
+        }
       }
 
       // Send confirmation email
