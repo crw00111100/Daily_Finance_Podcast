@@ -89,11 +89,11 @@ Deno.serve(async (req) => {
     let sent = 0;
     let failed = 0;
 
-    for (let i = 0; i < subscribers.length; i += batchSize) {
-      const batch = subscribers.slice(i, i + batchSize);
-      const emails = batch.map((sub) => ({
+    for (let i = 0; i < recipientEmails.length; i += batchSize) {
+      const batch = recipientEmails.slice(i, i + batchSize);
+      const emails = batch.map((email) => ({
         from: "Daily Finance Podcast <onboarding@resend.dev>",
-        to: [sub.email],
+        to: [email],
         subject: emailData.subject,
         html: emailData.html_content,
       }));
@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ sent, failed, total: subscribers.length }),
+      JSON.stringify({ sent, failed, total: recipientEmails.length }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (err) {
