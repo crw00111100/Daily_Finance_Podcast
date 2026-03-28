@@ -12,7 +12,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { date } = await req.json();
+    const { date, to } = await req.json();
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       return new Response(
         JSON.stringify({ error: "Invalid date format. Use YYYY-MM-DD" }),
@@ -56,25 +56,32 @@ Deno.serve(async (req) => {
     }
     const emailData = await emailContentRes.json();
 
-    // Query active subscribers (reuse supabase client from above)
+    // If `to` is provided, send only to that email; otherwise query active subscribers
+    let recipientEmails: string[];
 
-    const { data: subscribers, error: dbError } = await supabase
-      .from("subscribers")
-      .select("email")
-      .eq("is_active", true);
+    if (to) {
+      recipientEmails = [to];
+    } else {
+      const { data: subscribers, error: dbError } = await supabase
+        .from("subscribers")
+        .select("email")
+        .eq("is_active", true);
 
-    if (dbError) {
-      return new Response(
-        JSON.stringify({ error: "Failed to fetch subscribers" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+      if (dbError) {
+        return new Response(
+          JSON.stringify({ error: "Failed to fetch subscribers" }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
 
-    if (!subscribers || subscribers.length === 0) {
-      return new Response(
-        JSON.stringify({ message: "No active subscribers" }),
-        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+      if (!subscribers || subscribers.length === 0) {
+        return new Response(
+          JSON.stringify({ message: "No active subscribers" }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      recipientEmails = subscribers.map((s) => s.email);
     }
 
     // Send emails via Resend (batch, max 100 per request)
@@ -82,11 +89,11 @@ Deno.serve(async (req) => {
     let sent = 0;
     let failed = 0;
 
-    for (let i = 0; i < subscribers.length; i += batchSize) {
-      const batch = subscribers.slice(i, i + batchSize);
-      const emails = batch.map((sub) => ({
+    for (let i = 0; i < recipientEmails.length; i += batchSize) {
+      const batch = recipientEmails.slice(i, i + batchSize);
+      const emails = batch.map((email) => ({
         from: "Daily Finance Podcast <onboarding@resend.dev>",
-        to: [sub.email],
+        to: [email],
         subject: emailData.subject,
         html: emailData.html_content,
       }));
@@ -109,7 +116,7 @@ Deno.serve(async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ sent, failed, total: subscribers.length }),
+      JSON.stringify({ sent, failed, total: recipientEmails.length }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (err) {
