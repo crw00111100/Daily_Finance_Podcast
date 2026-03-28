@@ -12,7 +12,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { date } = await req.json();
+    const { date, to } = await req.json();
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       return new Response(
         JSON.stringify({ error: "Invalid date format. Use YYYY-MM-DD" }),
