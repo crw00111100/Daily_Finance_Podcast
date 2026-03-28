@@ -56,25 +56,32 @@ Deno.serve(async (req) => {
     }
     const emailData = await emailContentRes.json();
 
-    // Query active subscribers (reuse supabase client from above)
+    // If `to` is provided, send only to that email; otherwise query active subscribers
+    let recipientEmails: string[];
 
-    const { data: subscribers, error: dbError } = await supabase
-      .from("subscribers")
-      .select("email")
-      .eq("is_active", true);
+    if (to) {
+      recipientEmails = [to];
+    } else {
+      const { data: subscribers, error: dbError } = await supabase
+        .from("subscribers")
+        .select("email")
+        .eq("is_active", true);
 
-    if (dbError) {
-      return new Response(
-        JSON.stringify({ error: "Failed to fetch subscribers" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+      if (dbError) {
+        return new Response(
+          JSON.stringify({ error: "Failed to fetch subscribers" }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
 
-    if (!subscribers || subscribers.length === 0) {
-      return new Response(
-        JSON.stringify({ message: "No active subscribers" }),
-        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+      if (!subscribers || subscribers.length === 0) {
+        return new Response(
+          JSON.stringify({ message: "No active subscribers" }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      recipientEmails = subscribers.map((s) => s.email);
     }
 
     // Send emails via Resend (batch, max 100 per request)
